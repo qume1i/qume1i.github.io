@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Зачёт по математике 11У — План на 20 дней</title>
+  <title>сава сучечка — Подготовка к зачёту</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -49,10 +49,21 @@
       padding: 1px 3px 0;
     }
     .glass-card {
-      background: rgba(255, 255, 255, 0.80);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border-color: rgba(226, 232, 240, 0.85);
+      border-color: rgba(226, 232, 240, 0.9);
+    }
+    .diagram-card {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #e2e8f0;
+      border-radius: 1rem;
+      padding: 0.75rem;
+    }
+    .diagram-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
     }
     .tab-active {
       background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
@@ -96,8 +107,8 @@
           <i data-lucide="graduation-cap" class="w-4 h-4 sm:w-5 sm:h-5"></i>
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate leading-tight">Зачёт 11У · Математика</h1>
-          <p class="text-[11px] sm:text-xs text-slate-500 truncate leading-tight">сава сучкаа · Школа № 1580</p>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate leading-tight">сава сучечка</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate leading-tight">Математика · 20 дней</p>
         </div>
       </div>
 
@@ -120,42 +131,35 @@
 
   <!-- Main Content -->
   <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-4 sm:pt-6 pb-24 md:pb-8">
-    <!-- Collapsible Full-Width Live MSK Countdown Banner -->
-    <section id="msk-banner" class="mb-4 sm:mb-5 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-violet-950 text-white p-4 sm:p-5 shadow-lg shadow-indigo-950/15 border border-white/10">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4">
-        <div class="space-y-1.5 min-w-0">
-          <div class="flex items-center justify-between gap-2">
-            <div class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-indigo-200 bg-white/10 px-2.5 py-1 rounded-full">
-              <i data-lucide="radio" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
-              <span>Реальное время · Москва (UTC+3)</span>
-            </div>
-            <button id="hide-banner-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-medium text-indigo-100 transition shrink-0">
-              <i data-lucide="eye-off" class="w-3 h-3"></i>
-              <span>Скрыть</span>
-            </button>
+    <!-- Collapsible Clean Exam Countdown Banner -->
+    <section id="msk-banner" class="mb-4 sm:mb-5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 text-white px-4 py-3.5 sm:px-5 sm:py-4 shadow-md shadow-slate-900/10 border border-white/10">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center justify-between sm:justify-start gap-3 min-w-0">
+          <div class="min-w-0">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Дата зачёта</div>
+            <div id="msk-target-label" class="text-sm sm:text-base font-bold text-white truncate">22 декабря 2026 · 09:00</div>
           </div>
-          <p class="text-xs sm:text-sm text-slate-300 leading-snug">
-            Москва: <span id="msk-now-clock" class="font-mono font-semibold text-white">--:--:--</span>
-            <span class="hidden sm:inline"> · </span><br class="sm:hidden" />
-            Зачёт: <span id="msk-target-label" class="font-semibold text-indigo-200">22.12.2026 в 09:00 МСК</span>
-          </p>
+          <button id="hide-banner-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-medium text-slate-200 transition shrink-0">
+            <i data-lucide="eye-off" class="w-3 h-3"></i>
+            <span>Скрыть</span>
+          </button>
         </div>
-        <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5 shrink-0 w-full md:w-auto">
-          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl sm:rounded-2xl px-2 sm:px-3 py-2 text-center min-w-0">
-            <div id="cd-days" class="font-mono text-base sm:text-xl font-bold leading-none">--</div>
-            <div class="text-[9px] sm:text-[10px] text-indigo-200 mt-1 uppercase tracking-wider">дней</div>
+        <div class="grid grid-cols-4 gap-1.5 sm:gap-2 shrink-0 w-full sm:w-auto">
+          <div class="bg-white/10 border border-white/10 rounded-xl px-2.5 py-1.5 text-center min-w-0">
+            <div id="cd-days" class="font-mono text-base sm:text-lg font-bold leading-none">--</div>
+            <div class="text-[9px] text-slate-300 mt-1 uppercase tracking-wider">дней</div>
           </div>
-          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl sm:rounded-2xl px-2 sm:px-3 py-2 text-center min-w-0">
-            <div id="cd-hours" class="font-mono text-base sm:text-xl font-bold leading-none">--</div>
-            <div class="text-[9px] sm:text-[10px] text-indigo-200 mt-1 uppercase tracking-wider">часов</div>
+          <div class="bg-white/10 border border-white/10 rounded-xl px-2.5 py-1.5 text-center min-w-0">
+            <div id="cd-hours" class="font-mono text-base sm:text-lg font-bold leading-none">--</div>
+            <div class="text-[9px] text-slate-300 mt-1 uppercase tracking-wider">часов</div>
           </div>
-          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl sm:rounded-2xl px-2 sm:px-3 py-2 text-center min-w-0">
-            <div id="cd-mins" class="font-mono text-base sm:text-xl font-bold leading-none">--</div>
-            <div class="text-[9px] sm:text-[10px] text-indigo-200 mt-1 uppercase tracking-wider">минут</div>
+          <div class="bg-white/10 border border-white/10 rounded-xl px-2.5 py-1.5 text-center min-w-0">
+            <div id="cd-mins" class="font-mono text-base sm:text-lg font-bold leading-none">--</div>
+            <div class="text-[9px] text-slate-300 mt-1 uppercase tracking-wider">минут</div>
           </div>
-          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl sm:rounded-2xl px-2 sm:px-3 py-2 text-center min-w-0">
-            <div id="cd-secs" class="font-mono text-base sm:text-xl font-bold leading-none text-emerald-300">--</div>
-            <div class="text-[9px] sm:text-[10px] text-indigo-200 mt-1 uppercase tracking-wider">секунд</div>
+          <div class="bg-white/10 border border-white/10 rounded-xl px-2.5 py-1.5 text-center min-w-0">
+            <div id="cd-secs" class="font-mono text-base sm:text-lg font-bold leading-none text-emerald-300">--</div>
+            <div class="text-[9px] text-slate-300 mt-1 uppercase tracking-wider">секунд</div>
           </div>
         </div>
       </div>
@@ -326,7 +330,7 @@
       <div class="glass-card rounded-2xl border p-4 shadow-sm space-y-3">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
-            <h2 class="text-base sm:text-lg font-bold text-slate-900">Практика · 34 задачи по темам</h2>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Практика · 102 задачи (по 3 на тему)</h2>
             <p class="text-xs text-slate-500">Для каждой теоретической темы — отдельная задача с автопроверкой и разбором.</p>
           </div>
           <button id="reset-practice-btn" type="button" class="self-start sm:self-auto px-3 py-1.5 rounded-xl border border-slate-200 bg-white/90 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">Сбросить ответы</button>
@@ -360,7 +364,7 @@
     <section id="view-exam" class="view-section hidden space-y-4 sm:space-y-5 fade-in">
       <div class="glass-card rounded-2xl border p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
         <div>
-          <h2 class="text-base sm:text-lg font-bold text-slate-900">Симулятор зачётного билета (11У)</h2>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Симулятор зачётного билета</h2>
           <p class="text-xs sm:text-sm text-slate-600 mt-0.5">3 вопроса теории + 5 практических задач строго по структуре твоего билета.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
@@ -430,338 +434,172 @@
       {
         id: 1, module: 'derivative', day: 1,
         text: 'Определение производной функции в точке. Сформулировать правила вычисления производной суммы, произведения, частного функций. Производная сложной функции. Привести примеры.',
-        summary: `
-          <p class="mb-2"><strong>Определение:</strong> Производной функции <em>f(x)</em> в точке <em>x<sub>0</sub></em> называется предел отношения приращения функции к приращению аргумента при Δx → 0 (если он существует):</p>
-          <div class="math-box mb-2">f'(x<sub>0</sub>) = lim<sub>Δx→0</sub> <span class="frac"><span>f(x<sub>0</sub> + Δx) − f(x<sub>0</sub>)</span><span>Δx</span></span></div>
-          <ul class="list-disc pl-5 space-y-1">
-            <li><strong>Сумма:</strong> (u ± v)' = u' ± v'</li>
-            <li><strong>Произведение:</strong> (u · v)' = u'v + uv', (c · u)' = c · u'</li>
-            <li><strong>Частное:</strong> (u / v)' = (u'v − uv') / v² (при v ≠ 0)</li>
-            <li><strong>Сложная функция:</strong> (f(g(x)))' = f'(g(x)) · g'(x)</li>
-            <li><strong>Пример:</strong> (sin(3x²))' = cos(3x²) · 6x</li>
-          </ul>`
+        summary: `<div class="space-y-1.5"><p><strong>Определение производной:</strong> производной функции <em>f(x)</em> в точке <em>x<sub>0</sub></em> называется предел отношения приращения функции Δy = f(x<sub>0</sub>+Δx) − f(x<sub>0</sub>) к приращению аргумента Δx при Δx → 0 (если этот предел существует и конечен). Функция, имеющая производную в точке x<sub>0</sub>, называется дифференцируемой в этой точке.</p><p><strong>Сложная функция:</strong> если u = g(x) дифференцируема в точке x<sub>0</sub>, а y = f(u) дифференцируема в точке u<sub>0</sub> = g(x<sub>0</sub>), то сложная функция y = f(g(x)) дифференцируема в x<sub>0</sub>.</p></div><div class="math-box">f'(x<sub>0</sub>) = lim<sub>Δx→0</sub> <span class="frac"><span>f(x<sub>0</sub>+Δx) − f(x<sub>0</sub>)</span><span>Δx</span></span><br/>(u ± v)' = u' ± v' &nbsp;|&nbsp; (c·u)' = c·u' &nbsp;|&nbsp; (u·v)' = u'v + uv'<br/><span class="frac"><span>u</span><span>v</span></span>' = <span class="frac"><span>u'v − uv'</span><span>v²</span></span> (v ≠ 0) &nbsp;|&nbsp; (f(g(x)))' = f'(g(x)) · g'(x)</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">1) Произведение: (x²·sin x)' = 2x·sin x + x²·cos x.<br/>2) Частное: ((2x+1)/(x−3))' = (2(x−3) − (2x+1)·1)/(x−3)² = −7/(x−3)².<br/>3) Сложная: (ln(5x² + 1))' = 1/(5x² + 1) · 10x = 10x/(5x² + 1).</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> В производной частного в числителе стоит именно МИНУС (u'v − uv'), а в сложной функции часто забывают домножить на производную внутренней функции g'(x).</div>`
       },
       {
         id: 2, module: 'derivative', day: 1,
         text: 'Геометрический смысл производной. Механический смысл производной. Сформулировать признаки возрастания (убывания) функции. Привести примеры.',
-        summary: `
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Геометрический смысл:</strong> f'(x<sub>0</sub>) = k = tg α — угловой коэффициент касательной к графику в точке x<sub>0</sub>.</li>
-            <li><strong>Механический смысл:</strong> v(t) = s'(t) — мгновенная скорость прямолинейного движения в момент времени t.</li>
-            <li><strong>Признак возрастания:</strong> если f'(x) &gt; 0 на интервале, то f(x) возрастает на нём.</li>
-            <li><strong>Признак убывания:</strong> если f'(x) &lt; 0 на интервале, то f(x) убывает на нём.</li>
-            <li><strong>Пример:</strong> f(x) = x² − 4x ⇒ f'(x) = 2x − 4 &gt; 0 при x &gt; 2 (возрастает), убывает при x &lt; 2.</li>
-          </ul>`
+        summary: `<div class="space-y-1.5"><p><strong>Геометрический смысл:</strong> значение производной f'(x<sub>0</sub>) равно угловому коэффициенту касательной k = tg α, проведённой к графику функции y = f(x) в точке с абсциссой x<sub>0</sub> (α — угол между касательной и положительным направлением оси Ox).</p><p><strong>Механический смысл:</strong> если s(t) — закон прямолинейного движения материальной точки, то производная s'(t) = v(t) есть мгновенная скорость в момент времени t.</p><p><strong>Достаточные признаки монотонности:</strong> если функция непрерывна на [a; b] и дифференцируема на (a; b), то при f'(x) &gt; 0 на (a; b) функция строго возрастает, а при f'(x) &lt; 0 — строго убывает.</p></div><div class="math-box">k = tg α = f'(x<sub>0</sub>) &nbsp;|&nbsp; v(t) = s'(t)<br/>f'(x) &gt; 0 ⇒ f(x) ↑ (возрастает) &nbsp;|&nbsp; f'(x) &lt; 0 ⇒ f(x) ↓ (убывает)</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Найти промежутки монотонности f(x) = x³ − 3x² − 9x.<br/>f'(x) = 3x² − 6x − 9 = 3(x + 1)(x − 3). Знаки f': «+» на (−∞; −1) и (3; +∞) — возрастает; «−» на (−1; 3) — убывает.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Если касательная параллельна оси Ox, то f'(x<sub>0</sub>) = 0; если угол тупой (α &gt; 90°), то tg α &lt; 0 и производная отрицательна.</div>`
       },
       {
         id: 3, module: 'derivative', day: 2,
         text: 'Уравнение касательной к графику функции. Уравнение нормали к графику функции. Привести примеры.',
-        summary: `
-          <div class="math-box mb-2">
-            <strong>Касательная:</strong> y = f(x<sub>0</sub>) + f'(x<sub>0</sub>)(x − x<sub>0</sub>)<br/>
-            <strong>Нормаль</strong> (перпендикулярна касательной, при f'(x<sub>0</sub>) ≠ 0): y = f(x<sub>0</sub>) − <span class="frac"><span>1</span><span>f'(x<sub>0</sub>)</span></span>(x − x<sub>0</sub>)
-          </div>
-          <p>Если f'(x<sub>0</sub>) = 0, то касательная y = f(x<sub>0</sub>), а нормаль x = x<sub>0</sub>. <strong>Пример:</strong> для y = x² в x<sub>0</sub> = 1: y<sub>кас</sub> = 1 + 2(x − 1) = 2x − 1; y<sub>норм</sub> = 1 − 0.5(x − 1).</p>`
+        summary: `<div class="space-y-1.5"><p><strong>Касательная</strong> к графику функции y = f(x) в точке M<sub>0</sub>(x<sub>0</sub>; f(x<sub>0</sub>)) — это предельное положение секущей M<sub>0</sub>M при M → M<sub>0</sub>. Её угловой коэффициент равен f'(x<sub>0</sub>).</p><p><strong>Нормаль</strong> — это прямая, проходящая через точку касания M<sub>0</sub> перпендикулярно касательной. Из условия перпендикулярности k<sub>норм</sub> · k<sub>кас</sub> = −1 получаем k<sub>норм</sub> = −1 / f'(x<sub>0</sub>).</p></div><div class="math-box"><strong>Касательная:</strong> y = f(x<sub>0</sub>) + f'(x<sub>0</sub>)(x − x<sub>0</sub>)<br/><strong>Нормаль</strong> (при f'(x<sub>0</sub>) ≠ 0): y = f(x<sub>0</sub>) − <span class="frac"><span>1</span><span>f'(x<sub>0</sub>)</span></span>(x − x<sub>0</sub>)<br/>Особый случай f'(x<sub>0</sub>) = 0: касательная y = f(x<sub>0</sub>), нормаль x = x<sub>0</sub>.</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Для y = x³ − 2x в точке x<sub>0</sub> = 1: f(1) = −1, f'(x) = 3x² − 2 ⇒ f'(1) = 1.<br/>Касательная: y = −1 + 1·(x − 1) = x − 2.<br/>Нормаль: y = −1 − 1·(x − 1) = −x.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Не путай x<sub>0</sub> и x: в формулу подставляют числа f(x<sub>0</sub>) и f'(x<sub>0</sub>), а переменная x остаётся буквой!</div>`
       },
       {
         id: 4, module: 'derivative', day: 2,
         text: 'Сформулировать определение точек максимума (минимума) функции. Сформулировать необходимые условия существования экстремума. Критические точки функции. Привести примеры.',
-        summary: `
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Точка максимума x<sub>0</sub>:</strong> существует окрестность U(x<sub>0</sub>), в которой для всех x выполняется f(x) ≤ f(x<sub>0</sub>). Для минимума: f(x) ≥ f(x<sub>0</sub>).</li>
-            <li><strong>Необходимое условие (теорема Ферма):</strong> если x<sub>0</sub> — точка экстремума и функция дифференцируема в x<sub>0</sub>, то f'(x<sub>0</sub>) = 0.</li>
-            <li><strong>Критические точки:</strong> внутренние точки области определения, где f'(x) = 0 или f'(x) не существует (например, y = |x| в x = 0).</li>
-          </ul>`
+        summary: `<div class="space-y-1.5"><p><strong>Точка максимума x<sub>0</sub>:</strong> существует такая окрестность U(x<sub>0</sub>), что для всех x ∈ U(x<sub>0</sub>) выполняется f(x) ≤ f(x<sub>0</sub>). Для <strong>точки минимума</strong>: f(x) ≥ f(x<sub>0</sub>). Значение f(x<sub>0</sub>) называют экстремумом.</p><p><strong>Необходимое условие экстремума (теорема Ферма):</strong> если x<sub>0</sub> — точка экстремума и в ней существует производная, то f'(x<sub>0</sub>) = 0.</p><p><strong>Критические точки:</strong> внутренние точки области определения D(f), в которых f'(x) = 0 (стационарные точки) или f'(x) не существует.</p></div><div class="math-box">x<sub>0</sub> — экстремум (и f дифф. в x<sub>0</sub>) ⇒ f'(x<sub>0</sub>) = 0 (обратное НЕ всегда верно!)</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">1) y = |x|: в точке x = 0 производная не существует, но x = 0 — критическая точка и минимум.<br/>2) y = x³: f'(0) = 0 (критическая точка), но экстремума в 0 нет — функция везде возрастает.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Условие f'(x<sub>0</sub>) = 0 только НЕОБХОДИМОЕ, но не достаточное! Контрпример y = x³ обязательно знай наизусть.</div>`
       },
       {
         id: 5, module: 'derivative', day: 3,
         text: 'Сформулировать определение точек максимума (минимума функции). Сформулировать достаточные условия экстремума функции. Привести примеры.',
-        summary: `
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>1-е достаточное условие (по знаку f'):</strong> если при переходе через критическую точку x<sub>0</sub> производная меняет знак с «+» на «−», то x<sub>0</sub> — максимум; с «−» на «+» — минимум.</li>
-            <li><strong>2-е достаточное условие (по f''):</strong> если f'(x<sub>0</sub>) = 0 и f''(x<sub>0</sub>) &lt; 0 ⇒ максимум; если f''(x<sub>0</sub>) &gt; 0 ⇒ минимум.</li>
-            <li><strong>Пример:</strong> f(x) = x³ − 3x: f' = 3(x² − 1), f'' = 6x. В x = −1: f'' = −6 &lt; 0 (max); в x = 1: f'' = 6 &gt; 0 (min).</li>
-          </ul>`
+        summary: `<div class="space-y-1.5"><p><strong>1-е достаточное условие (по смене знака f'):</strong> пусть x<sub>0</sub> — критическая точка и функция непрерывна в x<sub>0</sub>. Если при переходе через x<sub>0</sub> (слева направо) производная меняет знак с «+» на «−», то x<sub>0</sub> — максимум; если с «−» на «+» — минимум. Если знак не меняется — экстремума нет.</p><p><strong>2-е достаточное условие (по второй производной):</strong> если f'(x<sub>0</sub>) = 0 и существует f''(x<sub>0</sub>) ≠ 0, то при f''(x<sub>0</sub>) &lt; 0 — максимум, при f''(x<sub>0</sub>) &gt; 0 — минимум.</p></div><div class="math-box">f': (+) → (−) ⇒ x<sub>max</sub> &nbsp;|&nbsp; f': (−) → (+) ⇒ x<sub>min</sub><br/>f'(x<sub>0</sub>) = 0 и f''(x<sub>0</sub>) &lt; 0 ⇒ max &nbsp;|&nbsp; f'(x<sub>0</sub>) = 0 и f''(x<sub>0</sub>) &gt; 0 ⇒ min</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Исследовать f(x) = x³ − 3x на экстремум.<br/>f'(x) = 3x² − 3 = 0 ⇒ x = −1 и x = 1. Вторая производная f''(x) = 6x.<br/>f''(−1) = −6 &lt; 0 ⇒ x = −1 (максимум, f(−1) = 2); f''(1) = 6 &gt; 0 ⇒ x = 1 (минимум, f(1) = −2).</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Если f''(x<sub>0</sub>) = 0, второе условие ответа не даёт — возвращайся к первому (смотри смену знака f').</div>`
       },
       {
         id: 6, module: 'derivative', day: 3,
         text: 'Определение выпуклости (вогнутости) графика функции. Вторая производная функции, ее геометрический и механический смысл. Сформулировать признаки выпуклости и вогнутости графика функции. Привести примеры.',
-        summary: `
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Определение:</strong> график выпуклый вниз (вогнутый), если лежит выше любой касательной; выпуклый вверх — ниже любой касательной.</li>
-            <li><strong>Механический смысл f'':</strong> a(t) = v'(t) = s''(t) — мгновенное ускорение.</li>
-            <li><strong>Геометрический смысл f'':</strong> скорость изменения углового коэффициента касательной (характеризует направление выпуклости).</li>
-            <li><strong>Признаки:</strong> f''(x) &gt; 0 ⇒ выпукла вниз (∪); f''(x) &lt; 0 ⇒ выпукла вверх (∩).</li>
-          </ul>`
+        summary: `<div class="space-y-1.5"><p><strong>Выпуклость графика:</strong> график функции называется <strong>выпуклым вниз (вогнутым)</strong> на интервале (a; b), если он лежит выше любой своей касательной на этом интервале (∪), и <strong>выпуклым вверх</strong>, если он лежит ниже любой своей касательной (∩).</p><p><strong>Вторая производная f''(x) = (f'(x))':</strong> механический смысл — мгновенное ускорение a(t) = v'(t) = s''(t); геометрический смысл — скорость изменения углового коэффициента касательной (характеризует кривизну и направление выпуклости).</p><p><strong>Признаки выпуклости:</strong> если на интервале f''(x) &gt; 0, то график выпуклый вниз (∪); если f''(x) &lt; 0 — выпуклый вверх (∩).</p></div><div class="math-box">a(t) = s''(t) &nbsp;|&nbsp; f''(x) &gt; 0 ⇒ выпукла вниз (∪) &nbsp;|&nbsp; f''(x) &lt; 0 ⇒ выпукла вверх (∩)</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">f(x) = x⁴ − 6x².<br/>f'(x) = 4x³ − 12x; f''(x) = 12x² − 12 = 12(x − 1)(x + 1).<br/>При x ∈ (−∞; −1) ∪ (1; +∞): f'' &gt; 0 (выпукла вниз ∪). При x ∈ (−1; 1): f'' &lt; 0 (выпукла вверх ∩).</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Легко запомнить по параболе y = x²: у неё y'' = 2 &gt; 0 и ветви вверх (чаша ∪ — выпукла вниз).</div>`
       },
       {
         id: 7, module: 'derivative', day: 4,
         text: 'Определение точек перегиба графика функции. Сформулировать необходимое и достаточное условия точки перегиба графика функции. Привести примеры.',
-        summary: `
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Точка перегиба:</strong> точка графика, разделяющая интервалы выпуклости вверх и выпуклости вниз (в которой существует касательная).</li>
-            <li><strong>Необходимое условие:</strong> в точке перегиба x<sub>0</sub> либо f''(x<sub>0</sub>) = 0, либо f''(x<sub>0</sub>) не существует.</li>
-            <li><strong>Достаточное условие:</strong> при переходе через x<sub>0</sub> вторая производная f''(x) меняет знак.</li>
-            <li><strong>Пример:</strong> y = x³ ⇒ y'' = 6x меняет знак в x = 0 ⇒ (0; 0) — точка перегиба.</li>
-          </ul>`
+        summary: `<div class="space-y-1.5"><p><strong>Точка перегиба:</strong> точка (x<sub>0</sub>; f(x<sub>0</sub>)) графика непрерывной функции, в которой существует касательная и при переходе через которую меняется направление выпуклости (с выпуклой вверх на выпуклую вниз или наоборот).</p><p><strong>Необходимое условие:</strong> если x<sub>0</sub> — точка перегиба, то f''(x<sub>0</sub>) = 0 или f''(x<sub>0</sub>) не существует.</p><p><strong>Достаточное условие:</strong> если при переходе через x<sub>0</sub> вторая производная f''(x) меняет знак, то (x<sub>0</sub>; f(x<sub>0</sub>)) — точка перегиба.</p></div><div class="math-box">Необходимое: f''(x<sub>0</sub>) = 0 или ∄ &nbsp;|&nbsp; Достаточное: f''(x) меняет знак при переходе через x<sub>0</sub></div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">1) y = x³: y'' = 6x = 0 при x = 0, знак меняется (− → +) ⇒ (0; 0) — точка перегиба.<br/>2) Контрпример y = x⁴: y'' = 12x² = 0 при x = 0, но знак НЕ меняется (+ → +) ⇒ перегиба нет!</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> В ответе на зачёте точка перегиба — это точка графика (x<sub>0</sub>; y<sub>0</sub>), не забывай посчитать ординату y<sub>0</sub> = f(x<sub>0</sub>)!</div>`
       },
       {
         id: 8, module: 'derivative', day: 4,
         text: 'Сформулировать алгоритм исследования и построения графика функции. Привести примеры.',
-        summary: `
-          <ol class="list-decimal pl-5 space-y-1">
-            <li>Область определения D(f) и точки разрыва.</li>
-            <li>Чётность/нечётность, периодичность.</li>
-            <li>Пересечения с осями Ox (нули) и Oy (f(0)), интервалы знакопостоянства.</li>
-            <li>Асимптоты (вертикальные, горизонтальные, наклонные y = kx + b).</li>
-            <li>Первая производная f'(x): интервалы монотонности и экстремумы.</li>
-            <li>Вторая производная f''(x): интервалы выпуклости и точки перегиба.</li>
-            <li>Сводная таблица и построение графика.</li>
-          </ol>`
+        summary: `<div class="space-y-1.5"><p><strong>Полный алгоритм исследования функции y = f(x):</strong></p><ol class="list-decimal pl-5 space-y-1"><li>Найти область определения D(f), точки разрыва и поведение на границах D(f).</li><li>Проверить чётность (f(−x) = f(x)), нечётность (f(−x) = −f(x)) и периодичность.</li><li>Найти пересечения с осями: с Oy (x = 0 ⇒ y = f(0)), с Ox (нули f(x) = 0), интервалы знакопостоянства.</li><li>Найти асимптоты: вертикальные (в точках разрыва II рода), горизонтальные/наклонные y = kx + b.</li><li>По f'(x) найти интервалы монотонности и экстремумы.</li><li>По f''(x) найти интервалы выпуклости и точки перегиба.</li><li>Свести данные в таблицу и построить эскиз графика (при необходимости взять 1–2 доп. точки).</li></ol></div><div class="math-box">Наклонная асимптота y = kx + b: k = lim<sub>x→±∞</sub> <span class="frac"><span>f(x)</span><span>x</span></span>, &nbsp; b = lim<sub>x→±∞</sub> (f(x) − kx)</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">f(x) = x + 1/x: D(f) = R\\{0}; нечётная; x = 0 — верт. асимптота, y = x — наклонная; f' = 1 − 1/x² = 0 ⇒ x = −1 (max, y = −2), x = 1 (min, y = 2); f'' = 2/x³ (перегибов нет, т.к. 0 ∉ D(f)).</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Всегда сверяй: если функция чётная — график симметричен относительно Oy, если нечётная — относительно (0; 0).</div>`
       },
       {
         id: 9, module: 'equations', day: 5,
         text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную уравнению √f(x) = √g(x).',
-        summary: `
-          <p class="mb-2"><strong>Равносильные уравнения</strong> на множестве M имеют одинаковые множества корней на M. <strong>Уравнение-следствие</strong>: каждый корень первого уравнения является корнем второго (могут появиться посторонние корни).</p>
-          <div class="math-box">√f(x) = √g(x) ⇔ { f(x) = g(x), f(x) ≥ 0 } &nbsp;(или g(x) ≥ 0 — достаточно одного условия!)</div>`
+        summary: `<div class="space-y-1.5"><p><strong>Равносильные уравнения на множестве M:</strong> два уравнения называются равносильными на M, если их множества корней на M совпадают (в частности, оба не имеют корней).</p><p><strong>Уравнение-следствие на M:</strong> второе уравнение является следствием первого на M, если каждый корень первого уравнения из M является корнем второго (при этом могут появиться посторонние корни, требуется проверка).</p></div><div class="math-box">√f(x) = √g(x) &nbsp;⇔&nbsp; { f(x) = g(x), &nbsp; f(x) ≥ 0 } &nbsp;(или g(x) ≥ 0)</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Решить √(2x − 1) = √(x + 3).<br/>Переходим к системе: { 2x − 1 = x + 3, x + 3 ≥ 0 } ⇒ x = 4 (проверяем: 4 + 3 = 7 ≥ 0 — подходит). Ответ: x = 4.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Достаточно потребовать неотрицательность ТОЛЬКО одного из подкоренных выражений — выбирай то, которое проще!</div>`
       },
       {
         id: 10, module: 'equations', day: 5,
         text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную уравнению √f(x) = g(x).',
-        summary: `
-          <p class="mb-2">Ключевой момент: правая часть должна быть неотрицательной, тогда f(x) = g²(x) автоматически ≥ 0.</p>
-          <div class="math-box">√f(x) = g(x) ⇔ { f(x) = g²(x), g(x) ≥ 0 }</div>`
+        summary: `<div class="space-y-1.5"><p><strong>Равносильность и следствие:</strong> возведение обеих частей √f(x) = g(x) в квадрат даёт уравнение-следствие f(x) = g²(x), в котором могут появиться посторонние корни (где g(x) &lt; 0). Чтобы переход стал равносильным, добавляем условие g(x) ≥ 0.</p></div><div class="math-box">√f(x) = g(x) &nbsp;⇔&nbsp; { f(x) = g²(x), &nbsp; g(x) ≥ 0 }</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Решить √(5x − 4) = x.<br/>Система: { 5x − 4 = x², x ≥ 0 } ⇒ x² − 5x + 4 = 0 ⇒ x = 1 и x = 4. Оба ≥ 0. Ответ: 1; 4.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Условие f(x) ≥ 0 писать НЕ нужно: так как f(x) = g²(x) ≥ 0, оно выполняется автоматически!</div>`
       },
       {
         id: 11, module: 'equations', day: 5,
         text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную неравенству √f(x) > √g(x).',
-        summary: `
-          <p class="mb-2">Если g(x) ≥ 0 и f(x) &gt; g(x), то f(x) автоматически &gt; 0.</p>
-          <div class="math-box">√f(x) &gt; √g(x) ⇔ { f(x) &gt; g(x), g(x) ≥ 0 }</div>`
+        summary: `<div class="space-y-1.5"><p><strong>Идея перехода:</strong> так как обе части √f(x) &gt; √g(x) неотрицательны на ОДЗ, возведение в квадрат сохраняет знак неравенства. Чтобы не потерять ОДЗ, достаточно ограничить меньшее выражение g(x) ≥ 0 — тогда f(x) &gt; g(x) ≥ 0 автоматически.</p></div><div class="math-box">√f(x) &gt; √g(x) &nbsp;⇔&nbsp; { f(x) &gt; g(x), &nbsp; g(x) ≥ 0 }</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Решить √(2x + 5) &gt; √(x − 1).<br/>Система: { 2x + 5 &gt; x − 1, x − 1 ≥ 0 } ⇒ { x &gt; −6, x ≥ 1 } ⇒ x ∈ [1; +∞).</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Если поставить f(x) ≥ 0 вместо g(x) ≥ 0 — это ошибка! Тогда g(x) сможет стать отрицательным.</div>`
       },
       {
         id: 12, module: 'equations', day: 6,
         text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную неравенству √f(x) > g(x).',
-        summary: `
-          <p class="mb-2">Разбираем два случая знака правой части g(x) — совокупность двух систем:</p>
-          <div class="math-box">√f(x) &gt; g(x) ⇔ [ { g(x) &lt; 0, f(x) ≥ 0 } &nbsp;ИЛИ&nbsp; { g(x) ≥ 0, f(x) &gt; g²(x) } ]</div>`
+        summary: `<div class="space-y-1.5"><p><strong>Идея перехода:</strong> знак правой части g(x) неизвестен, поэтому неравенство √f(x) &gt; g(x) распадается на <strong>совокупность двух систем</strong>:</p><ul class="list-disc pl-5 space-y-1"><li>Случай 1: g(x) &lt; 0 — тогда любой неотрицательный корень автоматически больше отрицательного числа, нужно лишь ОДЗ f(x) ≥ 0.</li><li>Случай 2: g(x) ≥ 0 — обе части неотрицательны, возводим в квадрат: f(x) &gt; g²(x).</li></ul></div><div class="math-box">√f(x) &gt; g(x) &nbsp;⇔&nbsp; [ { g(x) &lt; 0, f(x) ≥ 0 } &nbsp;ИЛИ&nbsp; { g(x) ≥ 0, f(x) &gt; g²(x) } ]</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Решить √(x + 2) &gt; x.<br/>1) { x &lt; 0, x + 2 ≥ 0 } ⇒ [−2; 0).<br/>2) { x ≥ 0, x + 2 &gt; x² } ⇒ x² − x − 2 &lt; 0 ⇒ (−1; 2) ∩ [0; +∞) = [0; 2).<br/>Объединяем: x ∈ [−2; 2).</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Самая частая ошибка на зачёте — забыть Случай 1 (когда g(x) &lt; 0) и потерять целый кусок ответа!</div>`
       },
       {
         id: 13, module: 'equations', day: 6,
         text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную неравенству √f(x) < g(x).',
-        summary: `
-          <p class="mb-2">Корень не может быть меньше отрицательного числа или нуля, поэтому g(x) строго &gt; 0:</p>
-          <div class="math-box">√f(x) &lt; g(x) ⇔ { g(x) &gt; 0, f(x) ≥ 0, f(x) &lt; g²(x) }</div>`
+        summary: `<div class="space-y-1.5"><p><strong>Идея перехода:</strong> арифметический квадратный корень √f(x) ≥ 0, поэтому он может быть строго меньше g(x) только если g(x) строго больше 0. При этом подкоренное выражение обязано быть ≥ 0, а после возведения в квадрат f(x) &lt; g²(x).</p></div><div class="math-box">√f(x) &lt; g(x) &nbsp;⇔&nbsp; { g(x) &gt; 0, &nbsp; f(x) ≥ 0, &nbsp; f(x) &lt; g²(x) }</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Решить √(x + 6) &lt; x.<br/>Система: { x &gt; 0, x ≥ −6, x + 6 &lt; x² }.<br/>Из x² − x − 6 &gt; 0 получаем x ∈ (−∞; −2) ∪ (3; +∞). Пересекая с x &gt; 0, получаем x ∈ (3; +∞).</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Здесь обязательно нужны ВСЕ ТРИ условия, особенно f(x) ≥ 0 (оно не следует из f(x) &lt; g²(x))!</div>`
       },
       {
         id: 14, module: 'equations', day: 6,
         text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную уравнению a^(f(x)) = a^(g(x)).',
-        summary: `
-          <p class="mb-2">При постоянном основании a &gt; 0, a ≠ 1 показательная функция монотонна:</p>
-          <div class="math-box">a<sup>f(x)</sup> = a<sup>g(x)</sup> ⇔ f(x) = g(x) &nbsp;(при a &gt; 0, a ≠ 1)</div>
-          <p class="mt-1 text-xs text-slate-600">Если основание зависит от x (a(x) &gt; 0), дополнительно проверяют случай a(x) = 1.</p>`
+        summary: `<div class="space-y-1.5"><p><strong>Показательное уравнение:</strong> при постоянном основании a &gt; 0, a ≠ 1 показательная функция y = a<sup>t</sup> строго монотонна на всей числовой прямой, поэтому каждое значение принимает ровно один раз.</p></div><div class="math-box">a<sup>f(x)</sup> = a<sup>g(x)</sup> &nbsp;⇔&nbsp; f(x) = g(x) &nbsp;(при a &gt; 0, a ≠ 1)</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Решить 3<sup>x² − 2x</sup> = 27.<br/>Запишем 27 = 3³. Так как 3 &gt; 0 и 3 ≠ 1, получаем x² − 2x = 3 ⇒ x² − 2x − 3 = 0 ⇒ x = −1 или x = 3.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Если в уравнении переменное основание a(x) &gt; 0, обязательно отдельно проверь случай a(x) = 1 (1 в любой степени равно 1).</div>`
       },
       {
         id: 15, module: 'equations', day: 7,
         text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную неравенству a^(f(x)) < a^(g(x)).',
-        summary: `
-          <div class="math-box mb-2">a<sup>f(x)</sup> &lt; a<sup>g(x)</sup> ⇔ [ { a &gt; 1, f(x) &lt; g(x) } &nbsp;ИЛИ&nbsp; { 0 &lt; a &lt; 1, f(x) &gt; g(x) } ]</div>
-          <p class="text-xs text-slate-600">Метод рационализации (при a &gt; 0): (a − 1)(f(x) − g(x)) &lt; 0.</p>`
+        summary: `<div class="space-y-1.5"><p><strong>Показательное неравенство:</strong> монотонность y = a<sup>t</sup> зависит от основания a. При a &gt; 1 функция возрастает (знак неравенства сохраняется), при 0 &lt; a &lt; 1 — убывает (знак меняется на противоположный).</p></div><div class="math-box">a<sup>f(x)</sup> &lt; a<sup>g(x)</sup> &nbsp;⇔&nbsp; [ { a &gt; 1, f(x) &lt; g(x) } &nbsp;ИЛИ&nbsp; { 0 &lt; a &lt; 1, f(x) &gt; g(x) } ]<br/>Компактно (метод рационализации при a &gt; 0): (a − 1)(f(x) − g(x)) &lt; 0</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Решить (1/2)<sup>3x − 1</sup> &lt; (1/2)<sup>x + 5</sup>.<br/>Основание 0 &lt; 1/2 &lt; 1 ⇒ меняем знак: 3x − 1 &gt; x + 5 ⇒ 2x &gt; 6 ⇒ x &gt; 3.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Если основание меньше 1 (например, 0,5 или 1/3), ВСЕГДА переворачивай знак неравенства!</div>`
       },
       {
         id: 16, module: 'equations', day: 7,
         text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную уравнению log_a f(x) = log_a g(x).',
-        summary: `
-          <p class="mb-2">При a &gt; 0, a ≠ 1 достаточно потребовать положительность одного из выражений:</p>
-          <div class="math-box">log<sub>a</sub> f(x) = log<sub>a</sub> g(x) ⇔ { f(x) = g(x), f(x) &gt; 0 } &nbsp;(или g(x) &gt; 0)</div>`
+        summary: `<div class="space-y-1.5"><p><strong>Логарифмическое уравнение:</strong> при a &gt; 0, a ≠ 1 функция y = log<sub>a</sub> t определена при t &gt; 0 и строго монотонна. Поэтому равенство логарифмов равносильно равенству аргументов плюс положительность одного из них.</p></div><div class="math-box">log<sub>a</sub> f(x) = log<sub>a</sub> g(x) &nbsp;⇔&nbsp; { f(x) = g(x), &nbsp; f(x) &gt; 0 } &nbsp;(или g(x) &gt; 0, при a &gt; 0, a ≠ 1)</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Решить log<sub>3</sub>(x² − 3) = log<sub>3</sub>(2x).<br/>Система: { x² − 3 = 2x, 2x &gt; 0 } ⇒ x² − 2x − 3 = 0 ⇒ x = 3 и x = −1. Условию 2x &gt; 0 удовлетворяет только x = 3.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Обязательно проверяй строгое неравенство &gt; 0 (не ≥ 0!), логарифм нуля не существует.</div>`
       },
       {
         id: 17, module: 'equations', day: 7,
         text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную неравенству log_a f(x) > log_a g(x).',
-        summary: `
-          <div class="math-box mb-2">log<sub>a</sub> f(x) &gt; log<sub>a</sub> g(x) ⇔<br/>
-          [ { a &gt; 1, f(x) &gt; g(x), g(x) &gt; 0 } &nbsp;ИЛИ&nbsp; { 0 &lt; a &lt; 1, f(x) &lt; g(x), f(x) &gt; 0 } ]</div>
-          <p class="text-xs text-slate-600">Обрати внимание: ограничиваем &gt; 0 именно меньшее выражение, большее станет &gt; 0 автоматически.</p>`
+        summary: `<div class="space-y-1.5"><p><strong>Логарифмическое неравенство:</strong> при a &gt; 1 знак сохраняется и ограничиваем &gt; 0 правую (меньшую) часть; при 0 &lt; a &lt; 1 знак меняется и ограничиваем &gt; 0 левую (меньшую) часть.</p></div><div class="math-box">log<sub>a</sub> f(x) &gt; log<sub>a</sub> g(x) &nbsp;⇔&nbsp;<br/>[ { a &gt; 1, f(x) &gt; g(x), g(x) &gt; 0 } &nbsp;ИЛИ&nbsp; { 0 &lt; a &lt; 1, f(x) &lt; g(x), f(x) &gt; 0 } ]</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Решить log<sub>0,2</sub>(2x − 4) &gt; log<sub>0,2</sub>(x + 1).<br/>Так как 0 &lt; 0,2 &lt; 1: { 2x − 4 &lt; x + 1, 2x − 4 &gt; 0 } ⇒ { x &lt; 5, x &gt; 2 } ⇒ x ∈ (2; 5).</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Запомни правило: условие «&gt; 0» всегда пишем для ТОГО выражения, которое оказалось МЕНЬШЕ!</div>`
       },
       {
         id: 18, module: 'solids', day: 8,
         text: 'Цилиндр: его образующая, высота, радиус. Выписать формулу площади боковой поверхности цилиндра, формулу полной поверхности цилиндра, формулу объема цилиндра.',
-        summary: `
-          <p class="mb-2">В прямом круговом цилиндре образующая l равна высоте h (l = h), R — радиус основания.</p>
-          <div class="math-box">
-            S<sub>бок</sub> = 2πRh<br/>
-            S<sub>полн</sub> = 2πRh + 2πR² = 2πR(R + h)<br/>
-            V = πR²h
-          </div>`
+        summary: `<div class="space-y-1.5"><p><strong>Прямой круговой цилиндр</strong> — тело, полученное вращением прямоугольника вокруг одной из его сторон. <strong>Радиус R</strong> — радиус круга в основании; <strong>высота h</strong> — расстояние между плоскостями оснований; <strong>образующая l</strong> — отрезок боковой поверхности, соединяющий соответствующие точки окружностей оснований (в прямом цилиндре l = h).</p></div><div class="math-box">S<sub>бок</sub> = 2πRh &nbsp;|&nbsp; S<sub>полн</sub> = 2πRh + 2πR² = 2πR(R + h) &nbsp;|&nbsp; V = πR²h</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Осевое сечение цилиндра — квадрат со стороной 6 см.<br/>Тогда h = 6, диаметр 2R = 6 ⇒ R = 3.<br/>S<sub>бок</sub> = 2π·3·6 = 36π см²; S<sub>полн</sub> = 36π + 18π = 54π см²; V = π·9·6 = 54π см³.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Осевое сечение прямого цилиндра — прямоугольник со сторонами 2R и h; развёртка боковой поверхности — прямоугольник со сторонами 2πR и h.</div>`
       },
       {
         id: 19, module: 'solids', day: 8,
         text: 'Конус: его образующая, высота, радиус. Выписать формулу площади боковой поверхности конуса, формулу полной поверхности конуса, формулу объема конуса.',
-        summary: `
-          <p class="mb-2">Связь элементов прямого конуса: l² = R² + h² (l — образующая, h — высота, R — радиус основания).</p>
-          <div class="math-box">
-            S<sub>бок</sub> = πRl<br/>
-            S<sub>полн</sub> = πRl + πR² = πR(R + l)<br/>
-            V = <span class="frac"><span>1</span><span>3</span></span>πR²h
-          </div>`
+        summary: `<div class="space-y-1.5"><p><strong>Прямой круговой конус</strong> — тело, полученное вращением прямоугольного треугольника вокруг одного из катетов. <strong>Радиус R</strong> — радиус основания; <strong>высота h</strong> — перпендикуляр из вершины к основанию; <strong>образующая l</strong> — отрезок, соединяющий вершину с точкой окружности основания (l² = R² + h²).</p></div><div class="math-box">l² = R² + h² &nbsp;|&nbsp; S<sub>бок</sub> = πRl &nbsp;|&nbsp; S<sub>полн</sub> = πR(R + l) &nbsp;|&nbsp; V = <span class="frac"><span>1</span><span>3</span></span>πR²h</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">В конусе R = 3, h = 4.<br/>По теореме Пифагора l = √(3² + 4²) = 5.<br/>S<sub>бок</sub> = π·3·5 = 15π; S<sub>полн</sub> = 15π + 9π = 24π; V = (1/3)π·9·4 = 12π.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Не путай l и h: в формуле площади боковой поверхности стоит образующая l, а в формуле объёма — высота h!</div>`
       },
       {
         id: 20, module: 'solids', day: 9,
         text: 'Уравнение сферы. Площадь поверхности сферы. Формула объема шара с заданным радиусом.',
-        summary: `
-          <p class="mb-2">Сфера с центром O(x<sub>0</sub>; y<sub>0</sub>; z<sub>0</sub>) и радиусом R:</p>
-          <div class="math-box">
-            (x − x<sub>0</sub>)² + (y − y<sub>0</sub>)² + (z − z<sub>0</sub>)² = R²<br/>
-            S<sub>сферы</sub> = 4πR²<br/>
-            V<sub>шара</sub> = <span class="frac"><span>4</span><span>3</span></span>πR³
-          </div>`
+        summary: `<div class="space-y-1.5"><p><strong>Сфера</strong> — поверхность, состоящая из всех точек пространства, находящихся на данном расстоянии R (радиус) от данной точки O(x<sub>0</sub>; y<sub>0</sub>; z<sub>0</sub>) (центр). <strong>Шар</strong> — тело, ограниченное сферой (включая её внутренние точки).</p></div><div class="math-box"><strong>Уравнение сферы:</strong> (x − x<sub>0</sub>)² + (y − y<sub>0</sub>)² + (z − z<sub>0</sub>)² = R²<br/>S<sub>сферы</sub> = 4πR² &nbsp;|&nbsp; V<sub>шара</sub> = <span class="frac"><span>4</span><span>3</span></span>πR³</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Найти центр и радиус сферы x² + y² + z² − 4x + 6y − 3 = 0.<br/>Выделяем полные квадраты: (x − 2)² − 4 + (y + 3)² − 9 + z² − 3 = 0 ⇒ (x − 2)² + (y + 3)² + z² = 16.<br/>Центр O(2; −3; 0), R = 4, S = 64π, V = 256π/3.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Производная объёма шара по радиусу равна площади сферы: (4/3·πR³)' = 4πR² — отличный способ никогда не перепутать коэффициенты!</div>`
       },
       {
         id: 21, module: 'solids', day: 9,
         text: 'Усеченный конус: его образующая, высота, радиусы оснований. Формула полной поверхности усеченного конуса. Формула объема усеченного конуса.',
-        summary: `
-          <p class="mb-2">Радиусы оснований R и r, высота h, образующая l = √(h² + (R − r)²).</p>
-          <div class="math-box">
-            S<sub>бок</sub> = π(R + r)l<br/>
-            S<sub>полн</sub> = π(R + r)l + πR² + πr²<br/>
-            V = <span class="frac"><span>1</span><span>3</span></span>πh(R² + Rr + r²)
-          </div>`
+        summary: `<div class="space-y-1.5"><p><strong>Усечённый конус</strong> — часть конуса, заключённая между его основанием и секущей плоскостью, параллельной основанию (получается вращением прямоугольной трапеции вокруг меньшей боковой стороны). Имеет два основания радиусов R и r, высоту h и образующую l.</p></div><div class="math-box">l² = h² + (R − r)² &nbsp;|&nbsp; S<sub>бок</sub> = π(R + r)l<br/>S<sub>полн</sub> = π(R + r)l + πR² + πr² &nbsp;|&nbsp; V = <span class="frac"><span>1</span><span>3</span></span>πh(R² + Rr + r²)</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">R = 6, r = 2, h = 3.<br/>Образующая l = √(3² + (6 − 2)²) = √(9 + 16) = 5.<br/>S<sub>полн</sub> = π(6 + 2)·5 + 36π + 4π = 80π; V = (1/3)π·3·(36 + 12 + 4) = 52π.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> В формуле объёма внутри скобки неполный квадрат (R² + Rr + r²), без двойки перед Rr!</div>`
       },
       {
         id: 22, module: 'vectors', day: 10,
         text: 'Формула нахождения координат вектора в пространстве по координатам его начала и конца. Формула нахождения координат произведения вектора на число в пространстве. Скалярное произведение векторов – формула нахождения.',
-        summary: `
-          <div class="math-box">
-            <strong>Вектор по точкам A и B:</strong> AB⃗ = (x<sub>B</sub>−x<sub>A</sub>; y<sub>B</sub>−y<sub>A</sub>; z<sub>B</sub>−z<sub>A</sub>)<br/>
-            <strong>Умножение на число k:</strong> k·a⃗ = (k·a<sub>x</sub>; k·a<sub>y</sub>; k·a<sub>z</sub>)<br/>
-            <strong>Скалярное произведение:</strong> a⃗·b⃗ = |a⃗|·|b⃗|·cos φ = a<sub>x</sub>b<sub>x</sub> + a<sub>y</sub>b<sub>y</sub> + a<sub>z</sub>b<sub>z</sub>
-          </div>`
+        summary: `<div class="space-y-1.5"><p><strong>Координаты вектора</strong> равны разностям соответствующих координат конца и начала. При <strong>умножении вектора на число k</strong> каждая его координата умножается на k. <strong>Скалярное произведение</strong> двух векторов — это число, равное произведению их длин на косинус угла между ними (или сумме произведений соответствующих координат).</p></div><div class="math-box">AB⃗ = (x<sub>B</sub>−x<sub>A</sub>; y<sub>B</sub>−y<sub>A</sub>; z<sub>B</sub>−z<sub>A</sub>) &nbsp;|&nbsp; k·a⃗ = (ka<sub>x</sub>; ka<sub>y</sub>; ka<sub>z</sub>)<br/>a⃗·b⃗ = |a⃗|·|b⃗|·cos φ = a<sub>x</sub>b<sub>x</sub> + a<sub>y</sub>b<sub>y</sub> + a<sub>z</sub>b<sub>z</sub></div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">A(1; 2; −1), B(3; −2; 4) ⇒ AB⃗ = (2; −4; 5).<br/>Вектор 3·AB⃗ = (6; −12; 15).<br/>Если c⃗ = (1; 2; 1), то AB⃗·c⃗ = 2·1 + (−4)·2 + 5·1 = 2 − 8 + 5 = −1.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Скалярное произведение — это ЧИСЛО (скаляр), а не вектор! И всегда вычитай «конец минус начало».</div>`
       },
       {
         id: 23, module: 'vectors', day: 10,
         text: 'Косинус угла между векторами – формула нахождения. Условие перпендикулярности векторов в пространстве. Условие коллинеарности векторов в пространстве. Привести примеры.',
-        summary: `
-          <div class="math-box mb-2">
-            cos φ = <span class="frac"><span>a<sub>x</sub>b<sub>x</sub> + a<sub>y</sub>b<sub>y</sub> + a<sub>z</sub>b<sub>z</sub></span><span>√(a<sub>x</sub>²+a<sub>y</sub>²+a<sub>z</sub>²) · √(b<sub>x</sub>²+b<sub>y</sub>²+b<sub>z</sub>²)</span></span><br/>
-            <strong>Перпендикулярность (a⃗ ⊥ b⃗):</strong> a<sub>x</sub>b<sub>x</sub> + a<sub>y</sub>b<sub>y</sub> + a<sub>z</sub>b<sub>z</sub> = 0<br/>
-            <strong>Коллинеарность (a⃗ ∥ b⃗):</strong> b⃗ = k·a⃗ ⇔ a<sub>x</sub>/b<sub>x</sub> = a<sub>y</sub>/b<sub>y</sub> = a<sub>z</sub>/b<sub>z</sub>
-          </div>
-          <p class="text-xs text-slate-600">Пример: (1; 2; −1) ⊥ (2; 0; 2), т.к. 2 + 0 − 2 = 0.</p>`
+        summary: `<div class="space-y-1.5"><p><strong>Угол между ненулевыми векторами</strong> находится из формулы скалярного произведения. Векторы <strong>перпендикулярны</strong> тогда и только тогда, когда их скалярное произведение равно 0. Векторы <strong>коллинеарны</strong> (лежат на одной или параллельных прямых), если их координаты пропорциональны.</p></div><div class="math-box">cos φ = <span class="frac"><span>a<sub>x</sub>b<sub>x</sub> + a<sub>y</sub>b<sub>y</sub> + a<sub>z</sub>b<sub>z</sub></span><span>√(a<sub>x</sub>²+a<sub>y</sub>²+a<sub>z</sub>²) · √(b<sub>x</sub>²+b<sub>y</sub>²+b<sub>z</sub>²)</span></span><br/>a⃗ ⊥ b⃗ ⇔ a<sub>x</sub>b<sub>x</sub> + a<sub>y</sub>b<sub>y</sub> + a<sub>z</sub>b<sub>z</sub> = 0 &nbsp;|&nbsp; a⃗ ∥ b⃗ ⇔ b⃗ = k·a⃗ ⇔ a<sub>x</sub>/b<sub>x</sub> = a<sub>y</sub>/b<sub>y</sub> = a<sub>z</sub>/b<sub>z</sub></div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">1) Перпендикулярность: a⃗ = (1; −2; 3), b⃗ = (4; 5; 2) ⇒ a⃗·b⃗ = 4 − 10 + 6 = 0 ⇒ a⃗ ⊥ b⃗.<br/>2) Коллинеарность: c⃗ = (2; −4; 6) и d⃗ = (−1; 2; −3): 2/(−1) = −4/2 = 6/(−3) = −2 ⇒ c⃗ ∥ d⃗.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Если в косинусе угла между векторами получился минус — это нормально (значит угол тупой, от 90° до 180°).</div>`
       },
       {
         id: 24, module: 'vectors', day: 10,
         text: 'Определение компланарности векторов в пространстве. Признак компланарности векторов. Привести примеры.',
-        summary: `
-          <ul class="list-disc pl-5 space-y-1.5">
-            <li><strong>Определение:</strong> векторы называются компланарными, если при откладывании от одной точки они лежат в одной плоскости (или параллельны одной плоскости).</li>
-            <li><strong>Признак:</strong> если вектор c⃗ можно разложить по двум неколлинеарным векторам a⃗ и b⃗ (c⃗ = x·a⃗ + y·b⃗), то a⃗, b⃗, c⃗ компланарны.</li>
-            <li><strong>Координатный критерий:</strong> определитель 3×3 из координат векторов равен 0 (смешанное произведение (a⃗, b⃗, c⃗) = 0).</li>
-          </ul>`
+        summary: `<div class="space-y-1.5"><p><strong>Определение компланарности:</strong> векторы называются компланарными, если при откладывании от одной и той же точки они лежат в одной плоскости (эквивалентно: параллельны одной плоскости). Любые два вектора всегда компланарны.</p><p><strong>Признак компланарности трёх векторов:</strong> если вектор c⃗ можно разложить по двум неколлинеарным векторам a⃗ и b⃗ (c⃗ = x·a⃗ + y·b⃗), то a⃗, b⃗, c⃗ компланарны. В координатах: определитель 3×3 из их координат равен 0.</p></div><div class="math-box">c⃗ = x·a⃗ + y·b⃗ &nbsp;⇔&nbsp; (a⃗, b⃗, c⃗) = det | a⃗; b⃗; c⃗ | = 0</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Проверить a⃗ = (1; 2; 0), b⃗ = (0; 1; 1), c⃗ = (2; 5; 1).<br/>Замечаем: 2a⃗ + b⃗ = (2; 4; 0) + (0; 1; 1) = (2; 5; 1) = c⃗ (и определитель = 1·(1−5) − 2·(0−2) + 0 = −4 + 4 = 0) ⇒ векторы компланарны.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Если среди трёх векторов хотя бы два коллинеарны (или один нулевой), то вся тройка автоматически компланарна!</div>`
       },
       {
         id: 25, module: 'analytic', day: 11,
         text: 'Аналитическая геометрия на плоскости. Уравнение прямой с угловым коэффициентом. Вычисление угла между двумя прямыми, условия параллельности и перпендикулярности прямых. Привести примеры.',
-        summary: `
-          <div class="math-box">
-            <strong>Уравнение:</strong> y = kx + b (k = tg α)<br/>
-            <strong>Угол между прямыми:</strong> tg φ = |<span class="frac"><span>k<sub>2</sub> − k<sub>1</sub></span><span>1 + k<sub>1</sub>k<sub>2</sub></span></span>|<br/>
-            <strong>Параллельность:</strong> k<sub>1</sub> = k<sub>2</sub> &nbsp;|&nbsp; <strong>Перпендикулярность:</strong> k<sub>1</sub> · k<sub>2</sub> = −1
-          </div>`
+        summary: `<div class="space-y-1.5"><p><strong>Уравнение прямой с угловым коэффициентом</strong> задаёт любую невертикальную прямую на плоскости: k = tg α — тангенс угла наклона к оси Ox, b — ордината пересечения с осью Oy.</p><p><strong>Угол между двумя прямыми</strong> выводится из формулы tg(α<sub>2</sub> − α<sub>1</sub>). Параллельные прямые имеют равные угловые коэффициенты, перпендикулярные — произведение коэффициентов равно −1.</p></div><div class="math-box">y = kx + b &nbsp;|&nbsp; tg φ = |<span class="frac"><span>k<sub>2</sub> − k<sub>1</sub></span><span>1 + k<sub>1</sub>k<sub>2</sub></span></span>|<br/>Параллельность: k<sub>1</sub> = k<sub>2</sub> &nbsp;|&nbsp; Перпендикулярность: k<sub>1</sub> · k<sub>2</sub> = −1</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Найти острый угол между y = 2x + 1 и y = (1/3)x − 2.<br/>tg φ = |(2 − 1/3) / (1 + 2·1/3)| = |(5/3) / (5/3)| = 1 ⇒ φ = 45°.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Вертикальная прямая x = c не имеет углового коэффициента (tg 90° не существует) — её задают общим уравнением.</div>`
       },
       {
         id: 26, module: 'analytic', day: 11,
         text: 'Аналитическая геометрия на плоскости. Общее уравнение прямой. Условия параллельности и перпендикулярности прямых, заданных в общем виде. Привести примеры.',
-        summary: `
-          <div class="math-box">
-            <strong>Общее уравнение:</strong> Ax + By + C = 0, нормальный вектор n⃗ = (A; B)<br/>
-            <strong>Параллельность:</strong> A<sub>1</sub>/A<sub>2</sub> = B<sub>1</sub>/B<sub>2</sub> (или A<sub>1</sub>B<sub>2</sub> − A<sub>2</sub>B<sub>1</sub> = 0)<br/>
-            <strong>Перпендикулярность:</strong> A<sub>1</sub>A<sub>2</sub> + B<sub>1</sub>B<sub>2</sub> = 0
-          </div>`
+        summary: `<div class="space-y-1.5"><p><strong>Общее уравнение прямой на плоскости:</strong> Ax + By + C = 0 (где A² + B² ≠ 0). Геометрический смысл коэффициентов: вектор <strong>n⃗ = (A; B)</strong> перпендикулярен прямой (нормальный вектор), а вектор s⃗ = (−B; A) — направляющий.</p></div><div class="math-box">Ax + By + C = 0, &nbsp; n⃗ = (A; B)<br/>Параллельность: <span class="frac"><span>A<sub>1</sub></span><span>A<sub>2</sub></span></span> = <span class="frac"><span>B<sub>1</sub></span><span>B<sub>2</sub></span></span> (≠ C<sub>1</sub>/C<sub>2</sub>; если =, совпадают)<br/>Перпендикулярность: A<sub>1</sub>A<sub>2</sub> + B<sub>1</sub>B<sub>2</sub> = 0</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Прямые 2x − 3y + 5 = 0 и 4x − 6y − 1 = 0: 2/4 = (−3)/(−6) = 1/2 ≠ 5/(−1) ⇒ параллельны.<br/>Прямые 2x − 3y + 5 = 0 и 3x + 2y − 7 = 0: 2·3 + (−3)·2 = 0 ⇒ перпендикулярны.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Условие перпендикулярности прямых — это просто скалярное произведение их нормалей n⃗<sub>1</sub>·n⃗<sub>2</sub> = 0!</div>`
       },
       {
         id: 27, module: 'analytic', day: 11,
         text: 'Аналитическая геометрия на плоскости. Уравнение прямой «в отрезках». Уравнение прямой, проходящей через две данные точки. Привести примеры.',
-        summary: `
-          <div class="math-box">
-            <strong>В отрезках:</strong> <span class="frac"><span>x</span><span>a</span></span> + <span class="frac"><span>y</span><span>b</span></span> = 1 (отсекает отрезки a на Ox и b на Oy)<br/>
-            <strong>Через две точки M<sub>1</sub>(x<sub>1</sub>; y<sub>1</sub>) и M<sub>2</sub>(x<sub>2</sub>; y<sub>2</sub>):</strong> <span class="frac"><span>x − x<sub>1</sub></span><span>x<sub>2</sub> − x<sub>1</sub></span></span> = <span class="frac"><span>y − y<sub>1</sub></span><span>y<sub>2</sub> − y<sub>1</sub></span></span>
-          </div>`
+        summary: `<div class="space-y-1.5"><p><strong>Уравнение прямой «в отрезках»</strong> удобно для быстрого построения: числа a и b показывают точки пересечения прямой с осями Ox (a; 0) и Oy (0; b). Применимо, если прямая не проходит через начало координат и не параллельна осям.</p><p><strong>Уравнение прямой через две точки M<sub>1</sub>(x<sub>1</sub>; y<sub>1</sub>) и M<sub>2</sub>(x<sub>2</sub>; y<sub>2</sub>)</strong> выражает коллинеарность векторов M<sub>1</sub>M и M<sub>1</sub>M<sub>2</sub>.</p></div><div class="math-box"><strong>В отрезках:</strong> <span class="frac"><span>x</span><span>a</span></span> + <span class="frac"><span>y</span><span>b</span></span> = 1 &nbsp;|&nbsp; <strong>Через 2 точки:</strong> <span class="frac"><span>x − x<sub>1</sub></span><span>x<sub>2</sub> − x<sub>1</sub></span></span> = <span class="frac"><span>y − y<sub>1</sub></span><span>y<sub>2</sub> − y<sub>1</sub></span></span></div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Провести прямую через A(1; 2) и B(4; 8): (x − 1)/(4 − 1) = (y − 2)/(8 − 2) ⇒ (x − 1)/3 = (y − 2)/6 ⇒ 2x − 2 = y − 2 ⇒ y = 2x.<br/>В отрезках: 2x + 3y = 6 ⇒ x/3 + y/2 = 1 (отрезки a = 3, b = 2).</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> В уравнении в отрезках справа ОБЯЗАТЕЛЬНО стоит +1, а перед дробями знаки «+» (минусы прячутся внутрь a и b).</div>`
       },
       {
         id: 28, module: 'analytic', day: 12,
         text: 'Аналитическая геометрия на плоскости. Нормальное уравнение прямой. Расстояние от точки до прямой. Привести примеры.',
-        summary: `
-          <div class="math-box mb-2">
-            <strong>Нормальное уравнение:</strong> x·cos α + y·sin α − p = 0 (p ≥ 0 — расстояние от O(0;0) до прямой)<br/>
-            <strong>Нормирующий множитель:</strong> μ = ±1 / √(A² + B²) (знак противоположен знаку C)<br/>
-            <strong>Расстояние от M<sub>0</sub>(x<sub>0</sub>; y<sub>0</sub>):</strong> d = <span class="frac"><span>|Ax<sub>0</sub> + By<sub>0</sub> + C|</span><span>√(A² + B²)</span></span>
-          </div>`
+        summary: `<div class="space-y-1.5"><p><strong>Нормальное уравнение прямой на плоскости:</strong> x·cos α + y·sin α − p = 0, где p ≥ 0 — длина перпендикуляра из начала координат O(0; 0) к прямой, а α — угол между этим перпендикуляром и осью Ox. Чтобы привести Ax + By + C = 0 к нормальному виду, умножают на нормирующий множитель μ = ±1/√(A²+B²), знак которого противоположен знаку C.</p></div><div class="math-box">x·cos α + y·sin α − p = 0 (p ≥ 0)<br/><strong>Расстояние от M<sub>0</sub>(x<sub>0</sub>; y<sub>0</sub>) до Ax + By + C = 0:</strong> d = <span class="frac"><span>|Ax<sub>0</sub> + By<sub>0</sub> + C|</span><span>√(A² + B²)</span></span></div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Привести 3x − 4y + 10 = 0 к нормальному виду и найти расстояние от M<sub>0</sub>(1; 2).<br/>C = +10 &gt; 0 ⇒ μ = −1/√(9+16) = −1/5 ⇒ −(3/5)x + (4/5)y − 2 = 0 (p = 2).<br/>d = |3·1 − 4·2 + 10| / 5 = |5| / 5 = 1.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Знак нормирующего множителя μ всегда ПРОТИВОПОЛОЖЕН знаку C, чтобы свободный член (−p) стал неположительным!</div>`
       },
       {
         id: 29, module: 'analytic', day: 12,
         text: 'Аналитическая геометрия в пространстве. Нормальное уравнение плоскости. Вывод формулы для расстояния от точки до плоскости. Привести примеры.',
-        summary: `
-          <div class="math-box mb-2">
-            <strong>Нормальное уравнение:</strong> x·cos α + y·cos β + z·cos γ − p = 0 (p ≥ 0)<br/>
-            <strong>Расстояние от M<sub>0</sub>(x<sub>0</sub>; y<sub>0</sub>; z<sub>0</sub>):</strong> d = <span class="frac"><span>|Ax<sub>0</sub> + By<sub>0</sub> + Cz<sub>0</sub> + D|</span><span>√(A² + B² + C²)</span></span>
-          </div>
-          <p class="text-xs text-slate-600"><strong>Идея вывода:</strong> берём точку M<sub>1</sub> на плоскости, проецируем вектор M<sub>1</sub>M<sub>0</sub> на единичный вектор нормали n⃗/|n⃗| и используем Ax<sub>1</sub>+By<sub>1</sub>+Cz<sub>1</sub> = −D.</p>`
+        summary: `<div class="space-y-1.5"><p><strong>Нормальное уравнение плоскости:</strong> x·cos α + y·cos β + z·cos γ − p = 0, где (cos α; cos β; cos γ) — единичный вектор нормали e⃗, направленный от начала координат к плоскости, p ≥ 0 — расстояние от O до плоскости.</p><p><strong>Вывод формулы расстояния от M<sub>0</sub>(x<sub>0</sub>; y<sub>0</sub>; z<sub>0</sub>) до плоскости Ax + By + Cz + D = 0:</strong> возьмём любую точку M<sub>1</sub>(x<sub>1</sub>; y<sub>1</sub>; z<sub>1</sub>) на плоскости. Расстояние d равно модулю проекции вектора M<sub>1</sub>M<sub>0</sub> на единичную нормаль n⃗/|n⃗|: d = |M<sub>1</sub>M<sub>0</sub> · n⃗| / |n⃗| = |A(x<sub>0</sub>−x<sub>1</sub>) + B(y<sub>0</sub>−y<sub>1</sub>) + C(z<sub>0</sub>−z<sub>1</sub>)| / √(A²+B²+C²). Так как M<sub>1</sub> лежит на плоскости, −Ax<sub>1</sub>−By<sub>1</sub>−Cz<sub>1</sub> = D, откуда получаем итоговую формулу.</p></div><div class="math-box">x·cos α + y·cos β + z·cos γ − p = 0 &nbsp;|&nbsp; d = <span class="frac"><span>|Ax<sub>0</sub> + By<sub>0</sub> + Cz<sub>0</sub> + D|</span><span>√(A² + B² + C²)</span></span></div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Найти расстояние от M<sub>0</sub>(2; −1; 3) до плоскости 2x + y − 2z + 5 = 0.<br/>d = |2·2 + 1·(−1) − 2·3 + 5| / √(4 + 1 + 4) = |4 − 1 − 6 + 5| / 3 = 2/3.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Вывод формулы расстояния занимает 3 строчки через проекцию вектора M<sub>1</sub>M<sub>0</sub> на нормаль — обязательно проговори его!</div>`
       },
       {
         id: 30, module: 'analytic', day: 13,
         text: 'Аналитическая геометрия в пространстве. Общее уравнение плоскости. Взаимное расположение плоскостей. Вычисление угла между плоскостями. Условие параллельности и перпендикулярности плоскостей. Привести примеры.',
-        summary: `
-          <div class="math-box">
-            <strong>Общее уравнение:</strong> Ax + By + Cz + D = 0, нормаль n⃗ = (A; B; C)<br/>
-            <strong>Угол:</strong> cos φ = |n⃗<sub>1</sub>·n⃗<sub>2</sub>| / (|n⃗<sub>1</sub>|·|n⃗<sub>2</sub>|)<br/>
-            <strong>Параллельны:</strong> A<sub>1</sub>/A<sub>2</sub> = B<sub>1</sub>/B<sub>2</sub> = C<sub>1</sub>/C<sub>2</sub> (≠ D<sub>1</sub>/D<sub>2</sub>; если =, то совпадают)<br/>
-            <strong>Перпендикулярны:</strong> A<sub>1</sub>A<sub>2</sub> + B<sub>1</sub>B<sub>2</sub> + C<sub>1</sub>C<sub>2</sub> = 0
-          </div>`
+        summary: `<div class="space-y-1.5"><p><strong>Общее уравнение плоскости:</strong> Ax + By + Cz + D = 0 (A²+B²+C² ≠ 0), где <strong>n⃗ = (A; B; C)</strong> — вектор нормали. Две плоскости в пространстве могут пересекаться (по прямой), быть параллельными или совпадать. Острый угол между плоскостями равен углу между их нормалями.</p></div><div class="math-box">cos φ = <span class="frac"><span>|A<sub>1</sub>A<sub>2</sub> + B<sub>1</sub>B<sub>2</sub> + C<sub>1</sub>C<sub>2</sub>|</span><span>√(A<sub>1</sub>²+B<sub>1</sub>²+C<sub>1</sub>²) · √(A<sub>2</sub>²+B<sub>2</sub>²+C<sub>2</sub>²)</span></span><br/>∥: A<sub>1</sub>/A<sub>2</sub> = B<sub>1</sub>/B<sub>2</sub> = C<sub>1</sub>/C<sub>2</sub> (≠ D<sub>1</sub>/D<sub>2</sub>) &nbsp;|&nbsp; ⊥: A<sub>1</sub>A<sub>2</sub> + B<sub>1</sub>B<sub>2</sub> + C<sub>1</sub>C<sub>2</sub> = 0</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Найти угол между x + y − 2 = 0 и y + z − 5 = 0.<br/>n⃗<sub>1</sub> = (1; 1; 0), n⃗<sub>2</sub> = (0; 1; 1). cos φ = |0 + 1 + 0| / (√2 · √2) = 1/2 ⇒ φ = 60°.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> В формуле угла между плоскостями в числителе стоит МОДУЛЬ, потому что углом между плоскостями считают острый угол (0° ≤ φ ≤ 90°).</div>`
       },
       {
         id: 31, module: 'analytic', day: 13,
         text: 'Аналитическая геометрия в пространстве. Уравнение плоскости в отрезках. Уравнение плоскости, проходящей через три заданные точки. Привести примеры.',
-        summary: `
-          <div class="math-box mb-2">
-            <strong>В отрезках:</strong> <span class="frac"><span>x</span><span>a</span></span> + <span class="frac"><span>y</span><span>b</span></span> + <span class="frac"><span>z</span><span>c</span></span> = 1<br/>
-            <strong>Через 3 точки M<sub>1</sub>, M<sub>2</sub>, M<sub>3</sub>:</strong> условие компланарности векторов M<sub>1</sub>M, M<sub>1</sub>M<sub>2</sub>, M<sub>1</sub>M<sub>3</sub>:<br/>
-            det [ (x−x<sub>1</sub>, y−y<sub>1</sub>, z−z<sub>1</sub>); (x<sub>2</sub>−x<sub>1</sub>, y<sub>2</sub>−y<sub>1</sub>, z<sub>2</sub>−z<sub>1</sub>); (x<sub>3</sub>−x<sub>1</sub>, y<sub>3</sub>−y<sub>1</sub>, z<sub>3</sub>−z<sub>1</sub>) ] = 0
-          </div>`
+        summary: `<div class="space-y-1.5"><p><strong>Уравнение плоскости в отрезках:</strong> x/a + y/b + z/c = 1, где a, b, c — ненулевые отрезки, отсекаемые плоскостью на осях Ox, Oy, Oz.</p><p><strong>Плоскость через 3 неколлинеарные точки M<sub>1</sub>, M<sub>2</sub>, M<sub>3</sub>:</strong> текущая точка M(x; y; z) лежит в плоскости тогда и только тогда, когда векторы M<sub>1</sub>M, M<sub>1</sub>M<sub>2</sub>, M<sub>1</sub>M<sub>3</sub> компланарны (их определитель 3×3 равен 0).</p></div><div class="math-box"><span class="frac"><span>x</span><span>a</span></span> + <span class="frac"><span>y</span><span>b</span></span> + <span class="frac"><span>z</span><span>c</span></span> = 1 &nbsp;|&nbsp; det [ (x−x<sub>1</sub>, y−y<sub>1</sub>, z−z<sub>1</sub>); (x<sub>2</sub>−x<sub>1</sub>, y<sub>2</sub>−y<sub>1</sub>, z<sub>2</sub>−z<sub>1</sub>); (x<sub>3</sub>−x<sub>1</sub>, y<sub>3</sub>−y<sub>1</sub>, z<sub>3</sub>−z<sub>1</sub>) ] = 0</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Через A(2;0;0), B(0;3;0), C(0;0;6) сразу пишем в отрезках: x/2 + y/3 + z/6 = 1 ⇒ 3x + 2y + z − 6 = 0.<br/>Проверка: все три точки обращают уравнение в 0!</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Если в задаче точки лежат на осях координат — уравнение в отрезках экономит 5 минут вместо раскрытия определителя 3×3.</div>`
       },
       {
         id: 32, module: 'analytic', day: 14,
         text: 'Аналитическая геометрия в пространстве. Уравнения прямой в пространстве. Различные виды уравнений прямой в пространстве (векторное, параметрическое, каноническое, как пересечение двух плоскостей). Привести примеры.',
-        summary: `
-          <p class="mb-1.5">Точка M<sub>0</sub>(x<sub>0</sub>; y<sub>0</sub>; z<sub>0</sub>) и направляющий вектор s⃗ = (m; n; p):</p>
-          <div class="math-box">
-            <strong>Векторное:</strong> r⃗ = r⃗<sub>0</sub> + t·s⃗<br/>
-            <strong>Параметрическое:</strong> x = x<sub>0</sub>+mt, y = y<sub>0</sub>+nt, z = z<sub>0</sub>+pt<br/>
-            <strong>Каноническое:</strong> (x−x<sub>0</sub>)/m = (y−y<sub>0</sub>)/n = (z−z<sub>0</sub>)/p<br/>
-            <strong>Пересечение плоскостей:</strong> { A<sub>1</sub>x+B<sub>1</sub>y+C<sub>1</sub>z+D<sub>1</sub>=0, A<sub>2</sub>x+B<sub>2</sub>y+C<sub>2</sub>z+D<sub>2</sub>=0 }
-          </div>`
+        summary: `<div class="space-y-1.5"><p>Прямая в пространстве однозначно задаётся точкой M<sub>0</sub>(x<sub>0</sub>; y<sub>0</sub>; z<sub>0</sub>) и ненулевым направляющим вектором <strong>s⃗ = (m; n; p)</strong>, либо как линия пересечения двух непараллельных плоскостей.</p></div><div class="math-box"><strong>Векторное:</strong> r⃗ = r⃗<sub>0</sub> + t·s⃗<br/><strong>Параметрическое:</strong> x = x<sub>0</sub>+mt, &nbsp; y = y<sub>0</sub>+nt, &nbsp; z = z<sub>0</sub>+pt (t ∈ R)<br/><strong>Каноническое:</strong> (x−x<sub>0</sub>)/m = (y−y<sub>0</sub>)/n = (z−z<sub>0</sub>)/p<br/><strong>Пересечение плоскостей:</strong> { A<sub>1</sub>x+B<sub>1</sub>y+C<sub>1</sub>z+D<sub>1</sub>=0, &nbsp; A<sub>2</sub>x+B<sub>2</sub>y+C<sub>2</sub>z+D<sub>2</sub>=0 }</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Прямая через M<sub>0</sub>(1; −2; 3) с s⃗ = (4; 0; −1):<br/>Параметрическое: x = 1 + 4t, y = −2, z = 3 − t.<br/>Каноническое: (x − 1)/4 = (y + 2)/0 = (z − 3)/(−1).</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> В каноническом уравнении 0 в знаменателе допустим как условная запись: это просто значит, что числитель равен 0 (y + 2 = 0).</div>`
       },
       {
         id: 33, module: 'analytic', day: 14,
         text: 'Аналитическая геометрия в пространстве. Уравнение прямой, проходящей через две данные точки. Взаимное расположение прямых в пространстве. Вычисление угла между двумя прямыми в пространстве. Условия параллельности и перпендикулярности прямых в пространстве. Вычисление расстояния от данной точки до данной прямой в пространстве. Привести примеры.',
-        summary: `
-          <div class="math-box">
-            <strong>Через 2 точки:</strong> (x−x<sub>1</sub>)/(x<sub>2</sub>−x<sub>1</sub>) = (y−y<sub>1</sub>)/(y<sub>2</sub>−y<sub>1</sub>) = (z−z<sub>1</sub>)/(z<sub>2</sub>−z<sub>1</sub>)<br/>
-            <strong>Угол:</strong> cos φ = |s⃗<sub>1</sub>·s⃗<sub>2</sub>| / (|s⃗<sub>1</sub>|·|s⃗<sub>2</sub>|)<br/>
-            <strong>∥:</strong> s⃗<sub>1</sub> ∥ s⃗<sub>2</sub> &nbsp;|&nbsp; <strong>⊥:</strong> s⃗<sub>1</sub>·s⃗<sub>2</sub> = 0 &nbsp;|&nbsp; <strong>Скрещиваются:</strong> (M<sub>1</sub>M<sub>2</sub>, s⃗<sub>1</sub>, s⃗<sub>2</sub>) ≠ 0<br/>
-            <strong>Расстояние от M<sub>0</sub> до прямой (через M<sub>1</sub>, s⃗):</strong> d = |M<sub>1</sub>M<sub>0</sub> × s⃗| / |s⃗|
-          </div>`
+        summary: `<div class="space-y-1.5"><p><strong>Взаимное расположение двух прямых в пространстве:</strong> могут совпадать, быть параллельными (s⃗<sub>1</sub> ∥ s⃗<sub>2</sub>), пересекаться (компланарны с M<sub>1</sub>M<sub>2</sub>, но не ∥) или скрещиваться (векторы M<sub>1</sub>M<sub>2</sub>, s⃗<sub>1</sub>, s⃗<sub>2</sub> некомпланарны, det ≠ 0).</p><p><strong>Расстояние от точки M<sub>0</sub> до прямой (через M<sub>1</sub> с вектором s⃗):</strong> равно высоте параллелограмма, построенного на векторах M<sub>1</sub>M<sub>0</sub> и s⃗ — то есть модулю векторного произведения, делённому на |s⃗|.</p></div><div class="math-box"><strong>Через 2 точки:</strong> (x−x<sub>1</sub>)/(x<sub>2</sub>−x<sub>1</sub>) = (y−y<sub>1</sub>)/(y<sub>2</sub>−y<sub>1</sub>) = (z−z<sub>1</sub>)/(z<sub>2</sub>−z<sub>1</sub>)<br/><strong>Угол:</strong> cos φ = |s⃗<sub>1</sub>·s⃗<sub>2</sub>| / (|s⃗<sub>1</sub>|·|s⃗<sub>2</sub>|) &nbsp;|&nbsp; ∥: s⃗<sub>1</sub> ∥ s⃗<sub>2</sub> &nbsp;|&nbsp; ⊥: s⃗<sub>1</sub>·s⃗<sub>2</sub> = 0<br/><strong>Расстояние от M<sub>0</sub> до прямой:</strong> d = |M<sub>1</sub>M<sub>0</sub> × s⃗| / |s⃗|</div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Найти расстояние от M<sub>0</sub>(0; 2; 0) до прямой x/1 = y/0 = z/0 (ось Ox, M<sub>1</sub>(0;0;0), s⃗=(1;0;0)).<br/>M<sub>1</sub>M<sub>0</sub> = (0; 2; 0). M<sub>1</sub>M<sub>0</sub> × s⃗ = (0; 0; −2), длина = 2, |s⃗| = 1 ⇒ d = 2.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Если векторное произведение не помнишь, расстояние от точки до прямой можно найти через перпендикулярную плоскость (подставив параметрические координаты прямой).</div>`
       },
       {
         id: 34, module: 'analytic', day: 14,
         text: 'Аналитическая геометрия. Взаимное расположение прямой и плоскости в пространстве. Вычисление угла между прямой и плоскостью. Условия параллельности и перпендикулярности прямой и плоскости. Привести примеры.',
-        summary: `
-          <p class="mb-1.5">Прямая с направляющим вектором s⃗ = (m; n; p) и плоскость с нормалью n⃗ = (A; B; C):</p>
-          <div class="math-box">
-            <strong>Угол между прямой и плоскостью:</strong> sin φ = <span class="frac"><span>|Am + Bn + Cp|</span><span>√(A²+B²+C²) · √(m²+n²+p²)</span></span><br/>
-            <strong>Параллельность (прямая ∥ плоскости):</strong> s⃗ ⊥ n⃗ ⇔ Am + Bn + Cp = 0<br/>
-            <strong>Перпендикулярность (прямая ⊥ плоскости):</strong> s⃗ ∥ n⃗ ⇔ A/m = B/n = C/p
-          </div>`
+        summary: `<div class="space-y-1.5"><p><strong>Взаимное расположение прямой (s⃗ = (m; n; p)) и плоскости (n⃗ = (A; B; C)):</strong> прямая пересекает плоскость (если s⃗·n⃗ ≠ 0), параллельна плоскости (s⃗ ⊥ n⃗ и точка прямой не лежит в плоскости) или лежит в плоскости (s⃗ ⊥ n⃗ и точка прямой принадлежит плоскости).</p><p><strong>Угол φ между прямой и плоскостью</strong> дополняет угол между s⃗ и n⃗ до 90°, поэтому в формуле стоит <strong>СИНУС</strong> (sin φ = cos(90° − φ))!</p></div><div class="math-box">sin φ = <span class="frac"><span>|Am + Bn + Cp|</span><span>√(A²+B²+C²) · √(m²+n²+p²)</span></span><br/>Прямая ∥ плоскости: s⃗ ⊥ n⃗ ⇔ Am + Bn + Cp = 0<br/>Прямая ⊥ плоскости: s⃗ ∥ n⃗ ⇔ <span class="frac"><span>A</span><span>m</span></span> = <span class="frac"><span>B</span><span>n</span></span> = <span class="frac"><span>C</span><span>p</span></span></div><div class="p-3 rounded-xl bg-sky-50/80 border border-sky-200/80 text-xs sm:text-[13px] leading-relaxed"><div class="font-bold text-sky-900 mb-1">Разобранный пример для ответа:</div><div class="text-slate-800">Прямая (x−1)/1 = y/2 = (z+1)/(−2) и плоскость 2x − y + 2z − 5 = 0.<br/>s⃗ = (1; 2; −2), |s⃗| = 3; n⃗ = (2; −1; 2), |n⃗| = 3.<br/>sin φ = |1·2 + 2·(−1) + (−2)·2| / (3·3) = |−4| / 9 = 4/9.</div></div><div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 text-xs leading-relaxed text-amber-950"><strong>На чём ловят на зачёте:</strong> Главная ловушка всего курса: здесь условия ∥ и ⊥ «наоборот» по сравнению с двумя плоскостями, потому что сравниваем НАПРАВЛЯЮЩИЙ вектор прямой и НОРМАЛЬ плоскости!</div>`
       }
     ];
 
@@ -792,211 +630,1095 @@
     // 1B. TOPIC-SPECIFIC PRACTICE FOR ALL 34 QUESTIONS (THEORY -> PRACTICE)
     // =========================================================================
     const TOPIC_PRACTICE = {
-      1: {
-        task: 'Найдите производную сложной функции f(x) = (3x² − 5x)⁴ в точке x₀ = 1.',
-        options: ['f\'(1) = −32', 'f\'(1) = 32', 'f\'(1) = −8'],
-        correct: 0,
-        solution: 'f\'(x) = 4(3x² − 5x)³ · (6x − 5). При x = 1: 3−5 = −2, 6−5 = 1 ⇒ f\'(1) = 4 · (−2)³ · 1 = 4 · (−8) = −32.'
-      },
-      2: {
-        task: 'Тело движется по закону s(t) = t³ − 6t² + 9t + 2. Найдите промежуток времени, когда функция s(t) убывает.',
-        options: ['t ∈ (1; 3)', 't ∈ (0; 2)', 't ∈ (3; +∞)'],
-        correct: 0,
-        solution: 'v(t) = s\'(t) = 3t² − 12t + 9 = 3(t − 1)(t − 3). Скорость отрицательна (функция убывает) при t ∈ (1; 3).'
-      },
-      3: {
-        task: 'Составьте уравнение касательной к графику функции y = x² − 3x + 4 в точке x₀ = 2.',
-        options: ['y = x', 'y = x + 2', 'y = 2x − 2'],
-        correct: 0,
-        solution: 'f(2) = 4 − 6 + 4 = 2; f\'(x) = 2x − 3 ⇒ f\'(2) = 1. Касательная: y = 2 + 1·(x − 2) = x.'
-      },
-      4: {
-        task: 'Найдите все критические точки функции f(x) = x³ − 12x + 7.',
-        options: ['x = −2 и x = 2', 'x = 0 и x = 4', 'x = −4 и x = 4'],
-        correct: 0,
-        solution: 'f\'(x) = 3x² − 12 = 3(x² − 4) = 0 ⇒ x = ±2. Обе точки входят в область определения.'
-      },
-      5: {
-        task: 'Определите точку максимума функции f(x) = x³ − 3x² + 5 с помощью достаточного условия.',
-        options: ['x_max = 0', 'x_max = 2', 'x_max = −1'],
-        correct: 0,
-        solution: 'f\'(x) = 3x(x − 2) = 0 ⇒ x = 0, x = 2. f\'\'(x) = 6x − 6. При x = 0: f\'\'(0) = −6 < 0 ⇒ x = 0 — максимум.'
-      },
-      6: {
-        task: 'На каком промежутке график функции f(x) = x³ − 6x² + 5x выпуклый вниз (вогнутый)?',
-        options: ['x ∈ (2; +∞)', 'x ∈ (−∞; 2)', 'x ∈ (0; 4)'],
-        correct: 0,
-        solution: 'f\'(x) = 3x² − 12x + 5, f\'\'(x) = 6x − 12. Выпуклость вниз при f\'\'(x) > 0 ⇒ 6x − 12 > 0 ⇒ x > 2.'
-      },
-      7: {
-        task: 'Найдите абсциссу точки перегиба графика функции f(x) = x³ − 9x² + 15x − 3.',
-        options: ['x = 3', 'x = 1', 'x = 5'],
-        correct: 0,
-        solution: 'f\'\'(x) = 6x − 18 = 0 ⇒ x = 3. При переходе через x = 3 знак f\'\'(x) меняется с «−» на «+», значит x = 3 — точка перегиба.'
-      },
-      8: {
-        task: 'Найдите вертикальную и горизонтальную асимптоты функции f(x) = (2x + 1) / (x − 3).',
-        options: ['x = 3 и y = 2', 'x = −3 и y = 1', 'x = 2 и y = 3'],
-        correct: 0,
-        solution: 'Знаменатель обращается в 0 при x = 3 (вертикальная асимптота). При x → ±∞ предел (2x+1)/(x−3) = 2 (горизонтальная y = 2).'
-      },
-      9: {
-        task: 'Решите уравнение √(x² − 3x) = √(2x − 6) через равносильную систему.',
-        options: ['x = 3', 'x = 2 и x = 3', 'Нет корней'],
-        correct: 0,
-        solution: 'Система: { x² − 3x = 2x − 6, 2x − 6 ≥ 0 } ⇒ x² − 5x + 6 = 0 (x = 2 или x = 3) при x ≥ 3 ⇒ подходит только x = 3.'
-      },
-      10: {
-        task: 'Решите уравнение √(x + 6) = x с помощью равносильной системы.',
-        options: ['x = 3', 'x = −2 и x = 3', 'x = −2'],
-        correct: 0,
-        solution: 'Система: { x + 6 = x², x ≥ 0 } ⇒ x² − x − 6 = 0 ⇒ корни 3 и −2. Условию x ≥ 0 удовлетворяет только x = 3.'
-      },
-      11: {
-        task: 'Решите неравенство √(3x − 1) > √(x + 5).',
-        options: ['x ∈ (3; +∞)', 'x ∈ [−5; 3)', 'x ∈ (1/3; 3)'],
-        correct: 0,
-        solution: 'Равносильная система: { 3x − 1 > x + 5, x + 5 ≥ 0 } ⇒ { 2x > 6, x ≥ −5 } ⇒ x > 3.'
-      },
-      12: {
-        task: 'Решите неравенство √(x + 2) > x.',
-        options: ['x ∈ [−2; 2)', 'x ∈ (−∞; 2)', 'x ∈ [0; 2)'],
-        correct: 0,
-        solution: '1) x < 0 и x + 2 ≥ 0 ⇒ [−2; 0). 2) x ≥ 0 и x + 2 > x² ⇒ x ∈ [0; 2). Объединяя, получаем [−2; 2).'
-      },
-      13: {
-        task: 'Решите неравенство √(x + 6) < x.',
-        options: ['x ∈ (3; +∞)', 'x ∈ [−6; 3)', 'x ∈ (0; 3)'],
-        correct: 0,
-        solution: 'Система: { x > 0, x + 6 ≥ 0, x + 6 < x² }. Из x² − x − 6 > 0 получаем x < −2 или x > 3. С учётом x > 0 ответ: (3; +∞).'
-      },
-      14: {
-        task: 'Решите показательное уравнение 2^(x² − 3x) = 2^4.',
-        options: ['x = −1 и x = 4', 'x = 1 и x = −4', 'x = 4'],
-        correct: 0,
-        solution: 'Так как основание 2 > 0 и 2 ≠ 1, приравниваем показатели: x² − 3x = 4 ⇒ x² − 3x − 4 = 0 ⇒ x = −1, x = 4.'
-      },
-      15: {
-        task: 'Решите показательное неравенство (1/3)^(2x − 1) < (1/3)^(x + 4).',
-        options: ['x ∈ (5; +∞)', 'x ∈ (−∞; 5)', 'x ∈ (−∞; 3)'],
-        correct: 0,
-        solution: 'Основание 0 < 1/3 < 1 — знак неравенства меняется на противоположный: 2x − 1 > x + 4 ⇒ x > 5.'
-      },
-      16: {
-        task: 'Решите уравнение log₂(x² − 4) = log₂(3x).',
-        options: ['x = 4', 'x = −1 и x = 4', 'x = −1'],
-        correct: 0,
-        solution: 'Система: { x² − 4 = 3x, 3x > 0 } ⇒ x² − 3x − 4 = 0 ⇒ x = 4 или x = −1. По условию x > 0 подходит только x = 4.'
-      },
-      17: {
-        task: 'Решите логарифмическое неравенство log_{0,5}(x − 1) > log_{0,5}(5 − x).',
-        options: ['x ∈ (1; 3)', 'x ∈ (3; 5)', 'x ∈ (1; 5)'],
-        correct: 0,
-        solution: 'Основание 0 < 0,5 < 1 ⇒ знак меняется и ограничиваем меньшее выражение > 0: { x − 1 < 5 − x, x − 1 > 0 } ⇒ 1 < x < 3.'
-      },
-      18: {
-        task: 'Радиус основания цилиндра R = 3 см, высота h = 5 см. Найдите площадь полной поверхности и объём.',
-        options: ['S = 48π см², V = 45π см³', 'S = 30π см², V = 45π см³', 'S = 48π см², V = 15π см³'],
-        correct: 0,
-        solution: 'S_полн = 2πR(R + h) = 2π·3·(3 + 5) = 48π см². V = πR²h = π·9·5 = 45π см³.'
-      },
-      19: {
-        task: 'Радиус основания конуса R = 6, высота h = 8. Найдите площадь боковой поверхности конуса.',
-        options: ['S_бок = 60π', 'S_бок = 48π', 'S_бок = 96π'],
-        correct: 0,
-        solution: 'Образующая l = √(R² + h²) = √(36 + 64) = 10. Тогда S_бок = πRl = π · 6 · 10 = 60π.'
-      },
-      20: {
-        task: 'Сфера задана уравнением (x − 2)² + (y + 1)² + z² = 9. Найдите площадь её поверхности и объём шара.',
-        options: ['S = 36π, V = 36π', 'S = 18π, V = 27π', 'S = 36π, V = 108π'],
-        correct: 0,
-        solution: 'R² = 9 ⇒ R = 3. S = 4πR² = 4π·9 = 36π; V = (4/3)πR³ = (4/3)π·27 = 36π.'
-      },
-      21: {
-        task: 'Радиусы оснований усечённого конуса R = 5 и r = 2, высота h = 4. Найдите объём.',
-        options: ['V = 52π', 'V = 39π', 'V = 156π'],
-        correct: 0,
-        solution: 'V = (1/3)πh(R² + Rr + r²) = (1/3)π · 4 · (25 + 10 + 4) = (1/3)π · 4 · 39 = 52π.'
-      },
-      22: {
-        task: 'Даны точки A(1; −2; 3) и B(4; 0; 1) и вектор c⃗ = (2; 1; −1). Найдите скалярное произведение AB⃗ · c⃗.',
-        options: ['10', '6', '−4'],
-        correct: 0,
-        solution: 'AB⃗ = (4−1; 0−(−2); 1−3) = (3; 2; −2). Скалярное произведение: 3·2 + 2·1 + (−2)·(−1) = 6 + 2 + 2 = 10.'
-      },
-      23: {
-        task: 'При каком значении m векторы a⃗ = (2; m; −3) и b⃗ = (3; −2; 2) перпендикулярны?',
-        options: ['m = 0', 'm = 3', 'm = −3'],
-        correct: 0,
-        solution: 'Условие перпендикулярности: a⃗·b⃗ = 0 ⇒ 2·3 + m·(−2) + (−3)·2 = 6 − 2m − 6 = 0 ⇒ −2m = 0 ⇒ m = 0.'
-      },
-      24: {
-        task: 'Компланарны ли векторы a⃗ = (1; 0; 1), b⃗ = (0; 1; 1) и c⃗ = (2; 3; 5)?',
-        options: ['Да, т.к. c⃗ = 2a⃗ + 3b⃗ (det = 0)', 'Нет, т.к. det = 2', 'Нет, т.к. они попарно не перпендикулярны'],
-        correct: 0,
-        solution: 'Проверим разложение: 2·(1;0;1) + 3·(0;1;1) = (2; 3; 5) = c⃗. Определитель равен 0 ⇒ векторы компланарны.'
-      },
-      25: {
-        task: 'Даны прямые y = 2x + 1 и y = kx − 5. При каком k они перпендикулярны?',
-        options: ['k = −0,5', 'k = 2', 'k = −2'],
-        correct: 0,
-        solution: 'Условие перпендикулярности: k₁ · k₂ = −1 ⇒ 2 · k = −1 ⇒ k = −0,5.'
-      },
-      26: {
-        task: 'Определите взаимное расположение прямых 3x − 4y + 5 = 0 и 4x + 3y − 1 = 0.',
-        options: ['Перпендикулярны', 'Параллельны', 'Совпадают'],
-        correct: 0,
-        solution: 'Проверяем A₁A₂ + B₁B₂ = 3·4 + (−4)·3 = 12 − 12 = 0 ⇒ прямые перпендикулярны.'
-      },
-      27: {
-        task: 'Прямая отсекает на оси Ox отрезок a = 4, а на оси Oy отрезок b = −2. Запишите её общее уравнение.',
-        options: ['x − 2y − 4 = 0', '2x − y − 4 = 0', 'x + 2y − 4 = 0'],
-        correct: 0,
-        solution: 'Уравнение в отрезках: x/4 + y/(−2) = 1. Умножаем на 4: x − 2y = 4 ⇒ x − 2y − 4 = 0.'
-      },
-      28: {
-        task: 'Найдите расстояние от точки M₀(2; −1) до прямой 3x + 4y − 12 = 0.',
-        options: ['d = 2', 'd = 10', 'd = 2,8'],
-        correct: 0,
-        solution: 'd = |3·2 + 4·(−1) − 12| / √(3² + 4²) = |6 − 4 − 12| / 5 = |−10| / 5 = 2.'
-      },
-      29: {
-        task: 'Найдите расстояние от точки M₀(1; −2; 2) до плоскости 2x − 2y + z − 17 = 0.',
-        options: ['d = 3', 'd = 9', 'd = 1'],
-        correct: 0,
-        solution: 'd = |2·1 − 2·(−2) + 1·2 − 17| / √(4 + 4 + 1) = |2 + 4 + 2 − 17| / 3 = |−9| / 3 = 3.'
-      },
-      30: {
-        task: 'Найдите косинус угла между плоскостями x + 2y − 2z + 1 = 0 и 2x + y + 2z − 5 = 0.',
-        options: ['cos φ = 0 (угол 90°)', 'cos φ = 1/3', 'cos φ = 2/3'],
-        correct: 0,
-        solution: 'n⃗₁ = (1; 2; −2), n⃗₂ = (2; 1; 2). Скалярное произведение: 1·2 + 2·1 + (−2)·2 = 2 + 2 − 4 = 0 ⇒ плоскости перпендикулярны.'
-      },
-      31: {
-        task: 'Плоскость отсекает на осях Ox, Oy, Oz отрезки 2, 3 и 6. Запишите её общее уравнение.',
-        options: ['3x + 2y + z − 6 = 0', '2x + 3y + 6z − 1 = 0', 'x + y + z − 6 = 0'],
-        correct: 0,
-        solution: 'x/2 + y/3 + z/6 = 1. Умножаем обе части на 6: 3x + 2y + z = 6 ⇒ 3x + 2y + z − 6 = 0.'
-      },
-      32: {
-        task: 'Дана прямая в параметрическом виде: x = 1 + 2t, y = −3 + t, z = 4 − 5t. Укажите её направляющий вектор s⃗.',
-        options: ['s⃗ = (2; 1; −5)', 's⃗ = (1; −3; 4)', 's⃗ = (3; −2; −1)'],
-        correct: 0,
-        solution: 'Коэффициенты при параметре t задают координаты направляющего вектора: s⃗ = (2; 1; −5), а (1; −3; 4) — точка на прямой.'
-      },
-      33: {
-        task: 'Найдите косинус угла между прямыми с направляющими векторами s⃗₁ = (1; 2; 2) и s⃗₂ = (2; −2; 1).',
-        options: ['cos φ = 0 (прямые ⊥)', 'cos φ = 4/9', 'cos φ = 1/9'],
-        correct: 0,
-        solution: 's⃗₁·s⃗₂ = 1·2 + 2·(−2) + 2·1 = 2 − 4 + 2 = 0 ⇒ cos φ = 0 (прямые перпендикулярны).'
-      },
-      34: {
-        task: 'Найдите синус угла между прямой (x−1)/2 = y/1 = (z+3)/2 и плоскостью 2x − 2y + z − 4 = 0.',
-        options: ['sin φ = 4/9', 'sin φ = 2/3', 'sin φ = 1/3'],
-        correct: 0,
-        solution: 's⃗ = (2; 1; 2), |s⃗| = 3; n⃗ = (2; −2; 1), |n⃗| = 3. sin φ = |2·2 + 1·(−2) + 2·1| / (3·3) = |4 − 2 + 2| / 9 = 4/9.'
-      }
-    };
+      "1": [
+            {
+                  "task": "Найдите производную сложной функции f(x) = (3x² − 5x)⁴ в точке x₀ = 1.",
+                  "options": [
+                        "−32",
+                        "32",
+                        "−8"
+                  ],
+                  "correct": 0,
+                  "solution": "f'(x) = 4(3x²−5x)³·(6x−5). При x=1: 4·(−2)³·1 = −32."
+            },
+            {
+                  "task": "Найдите производную частного f(x) = (2x + 1)/(x − 1) в точке x₀ = 2.",
+                  "options": [
+                        "−3",
+                        "3",
+                        "−1"
+                  ],
+                  "correct": 0,
+                  "solution": "f'(x) = (2(x−1) − (2x+1)·1)/(x−1)² = −3/(x−1)². При x=2: −3/1 = −3."
+            },
+            {
+                  "task": "Вычислите f'(0) для функции f(x) = e^(3x) · (x + 2).",
+                  "options": [
+                        "7",
+                        "6",
+                        "5"
+                  ],
+                  "correct": 0,
+                  "solution": "f'(x) = 3e^(3x)(x+2) + e^(3x)·1. При x=0: 3·1·2 + 1 = 7."
+            }
+      ],
+      "2": [
+            {
+                  "task": "Тело движется по закону s(t) = t³ − 6t² + 9t + 2. На каком промежутке функция s(t) убывает?",
+                  "options": [
+                        "t ∈ (1; 3)",
+                        "t ∈ (0; 2)",
+                        "t ∈ (3; +∞)"
+                  ],
+                  "correct": 0,
+                  "solution": "v(t) = 3t²−12t+9 = 3(t−1)(t−3) < 0 на (1; 3)."
+            },
+            {
+                  "task": "Найдите угловой коэффициент касательной к графику y = x³ − 4x + 1 в точке x₀ = 2.",
+                  "options": [
+                        "k = 8",
+                        "k = 4",
+                        "k = 12"
+                  ],
+                  "correct": 0,
+                  "solution": "k = y'(2). y'(x) = 3x² − 4 ⇒ y'(2) = 12 − 4 = 8."
+            },
+            {
+                  "task": "При каком t мгновенная скорость точки s(t) = 2t² − 12t + 5 равна нулю?",
+                  "options": [
+                        "t = 3",
+                        "t = 6",
+                        "t = 2"
+                  ],
+                  "correct": 0,
+                  "solution": "v(t) = s'(t) = 4t − 12 = 0 ⇒ t = 3."
+            }
+      ],
+      "3": [
+            {
+                  "task": "Составьте уравнение касательной к графику y = x² − 3x + 4 в точке x₀ = 2.",
+                  "options": [
+                        "y = x",
+                        "y = x + 2",
+                        "y = 2x − 2"
+                  ],
+                  "correct": 0,
+                  "solution": "f(2)=2, f'(2)=2·2−3=1 ⇒ y = 2 + 1(x−2) = x."
+            },
+            {
+                  "task": "Найдите угловой коэффициент нормали к графику y = x² + 2x в точке x₀ = 1.",
+                  "options": [
+                        "−1/4",
+                        "4",
+                        "−4"
+                  ],
+                  "correct": 0,
+                  "solution": "f'(x) = 2x + 2 ⇒ f'(1) = 4. Для нормали k = −1/f'(1) = −1/4."
+            },
+            {
+                  "task": "Запишите уравнение касательной к y = √x в точке x₀ = 4.",
+                  "options": [
+                        "y = 0,25x + 1",
+                        "y = 0,5x",
+                        "y = 0,25x + 2"
+                  ],
+                  "correct": 0,
+                  "solution": "f(4)=2, f'(x)=1/(2√x) ⇒ f'(4)=1/4. y = 2 + 0,25(x−4) = 0,25x + 1."
+            }
+      ],
+      "4": [
+            {
+                  "task": "Найдите все критические точки функции f(x) = x³ − 12x + 7.",
+                  "options": [
+                        "x = −2 и x = 2",
+                        "x = 0 и x = 4",
+                        "x = −4 и x = 4"
+                  ],
+                  "correct": 0,
+                  "solution": "f'(x) = 3x² − 12 = 0 ⇒ x = ±2."
+            },
+            {
+                  "task": "Сколько критических точек имеет функция f(x) = x³ + 3x + 5 на всей числовой прямой?",
+                  "options": [
+                        "0 (нет критических точек)",
+                        "1 точка",
+                        "2 точки"
+                  ],
+                  "correct": 0,
+                  "solution": "f'(x) = 3x² + 3 > 0 везде — производная не обращается в 0 и существует всюду."
+            },
+            {
+                  "task": "Укажите критическую точку функции f(x) = |x − 3| + 2.",
+                  "options": [
+                        "x = 3 (f' не сущ.)",
+                        "x = 2",
+                        "Критических точек нет"
+                  ],
+                  "correct": 0,
+                  "solution": "В точке x = 3 график имеет «уголок», производная не существует — это критическая точка."
+            }
+      ],
+      "5": [
+            {
+                  "task": "Определите точку максимума функции f(x) = x³ − 3x² + 5.",
+                  "options": [
+                        "x = 0",
+                        "x = 2",
+                        "x = −1"
+                  ],
+                  "correct": 0,
+                  "solution": "f'=3x(x−2)=0 ⇒ 0 и 2. f''=6x−6: f''(0)=−6 < 0 ⇒ max в x=0."
+            },
+            {
+                  "task": "Найдите точку минимума функции f(x) = x⁴ − 8x² + 3 при x > 0.",
+                  "options": [
+                        "x = 2",
+                        "x = 0",
+                        "x = 4"
+                  ],
+                  "correct": 0,
+                  "solution": "f'=4x(x²−4)=0 ⇒ при x>0 это x=2. f''(2)=48−16=32 > 0 ⇒ минимум."
+            },
+            {
+                  "task": "Есть ли экстремум у функции f(x) = (x − 1)³ в точке x = 1?",
+                  "options": [
+                        "Нет (f' не меняет знак)",
+                        "Да, минимум",
+                        "Да, максимум"
+                  ],
+                  "correct": 0,
+                  "solution": "f'(x) = 3(x−1)² ≥ 0 везде — знак не меняется, экстремума нет."
+            }
+      ],
+      "6": [
+            {
+                  "task": "На каком промежутке график f(x) = x³ − 6x² + 5x выпуклый вниз (вогнутый)?",
+                  "options": [
+                        "x ∈ (2; +∞)",
+                        "x ∈ (−∞; 2)",
+                        "x ∈ (0; 4)"
+                  ],
+                  "correct": 0,
+                  "solution": "f''(x) = 6x − 12 > 0 ⇒ x > 2."
+            },
+            {
+                  "task": "Закон движения s(t) = t⁴ − 6t² + 2t. Найдите ускорение a(t) в момент t = 2.",
+                  "options": [
+                        "a(2) = 36",
+                        "a(2) = 12",
+                        "a(2) = 24"
+                  ],
+                  "correct": 0,
+                  "solution": "v(t)=4t³−12t+2, a(t)=s''(t)=12t²−12 ⇒ a(2)=48−12=36."
+            },
+            {
+                  "task": "На каком интервале функция f(x) = −x⁴ + 6x² выпукла вверх (∩)?",
+                  "options": [
+                        "(−∞; −1) и (1; +∞)",
+                        "(−1; 1)",
+                        "На всей оси R"
+                  ],
+                  "correct": 0,
+                  "solution": "f''(x) = −12x² + 12 < 0 ⇒ x² > 1 ⇒ (−∞; −1) ∪ (1; +∞)."
+            }
+      ],
+      "7": [
+            {
+                  "task": "Найдите абсциссу точки перегиба графика функции f(x) = x³ − 9x² + 15x − 3.",
+                  "options": [
+                        "x = 3",
+                        "x = 1",
+                        "x = 5"
+                  ],
+                  "correct": 0,
+                  "solution": "f''(x) = 6x − 18 = 0 ⇒ x = 3, знак меняется."
+            },
+            {
+                  "task": "Сколько точек перегиба имеет график функции y = x⁴ − 6x² + 5?",
+                  "options": [
+                        "2 точки (x = ±1)",
+                        "1 точка (x = 0)",
+                        "Ни одной"
+                  ],
+                  "correct": 0,
+                  "solution": "y'' = 12x² − 12 = 12(x−1)(x+1) меняет знак в x = −1 и x = 1."
+            },
+            {
+                  "task": "Является ли (0; 0) точкой перегиба графика y = x⁴?",
+                  "options": [
+                        "Нет, y'' = 12x² ≥ 0 не меняет знак",
+                        "Да, т.к. y''(0) = 0",
+                        "Да, т.к. y'(0) = 0"
+                  ],
+                  "correct": 0,
+                  "solution": "В x = 0 вторая производная равна 0, но сохраняет знак «+» слева и справа — перегиба нет."
+            }
+      ],
+      "8": [
+            {
+                  "task": "Найдите вертикальную и горизонтальную асимптоты функции f(x) = (2x + 1)/(x − 3).",
+                  "options": [
+                        "x = 3 и y = 2",
+                        "x = −3 и y = 1",
+                        "x = 2 и y = 3"
+                  ],
+                  "correct": 0,
+                  "solution": "Разрыв при x = 3 (вертикальная); lim при x→±∞ равен 2 (горизонтальная y = 2)."
+            },
+            {
+                  "task": "Определите чётность функции f(x) = x³ / (x² + 1).",
+                  "options": [
+                        "Нечётная",
+                        "Чётная",
+                        "Общего вида"
+                  ],
+                  "correct": 0,
+                  "solution": "f(−x) = (−x)³/((−x)²+1) = −x³/(x²+1) = −f(x) ⇒ нечётная."
+            },
+            {
+                  "task": "Найдите наклонную асимптоту графика y = (x² + 2x + 5)/x.",
+                  "options": [
+                        "y = x + 2",
+                        "y = x + 5",
+                        "y = 2x"
+                  ],
+                  "correct": 0,
+                  "solution": "Поделим почленно: y = x + 2 + 5/x. При x→±∞ дробь 5/x → 0 ⇒ асимптота y = x + 2."
+            }
+      ],
+      "9": [
+            {
+                  "task": "Решите уравнение √(x² − 3x) = √(2x − 6).",
+                  "options": [
+                        "x = 3",
+                        "x = 2 и x = 3",
+                        "Нет корней"
+                  ],
+                  "correct": 0,
+                  "solution": "{ x²−3x = 2x−6, 2x−6 ≥ 0 } ⇒ корни 2 и 3, но x ≥ 3 ⇒ только x = 3."
+            },
+            {
+                  "task": "Решите уравнение √(3x − 5) = √(x + 1).",
+                  "options": [
+                        "x = 3",
+                        "x = 2",
+                        "Нет корней"
+                  ],
+                  "correct": 0,
+                  "solution": "{ 3x−5 = x+1, x+1 ≥ 0 } ⇒ 2x = 6 ⇒ x = 3 (3+1=4 ≥ 0)."
+            },
+            {
+                  "task": "Решите уравнение √(x − 5) = √(2x − 12).",
+                  "options": [
+                        "x = 7",
+                        "x = 5",
+                        "Нет корней"
+                  ],
+                  "correct": 0,
+                  "solution": "{ x−5 = 2x−12, x−5 ≥ 0 } ⇒ x = 7 (7−5 = 2 ≥ 0)."
+            }
+      ],
+      "10": [
+            {
+                  "task": "Решите уравнение √(x + 6) = x.",
+                  "options": [
+                        "x = 3",
+                        "x = −2 и x = 3",
+                        "x = −2"
+                  ],
+                  "correct": 0,
+                  "solution": "{ x+6 = x², x ≥ 0 } ⇒ корни 3 и −2, подходит только x = 3."
+            },
+            {
+                  "task": "Решите уравнение √(2x + 3) = x.",
+                  "options": [
+                        "x = 3",
+                        "x = −1 и x = 3",
+                        "x = 1"
+                  ],
+                  "correct": 0,
+                  "solution": "{ 2x+3 = x², x ≥ 0 } ⇒ x²−2x−3=0 ⇒ x = 3 (корень −1 отбрасываем)."
+            },
+            {
+                  "task": "Сколько корней имеет уравнение √(x + 2) = −3?",
+                  "options": [
+                        "0 (нет корней)",
+                        "1 корень (x = 7)",
+                        "2 корня"
+                  ],
+                  "correct": 0,
+                  "solution": "Правая часть g(x) = −3 < 0, а арифметический корень ≥ 0 — решений нет."
+            }
+      ],
+      "11": [
+            {
+                  "task": "Решите неравенство √(3x − 1) > √(x + 5).",
+                  "options": [
+                        "x ∈ (3; +∞)",
+                        "x ∈ [−5; 3)",
+                        "x ∈ (1/3; 3)"
+                  ],
+                  "correct": 0,
+                  "solution": "{ 3x−1 > x+5, x+5 ≥ 0 } ⇒ { x > 3, x ≥ −5 } ⇒ (3; +∞)."
+            },
+            {
+                  "task": "Решите неравенство √(5 − x) > √(x − 1).",
+                  "options": [
+                        "x ∈ [1; 3)",
+                        "x ∈ (−∞; 3)",
+                        "x ∈ (3; 5]"
+                  ],
+                  "correct": 0,
+                  "solution": "{ 5−x > x−1, x−1 ≥ 0 } ⇒ { x < 3, x ≥ 1 } ⇒ [1; 3)."
+            },
+            {
+                  "task": "Решите неравенство √(2x + 4) > √(x + 1).",
+                  "options": [
+                        "x ∈ [−1; +∞)",
+                        "x ∈ (−3; +∞)",
+                        "x ∈ [−2; +∞)"
+                  ],
+                  "correct": 0,
+                  "solution": "{ 2x+4 > x+1, x+1 ≥ 0 } ⇒ { x > −3, x ≥ −1 } ⇒ [−1; +∞)."
+            }
+      ],
+      "12": [
+            {
+                  "task": "Решите неравенство √(x + 2) > x.",
+                  "options": [
+                        "x ∈ [−2; 2)",
+                        "x ∈ (−∞; 2)",
+                        "x ∈ [0; 2)"
+                  ],
+                  "correct": 0,
+                  "solution": "1) x<0, x≥−2 ⇒ [−2; 0). 2) x≥0, x+2>x² ⇒ [0; 2). Итого [−2; 2)."
+            },
+            {
+                  "task": "Решите неравенство √(x + 6) > x.",
+                  "options": [
+                        "x ∈ [−6; 3)",
+                        "x ∈ [0; 3)",
+                        "x ∈ (−2; 3)"
+                  ],
+                  "correct": 0,
+                  "solution": "1) x<0, x≥−6 ⇒ [−6; 0). 2) x≥0, x²−x−6<0 ⇒ [0; 3). Объединяем: [−6; 3)."
+            },
+            {
+                  "task": "Решите неравенство √(2x − 4) > −1.",
+                  "options": [
+                        "x ∈ [2; +∞)",
+                        "x ∈ R",
+                        "Нет решений"
+                  ],
+                  "correct": 0,
+                  "solution": "Правая часть −1 < 0, поэтому достаточно ОДЗ: 2x − 4 ≥ 0 ⇒ x ≥ 2."
+            }
+      ],
+      "13": [
+            {
+                  "task": "Решите неравенство √(x + 6) < x.",
+                  "options": [
+                        "x ∈ (3; +∞)",
+                        "x ∈ [−6; 3)",
+                        "x ∈ (0; 3)"
+                  ],
+                  "correct": 0,
+                  "solution": "{ x>0, x≥−6, x²−x−6>0 } ⇒ x ∈ (3; +∞)."
+            },
+            {
+                  "task": "Решите неравенство √(x − 1) < 2.",
+                  "options": [
+                        "x ∈ [1; 5)",
+                        "x ∈ (−∞; 5)",
+                        "x ∈ (1; 5)"
+                  ],
+                  "correct": 0,
+                  "solution": "{ 2>0, x−1≥0, x−1<4 } ⇒ 1 ≤ x < 5."
+            },
+            {
+                  "task": "Решите неравенство √(3x + 4) < x.",
+                  "options": [
+                        "x ∈ (4; +∞)",
+                        "x ∈ (−1; 4)",
+                        "x ∈ [−4/3; 4)"
+                  ],
+                  "correct": 0,
+                  "solution": "{ x>0, x≥−4/3, x²−3x−4>0 } ⇒ x > 4."
+            }
+      ],
+      "14": [
+            {
+                  "task": "Решите уравнение 2^(x² − 3x) = 2⁴.",
+                  "options": [
+                        "x = −1 и x = 4",
+                        "x = 1 и x = −4",
+                        "x = 4"
+                  ],
+                  "correct": 0,
+                  "solution": "x² − 3x = 4 ⇒ x² − 3x − 4 = 0 ⇒ x = −1, x = 4."
+            },
+            {
+                  "task": "Решите уравнение 9^x = 27^(x − 1).",
+                  "options": [
+                        "x = 3",
+                        "x = 1",
+                        "x = −3"
+                  ],
+                  "correct": 0,
+                  "solution": "3^(2x) = 3^(3x−3) ⇒ 2x = 3x − 3 ⇒ x = 3."
+            },
+            {
+                  "task": "Решите уравнение 5^(2x − 1) = 1/25.",
+                  "options": [
+                        "x = −0,5",
+                        "x = 1,5",
+                        "x = −1"
+                  ],
+                  "correct": 0,
+                  "solution": "1/25 = 5^(−2) ⇒ 2x − 1 = −2 ⇒ 2x = −1 ⇒ x = −0,5."
+            }
+      ],
+      "15": [
+            {
+                  "task": "Решите неравенство (1/3)^(2x − 1) < (1/3)^(x + 4).",
+                  "options": [
+                        "x ∈ (5; +∞)",
+                        "x ∈ (−∞; 5)",
+                        "x ∈ (−∞; 3)"
+                  ],
+                  "correct": 0,
+                  "solution": "0 < 1/3 < 1 ⇒ меняем знак: 2x − 1 > x + 4 ⇒ x > 5."
+            },
+            {
+                  "task": "Решите неравенство 2^(3x − 2) < 16.",
+                  "options": [
+                        "x ∈ (−∞; 2)",
+                        "x ∈ (2; +∞)",
+                        "x ∈ (−∞; 6)"
+                  ],
+                  "correct": 0,
+                  "solution": "16 = 2⁴, основание 2 > 1 ⇒ 3x − 2 < 4 ⇒ 3x < 6 ⇒ x < 2."
+            },
+            {
+                  "task": "Решите неравенство (0,5)^(x²) < (0,5)⁹.",
+                  "options": [
+                        "(−∞; −3) ∪ (3; +∞)",
+                        "(−3; 3)",
+                        "(3; +∞)"
+                  ],
+                  "correct": 0,
+                  "solution": "0 < 0,5 < 1 ⇒ x² > 9 ⇒ |x| > 3."
+            }
+      ],
+      "16": [
+            {
+                  "task": "Решите уравнение log₂(x² − 4) = log₂(3x).",
+                  "options": [
+                        "x = 4",
+                        "x = −1 и x = 4",
+                        "x = −1"
+                  ],
+                  "correct": 0,
+                  "solution": "{ x²−4 = 3x, 3x > 0 } ⇒ корни 4 и −1, подходит только x = 4."
+            },
+            {
+                  "task": "Решите уравнение log₃(2x − 1) = log₃(x + 4).",
+                  "options": [
+                        "x = 5",
+                        "x = 3",
+                        "Нет корней"
+                  ],
+                  "correct": 0,
+                  "solution": "{ 2x−1 = x+4, x+4 > 0 } ⇒ x = 5 (5+4 = 9 > 0)."
+            },
+            {
+                  "task": "Решите уравнение log₅(x − 2) = log₅(2x − 3).",
+                  "options": [
+                        "Нет корней",
+                        "x = 1",
+                        "x = 2"
+                  ],
+                  "correct": 0,
+                  "solution": "x−2 = 2x−3 ⇒ x = 1, но 1 − 2 = −1 ≤ 0 (не входит в ОДЗ) ⇒ корней нет."
+            }
+      ],
+      "17": [
+            {
+                  "task": "Решите неравенство log_{0,5}(x − 1) > log_{0,5}(5 − x).",
+                  "options": [
+                        "x ∈ (1; 3)",
+                        "x ∈ (3; 5)",
+                        "x ∈ (1; 5)"
+                  ],
+                  "correct": 0,
+                  "solution": "0 < 0,5 < 1 ⇒ { x−1 < 5−x, x−1 > 0 } ⇒ 1 < x < 3."
+            },
+            {
+                  "task": "Решите неравенство log₃(2x − 4) > log₃(x + 1).",
+                  "options": [
+                        "x ∈ (5; +∞)",
+                        "x ∈ (2; 5)",
+                        "x ∈ (−1; 5)"
+                  ],
+                  "correct": 0,
+                  "solution": "3 > 1 ⇒ { 2x−4 > x+1, x+1 > 0 } ⇒ { x > 5, x > −1 } ⇒ (5; +∞)."
+            },
+            {
+                  "task": "Решите неравенство log_{0,2}(x + 3) > log_{0,2}(2x).",
+                  "options": [
+                        "x ∈ (3; +∞)",
+                        "x ∈ (−3; 3)",
+                        "x ∈ (0; 3)"
+                  ],
+                  "correct": 0,
+                  "solution": "0 < 0,2 < 1 ⇒ { x+3 < 2x, x+3 > 0 } ⇒ { x > 3, x > −3 } ⇒ (3; +∞)."
+            }
+      ],
+      "18": [
+            {
+                  "task": "Радиус цилиндра R = 3, высота h = 5. Найдите S_полн и объём V.",
+                  "options": [
+                        "S = 48π, V = 45π",
+                        "S = 30π, V = 45π",
+                        "S = 48π, V = 15π"
+                  ],
+                  "correct": 0,
+                  "solution": "S = 2π·3·(3+5) = 48π; V = π·9·5 = 45π."
+            },
+            {
+                  "task": "Во сколько раз увеличится объём цилиндра, если радиус увеличить в 2 раза, а высоту уменьшить в 2 раза?",
+                  "options": [
+                        "Увеличится в 2 раза",
+                        "Не изменится",
+                        "Увеличится в 4 раза"
+                  ],
+                  "correct": 0,
+                  "solution": "V₁ = π(2R)²(h/2) = 2πR²h = 2V."
+            },
+            {
+                  "task": "Площадь боковой поверхности цилиндра 24π, высота h = 4. Найдите радиус основания R.",
+                  "options": [
+                        "R = 3",
+                        "R = 6",
+                        "R = 2"
+                  ],
+                  "correct": 0,
+                  "solution": "S_бок = 2πRh ⇒ 24π = 2π·R·4 = 8πR ⇒ R = 3."
+            }
+      ],
+      "19": [
+            {
+                  "task": "В конусе R = 6, высота h = 8. Найдите площадь боковой поверхности.",
+                  "options": [
+                        "S_бок = 60π",
+                        "S_бок = 48π",
+                        "S_бок = 96π"
+                  ],
+                  "correct": 0,
+                  "solution": "l = √(36+64) = 10 ⇒ S_бок = π·6·10 = 60π."
+            },
+            {
+                  "task": "Радиус конуса R = 3, образующая l = 5. Найдите объём конуса.",
+                  "options": [
+                        "V = 12π",
+                        "V = 36π",
+                        "V = 15π"
+                  ],
+                  "correct": 0,
+                  "solution": "h = √(5²−3²) = 4 ⇒ V = (1/3)π·9·4 = 12π."
+            },
+            {
+                  "task": "Образующая конуса равна 10 и наклонена к основанию под углом 60°. Найдите радиус R.",
+                  "options": [
+                        "R = 5",
+                        "R = 5√3",
+                        "R = 10"
+                  ],
+                  "correct": 0,
+                  "solution": "R = l·cos 60° = 10 · 0,5 = 5."
+            }
+      ],
+      "20": [
+            {
+                  "task": "Сфера задана уравнением (x−2)² + (y+1)² + z² = 9. Найдите S сферы и V шара.",
+                  "options": [
+                        "S = 36π, V = 36π",
+                        "S = 18π, V = 27π",
+                        "S = 36π, V = 108π"
+                  ],
+                  "correct": 0,
+                  "solution": "R = 3 ⇒ S = 4π·9 = 36π, V = (4/3)π·27 = 36π."
+            },
+            {
+                  "task": "Укажите координаты центра и радиус сферы (x + 4)² + y² + (z − 5)² = 25.",
+                  "options": [
+                        "O(−4; 0; 5), R = 5",
+                        "O(4; 0; −5), R = 5",
+                        "O(−4; 0; 5), R = 25"
+                  ],
+                  "correct": 0,
+                  "solution": "Сравниваем с (x−x₀)²+(y−y₀)²+(z−z₀)²=R²: O(−4; 0; 5), R = √25 = 5."
+            },
+            {
+                  "task": "Во сколько раз увеличится площадь поверхности сферы при увеличении радиуса в 3 раза?",
+                  "options": [
+                        "В 9 раз",
+                        "В 3 раза",
+                        "В 27 раз"
+                  ],
+                  "correct": 0,
+                  "solution": "S = 4πR² зависит от квадрата радиуса: 3² = 9."
+            }
+      ],
+      "21": [
+            {
+                  "task": "Радиусы оснований усечённого конуса R = 5, r = 2, высота h = 4. Найдите объём.",
+                  "options": [
+                        "V = 52π",
+                        "V = 39π",
+                        "V = 156π"
+                  ],
+                  "correct": 0,
+                  "solution": "V = (1/3)π·4·(25+10+4) = (1/3)π·4·39 = 52π."
+            },
+            {
+                  "task": "В усечённом конусе R = 7, r = 3, высота h = 3. Найдите длину образующей l.",
+                  "options": [
+                        "l = 5",
+                        "l = 4",
+                        "l = 7"
+                  ],
+                  "correct": 0,
+                  "solution": "l = √(h² + (R−r)²) = √(3² + 4²) = 5."
+            },
+            {
+                  "task": "R = 4, r = 1, образующая l = 5. Найдите площадь боковой поверхности усечённого конуса.",
+                  "options": [
+                        "S_бок = 25π",
+                        "S_бок = 20π",
+                        "S_бок = 42π"
+                  ],
+                  "correct": 0,
+                  "solution": "S_бок = π(R + r)l = π·(4 + 1)·5 = 25π."
+            }
+      ],
+      "22": [
+            {
+                  "task": "A(1; −2; 3), B(4; 0; 1), c⃗ = (2; 1; −1). Найдите скалярное произведение AB⃗ · c⃗.",
+                  "options": [
+                        "10",
+                        "6",
+                        "−4"
+                  ],
+                  "correct": 0,
+                  "solution": "AB⃗ = (3; 2; −2). AB⃗·c⃗ = 3·2 + 2·1 + (−2)·(−1) = 10."
+            },
+            {
+                  "task": "Найдите координаты вектора 2a⃗ − b⃗, если a⃗ = (1; −3; 2) и b⃗ = (4; 0; −1).",
+                  "options": [
+                        "(−2; −6; 5)",
+                        "(−2; −6; 3)",
+                        "(6; −6; 3)"
+                  ],
+                  "correct": 0,
+                  "solution": "2a⃗ = (2; −6; 4). Вычитаем b⃗: (2−4; −6−0; 4−(−1)) = (−2; −6; 5)."
+            },
+            {
+                  "task": "Найдите скалярное произведение a⃗ · b⃗, если |a⃗| = 4, |b⃗| = 5, а угол между ними 60°.",
+                  "options": [
+                        "10",
+                        "20",
+                        "10√3"
+                  ],
+                  "correct": 0,
+                  "solution": "a⃗·b⃗ = |a⃗|·|b⃗|·cos 60° = 4 · 5 · 0,5 = 10."
+            }
+      ],
+      "23": [
+            {
+                  "task": "При каком m векторы a⃗ = (2; m; −3) и b⃗ = (3; −2; 2) перпендикулярны?",
+                  "options": [
+                        "m = 0",
+                        "m = 3",
+                        "m = −3"
+                  ],
+                  "correct": 0,
+                  "solution": "2·3 + m·(−2) + (−3)·2 = 6 − 2m − 6 = 0 ⇒ m = 0."
+            },
+            {
+                  "task": "При каких p и q векторы a⃗ = (2; −4; 6) и b⃗ = (−1; p; q) коллинеарны?",
+                  "options": [
+                        "p = 2, q = −3",
+                        "p = −2, q = 3",
+                        "p = 2, q = 3"
+                  ],
+                  "correct": 0,
+                  "solution": "Коэффициент k = −1/2 ⇒ p = (−4)·(−1/2) = 2, q = 6·(−1/2) = −3."
+            },
+            {
+                  "task": "Найдите косинус угла между векторами a⃗ = (1; 0; 1) и b⃗ = (0; 1; 1).",
+                  "options": [
+                        "cos φ = 0,5 (60°)",
+                        "cos φ = 0 (90°)",
+                        "cos φ = √2/2 (45°)"
+                  ],
+                  "correct": 0,
+                  "solution": "a⃗·b⃗ = 1, |a⃗| = √2, |b⃗| = √2 ⇒ cos φ = 1/(√2·√2) = 0,5."
+            }
+      ],
+      "24": [
+            {
+                  "task": "Компланарны ли векторы a⃗ = (1; 0; 1), b⃗ = (0; 1; 1) и c⃗ = (2; 3; 5)?",
+                  "options": [
+                        "Да (c⃗ = 2a⃗ + 3b⃗)",
+                        "Нет (det = 2)",
+                        "Нет (они не ⊥)"
+                  ],
+                  "correct": 0,
+                  "solution": "2(1;0;1) + 3(0;1;1) = (2;3;5) = c⃗ ⇒ det = 0 ⇒ компланарны."
+            },
+            {
+                  "task": "При каком k векторы (1; 0; 0), (0; 1; 0) и (2; 3; k) компланарны?",
+                  "options": [
+                        "k = 0",
+                        "k = 5",
+                        "При любом k"
+                  ],
+                  "correct": 0,
+                  "solution": "Определитель равен 1·1·k = k. Для компланарности нужно k = 0 (все лежат в плоскости Oxy)."
+            },
+            {
+                  "task": "Компланарны ли векторы i⃗ = (1;0;0), j⃗ = (0;1;0), k⃗ = (0;0;1)?",
+                  "options": [
+                        "Нет (det = 1 ≠ 0)",
+                        "Да (det = 0)",
+                        "Да (они единичные)"
+                  ],
+                  "correct": 0,
+                  "solution": "Это базисные орты осей координат, определитель единичной матрицы равен 1 ≠ 0 — некомпланарны."
+            }
+      ],
+      "25": [
+            {
+                  "task": "Даны прямые y = 2x + 1 и y = kx − 5. При каком k они перпендикулярны?",
+                  "options": [
+                        "k = −0,5",
+                        "k = 2",
+                        "k = −2"
+                  ],
+                  "correct": 0,
+                  "solution": "k₁·k₂ = −1 ⇒ 2k = −1 ⇒ k = −0,5."
+            },
+            {
+                  "task": "Найдите острый угол между прямыми y = 3x + 2 и y = 0,5x − 1.",
+                  "options": [
+                        "45° (tg φ = 1)",
+                        "60°",
+                        "30°"
+                  ],
+                  "correct": 0,
+                  "solution": "tg φ = |(3 − 0,5)/(1 + 3·0,5)| = 2,5 / 2,5 = 1 ⇒ φ = 45°."
+            },
+            {
+                  "task": "Какая прямая параллельна y = −4x + 7 и проходит через (0; 3)?",
+                  "options": [
+                        "y = −4x + 3",
+                        "y = 0,25x + 3",
+                        "y = 4x + 3"
+                  ],
+                  "correct": 0,
+                  "solution": "Параллельность ⇒ k = −4; точка (0; 3) даёт b = 3 ⇒ y = −4x + 3."
+            }
+      ],
+      "26": [
+            {
+                  "task": "Как расположены прямые 3x − 4y + 5 = 0 и 4x + 3y − 1 = 0?",
+                  "options": [
+                        "Перпендикулярны",
+                        "Параллельны",
+                        "Совпадают"
+                  ],
+                  "correct": 0,
+                  "solution": "A₁A₂ + B₁B₂ = 3·4 + (−4)·3 = 0 ⇒ перпендикулярны."
+            },
+            {
+                  "task": "При каком m прямые 2x − 3y + 1 = 0 и 6x + my − 5 = 0 параллельны?",
+                  "options": [
+                        "m = −9",
+                        "m = 9",
+                        "m = 4"
+                  ],
+                  "correct": 0,
+                  "solution": "2/6 = (−3)/m ⇒ 1/3 = −3/m ⇒ m = −9."
+            },
+            {
+                  "task": "Укажите нормальный вектор прямой 5x − 2y + 7 = 0.",
+                  "options": [
+                        "n⃗ = (5; −2)",
+                        "n⃗ = (2; 5)",
+                        "n⃗ = (5; 7)"
+                  ],
+                  "correct": 0,
+                  "solution": "Для Ax + By + C = 0 нормальный вектор равен (A; B) = (5; −2)."
+            }
+      ],
+      "27": [
+            {
+                  "task": "Прямая отсекает на Ox отрезок a = 4, на Oy отрезок b = −2. Запишите общее уравнение.",
+                  "options": [
+                        "x − 2y − 4 = 0",
+                        "2x − y − 4 = 0",
+                        "x + 2y − 4 = 0"
+                  ],
+                  "correct": 0,
+                  "solution": "x/4 + y/(−2) = 1 |·4 ⇒ x − 2y − 4 = 0."
+            },
+            {
+                  "task": "Составьте уравнение прямой через точки A(1; 1) и B(3; 5).",
+                  "options": [
+                        "y = 2x − 1",
+                        "y = 2x + 1",
+                        "y = 0,5x + 0,5"
+                  ],
+                  "correct": 0,
+                  "solution": "(x−1)/2 = (y−1)/4 ⇒ 2(x−1) = y−1 ⇒ y = 2x − 1."
+            },
+            {
+                  "task": "Какие отрезки отсекает прямая 3x + 2y − 12 = 0 на осях координат?",
+                  "options": [
+                        "a = 4, b = 6",
+                        "a = 3, b = 2",
+                        "a = 6, b = 4"
+                  ],
+                  "correct": 0,
+                  "solution": "3x + 2y = 12 |:12 ⇒ x/4 + y/6 = 1 ⇒ a = 4, b = 6."
+            }
+      ],
+      "28": [
+            {
+                  "task": "Найдите расстояние от точки M₀(2; −1) до прямой 3x + 4y − 12 = 0.",
+                  "options": [
+                        "d = 2",
+                        "d = 10",
+                        "d = 2,8"
+                  ],
+                  "correct": 0,
+                  "solution": "d = |3·2 + 4·(−1) − 12| / √(9+16) = |−10| / 5 = 2."
+            },
+            {
+                  "task": "Найдите расстояние от начала координат O(0; 0) до прямой 6x − 8y + 20 = 0.",
+                  "options": [
+                        "d = 2",
+                        "d = 20",
+                        "d = 1"
+                  ],
+                  "correct": 0,
+                  "solution": "d = |20| / √(36+64) = 20 / 10 = 2."
+            },
+            {
+                  "task": "Чему равен нормирующий множитель μ для прямой 5x + 12y + 26 = 0?",
+                  "options": [
+                        "μ = −1/13",
+                        "μ = +1/13",
+                        "μ = −1/17"
+                  ],
+                  "correct": 0,
+                  "solution": "√(5²+12²) = 13. Знак C = +26 > 0 ⇒ берём противоположный: μ = −1/13."
+            }
+      ],
+      "29": [
+            {
+                  "task": "Найдите расстояние от точки M₀(1; −2; 2) до плоскости 2x − 2y + z − 17 = 0.",
+                  "options": [
+                        "d = 3",
+                        "d = 9",
+                        "d = 1"
+                  ],
+                  "correct": 0,
+                  "solution": "d = |2 + 4 + 2 − 17| / √(4+4+1) = 9 / 3 = 3."
+            },
+            {
+                  "task": "Найдите расстояние от начала координат O(0; 0; 0) до плоскости 3x + 4y + 12z − 26 = 0.",
+                  "options": [
+                        "d = 2",
+                        "d = 26",
+                        "d = 13"
+                  ],
+                  "correct": 0,
+                  "solution": "d = |−26| / √(9+16+144) = 26 / 13 = 2."
+            },
+            {
+                  "task": "Чему равно расстояние между параллельными плоскостями x + 2y − 2z + 1 = 0 и x + 2y − 2z + 10 = 0?",
+                  "options": [
+                        "d = 3",
+                        "d = 9",
+                        "d = 4,5"
+                  ],
+                  "correct": 0,
+                  "solution": "d = |D₂ − D₁| / √(1+4+4) = |10 − 1| / 3 = 3."
+            }
+      ],
+      "30": [
+            {
+                  "task": "Найдите косинус угла между плоскостями x + 2y − 2z + 1 = 0 и 2x + y + 2z − 5 = 0.",
+                  "options": [
+                        "cos φ = 0 (90°)",
+                        "cos φ = 1/3",
+                        "cos φ = 2/3"
+                  ],
+                  "correct": 0,
+                  "solution": "n⃗₁·n⃗₂ = 2 + 2 − 4 = 0 ⇒ плоскости перпендикулярны."
+            },
+            {
+                  "task": "При каком k плоскости 2x − y + 3z − 1 = 0 и 4x − 2y + kz + 5 = 0 параллельны?",
+                  "options": [
+                        "k = 6",
+                        "k = −6",
+                        "k = 3"
+                  ],
+                  "correct": 0,
+                  "solution": "2/4 = (−1)/(−2) = 3/k ⇒ 1/2 = 3/k ⇒ k = 6."
+            },
+            {
+                  "task": "Найдите угол между плоскостями x + y − 1 = 0 и y + z + 3 = 0.",
+                  "options": [
+                        "60° (cos φ = 0,5)",
+                        "90°",
+                        "45°"
+                  ],
+                  "correct": 0,
+                  "solution": "n⃗₁=(1;1;0), n⃗₂=(0;1;1) ⇒ cos φ = 1/(√2·√2) = 0,5 ⇒ 60°."
+            }
+      ],
+      "31": [
+            {
+                  "task": "Плоскость отсекает на осях Ox, Oy, Oz отрезки 2, 3 и 6. Запишите общее уравнение.",
+                  "options": [
+                        "3x + 2y + z − 6 = 0",
+                        "2x + 3y + 6z − 1 = 0",
+                        "x + y + z − 6 = 0"
+                  ],
+                  "correct": 0,
+                  "solution": "x/2 + y/3 + z/6 = 1 |·6 ⇒ 3x + 2y + z − 6 = 0."
+            },
+            {
+                  "task": "Какие отрезки отсекает плоскость 2x − 3y + 6z − 12 = 0 на осях координат?",
+                  "options": [
+                        "a = 6, b = −4, c = 2",
+                        "a = 2, b = −3, c = 6",
+                        "a = 6, b = 4, c = 2"
+                  ],
+                  "correct": 0,
+                  "solution": "Делим на 12: x/6 + y/(−4) + z/2 = 1 ⇒ a = 6, b = −4, c = 2."
+            },
+            {
+                  "task": "Через три точки (1;0;0), (0;1;0), (0;0;1) проведена плоскость. Какое уравнение ей соответствует?",
+                  "options": [
+                        "x + y + z − 1 = 0",
+                        "x + y + z = 0",
+                        "x − y + z − 1 = 0"
+                  ],
+                  "correct": 0,
+                  "solution": "Уравнение в отрезках: x/1 + y/1 + z/1 = 1 ⇒ x + y + z − 1 = 0."
+            }
+      ],
+      "32": [
+            {
+                  "task": "Прямая задана параметрически: x = 1 + 2t, y = −3 + t, z = 4 − 5t. Укажите направляющий вектор s⃗.",
+                  "options": [
+                        "s⃗ = (2; 1; −5)",
+                        "s⃗ = (1; −3; 4)",
+                        "s⃗ = (3; −2; −1)"
+                  ],
+                  "correct": 0,
+                  "solution": "Коэффициенты при t: s⃗ = (2; 1; −5)."
+            },
+            {
+                  "task": "Какая точка точно лежит на прямой (x − 3)/2 = (y + 1)/(−4) = z/5?",
+                  "options": [
+                        "M₀(3; −1; 0)",
+                        "M₀(−3; 1; 0)",
+                        "M₀(2; −4; 5)"
+                  ],
+                  "correct": 0,
+                  "solution": "Числители обращаются в 0 в точке (3; −1; 0)."
+            },
+            {
+                  "task": "Переведите (x − 2)/3 = (y + 1)/2 = z/1 в параметрический вид.",
+                  "options": [
+                        "x = 2+3t, y = −1+2t, z = t",
+                        "x = 3+2t, y = 2−t, z = 1",
+                        "x = −2+3t, y = 1+2t, z = t"
+                  ],
+                  "correct": 0,
+                  "solution": "Приравниваем каждую дробь к t и выражаем x, y, z."
+            }
+      ],
+      "33": [
+            {
+                  "task": "Найдите косинус угла между прямыми с направляющими векторами s⃗₁ = (1; 2; 2) и s⃗₂ = (2; −2; 1).",
+                  "options": [
+                        "cos φ = 0 (прямые ⊥)",
+                        "cos φ = 4/9",
+                        "cos φ = 1/9"
+                  ],
+                  "correct": 0,
+                  "solution": "s⃗₁·s⃗₂ = 2 − 4 + 2 = 0 ⇒ cos φ = 0."
+            },
+            {
+                  "task": "Напишите каноническое уравнение прямой через A(1; 2; 3) и B(3; 5; 2).",
+                  "options": [
+                        "(x−1)/2 = (y−2)/3 = (z−3)/(−1)",
+                        "(x−1)/3 = (y−2)/5 = (z−3)/2",
+                        "(x+1)/2 = (y+2)/3 = (z+3)/(−1)"
+                  ],
+                  "correct": 0,
+                  "solution": "s⃗ = AB⃗ = (3−1; 5−2; 2−3) = (2; 3; −1)."
+            },
+            {
+                  "task": "Параллельны ли прямые (x−1)/2 = y/(−3) = (z+2)/4 и (x+5)/(−4) = (y−1)/6 = z/(−8)?",
+                  "options": [
+                        "Да (s⃗₂ = −2s⃗₁)",
+                        "Нет (они ⊥)",
+                        "Нет (скрещиваются)"
+                  ],
+                  "correct": 0,
+                  "solution": "2/(−4) = (−3)/6 = 4/(−8) = −0,5 ⇒ направляющие векторы коллинеарны, прямые параллельны."
+            }
+      ],
+      "34": [
+            {
+                  "task": "Найдите sin φ угла между прямой (x−1)/2 = y/1 = (z+3)/2 и плоскостью 2x − 2y + z − 4 = 0.",
+                  "options": [
+                        "sin φ = 4/9",
+                        "sin φ = 2/3",
+                        "sin φ = 1/3"
+                  ],
+                  "correct": 0,
+                  "solution": "|2·2 + 1·(−2) + 2·1| / (3·3) = 4/9."
+            },
+            {
+                  "task": "При каком m прямая x/m = y/2 = z/(−1) параллельна плоскости 3x − 4y + 2z − 7 = 0?",
+                  "options": [
+                        "m = 10/3",
+                        "m = 6",
+                        "m = −2"
+                  ],
+                  "correct": 0,
+                  "solution": "Условие ∥: Am+Bn+Cp = 0 ⇒ 3m − 8 − 2 = 0 ⇒ 3m = 10 ⇒ m = 10/3."
+            },
+            {
+                  "task": "При каком k прямая (x−1)/2 = (y+2)/k = z/6 перпендикулярна плоскости x − 2y + 3z + 1 = 0?",
+                  "options": [
+                        "k = −4",
+                        "k = 4",
+                        "k = −1"
+                  ],
+                  "correct": 0,
+                  "solution": "Условие ⊥: A/m = B/n = C/p ⇒ 1/2 = (−2)/k = 3/6 ⇒ k = −4."
+            }
+      ]
+};
 
     const PRACTICE_BANK = {
       4: [
@@ -1026,6 +1748,328 @@
       ]
     };
 
+
+    // =========================================================================
+    // 1C. VISUAL SVG DIAGRAMS & SCHEMATICS FOR ALL 34 TOPICS
+    // =========================================================================
+    function getTopicDiagram(qid) {
+      const svgWrap = (title, body) => `
+        <figure class="diagram-card">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5 flex items-center justify-between">
+            <span>Схема · Тема №${qid}</span>
+            <span class="text-indigo-600 font-semibold normal-case">${title}</span>
+          </div>
+          <svg viewBox="0 0 320 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${title}">
+            <defs>
+              <marker id="arr-${qid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+              </marker>
+              <marker id="arr-i-${qid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#4f46e5"/>
+              </marker>
+              <marker id="arr-e-${qid}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#059669"/>
+              </marker>
+            </defs>
+            ${body}
+          </svg>
+        </figure>`;
+
+      const axes = `
+        <line x1="25" y1="145" x2="300" y2="145" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-${qid})"/>
+        <line x1="45" y1="160" x2="45" y2="15" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arr-${qid})"/>
+        <text x="292" y="138" font-size="11" fill="#64748b" font-weight="600">x</text>
+        <text x="52" y="23" font-size="11" fill="#64748b" font-weight="600">y</text>`;
+
+      switch (qid) {
+        case 1:
+          return svgWrap('Приращения Δx и Δy', `
+            ${axes}
+            <path d="M 60 132 Q 160 120 265 32" fill="none" stroke="#4f46e5" stroke-width="2.5"/>
+            <line x1="115" y1="115" x2="230" y2="55" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <line x1="115" y1="115" x2="230" y2="115" stroke="#f59e0b" stroke-width="1.8"/>
+            <line x1="230" y1="115" x2="230" y2="55" stroke="#f59e0b" stroke-width="1.8"/>
+            <circle cx="115" cy="115" r="4" fill="#4f46e5"/>
+            <circle cx="230" cy="55" r="4" fill="#059669"/>
+            <text x="106" y="158" font-size="10" fill="#334155">x₀</text>
+            <text x="210" y="158" font-size="10" fill="#334155">x₀+Δx</text>
+            <text x="165" y="128" font-size="11" fill="#d97706" font-weight="700">Δx</text>
+            <text x="236" y="90" font-size="11" fill="#d97706" font-weight="700">Δy</text>
+            <text x="125" y="70" font-size="10" fill="#059669" font-weight="600">секущая → касательная</text>`);
+        case 2:
+          return svgWrap('Угол α и монотонность', `
+            ${axes}
+            <path d="M 55 130 C 110 45, 165 45, 200 95 C 230 135, 265 115, 288 45" fill="none" stroke="#4f46e5" stroke-width="2.5"/>
+            <line x1="58" y1="145" x2="145" y2="42" stroke="#059669" stroke-width="2"/>
+            <path d="M 78 145 A 20 20 0 0 0 71 130" fill="none" stroke="#059669" stroke-width="1.6"/>
+            <text x="82" y="138" font-size="11" fill="#059669" font-weight="700">α</text>
+            <text x="68" y="45" font-size="10" fill="#059669" font-weight="700">f'(x)&gt;0 ↑</text>
+            <text x="165" y="65" font-size="10" fill="#e11d48" font-weight="700">f'(x)&lt;0 ↓</text>
+            <text x="235" y="42" font-size="10" fill="#059669" font-weight="700">f'(x)&gt;0 ↑</text>`);
+        case 3:
+          return svgWrap('Касательная и нормаль (90°)', `
+            ${axes}
+            <path d="M 65 135 Q 160 115 265 30" fill="none" stroke="#4f46e5" stroke-width="2.5"/>
+            <line x1="85" y1="138" x2="255" y2="46" stroke="#059669" stroke-width="2"/>
+            <line x1="132" y1="30" x2="210" y2="152" stroke="#e11d48" stroke-width="2" stroke-dasharray="5 3"/>
+            <circle cx="170" cy="92" r="4.5" fill="#0f172a"/>
+            <text x="179" y="96" font-size="10" fill="#0f172a" font-weight="700">M₀(x₀; f(x₀))</text>
+            <text x="220" y="44" font-size="10" fill="#059669" font-weight="700">Касательная</text>
+            <text x="85" y="42" font-size="10" fill="#e11d48" font-weight="700">Нормаль (⊥)</text>`);
+        case 4:
+          return svgWrap('Максимум, минимум и уголок', `
+            ${axes}
+            <path d="M 55 120 Q 100 35 145 95 Q 180 140 215 95 L 250 130 L 285 60" fill="none" stroke="#4f46e5" stroke-width="2.5"/>
+            <line x1="72" y1="67" x2="128" y2="67" stroke="#059669" stroke-width="1.8"/>
+            <line x1="152" y1="118" x2="208" y2="118" stroke="#059669" stroke-width="1.8"/>
+            <circle cx="100" cy="67" r="4" fill="#e11d48"/>
+            <circle cx="180" cy="118" r="4" fill="#059669"/>
+            <circle cx="250" cy="130" r="4" fill="#f59e0b"/>
+            <text x="82" y="57" font-size="10" fill="#e11d48" font-weight="700">max (f'=0)</text>
+            <text x="155" y="135" font-size="10" fill="#059669" font-weight="700">min (f'=0)</text>
+            <text x="225" y="142" font-size="9.5" fill="#d97706" font-weight="700">f' ∄ (крит.)</text>`);
+        case 5:
+          return svgWrap('Смена знака f\'(x)', `
+            <line x1="25" y1="90" x2="295" y2="90" stroke="#475569" stroke-width="2" marker-end="url(#arr-${qid})"/>
+            <circle cx="110" cy="90" r="5" fill="#e11d48"/>
+            <circle cx="215" cy="90" r="5" fill="#059669"/>
+            <text x="58" y="75" font-size="14" fill="#059669" font-weight="700">+</text>
+            <text x="158" y="75" font-size="14" fill="#e11d48" font-weight="700">−</text>
+            <text x="255" y="75" font-size="14" fill="#059669" font-weight="700">+</text>
+            <path d="M 45 128 L 85 106" stroke="#059669" stroke-width="2" marker-end="url(#arr-e-${qid})"/>
+            <path d="M 140 106 L 180 128" stroke="#e11d48" stroke-width="2"/>
+            <path d="M 240 128 L 280 106" stroke="#059669" stroke-width="2" marker-end="url(#arr-e-${qid})"/>
+            <text x="88" y="50" font-size="10.5" fill="#e11d48" font-weight="700">x₁ = max</text>
+            <text x="192" y="50" font-size="10.5" fill="#059669" font-weight="700">x₂ = min</text>
+            <text x="72" y="155" font-size="10" fill="#64748b">(+) → (−) : max &nbsp;|&nbsp; (−) → (+) : min</text>`);
+        case 6:
+          return svgWrap('Выпуклость вниз (∪) и вверх (∩)', `
+            <rect x="18" y="20" width="132" height="135" rx="12" fill="#eef2ff" stroke="#c7d2fe"/>
+            <path d="M 40 50 Q 84 140 128 50" fill="none" stroke="#4f46e5" stroke-width="2.5"/>
+            <line x1="48" y1="100" x2="120" y2="100" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="42" y="38" font-size="11" fill="#4f46e5" font-weight="700">f''(x) &gt; 0 (∪)</text>
+            <text x="36" y="142" font-size="10" fill="#334155">выше касательной</text>
+            <rect x="170" y="20" width="132" height="135" rx="12" fill="#fff1f2" stroke="#fecdd3"/>
+            <path d="M 192 125 Q 236 35 280 125" fill="none" stroke="#e11d48" stroke-width="2.5"/>
+            <line x1="200" y1="76" x2="272" y2="76" stroke="#059669" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="194" y="38" font-size="11" fill="#e11d48" font-weight="700">f''(x) &lt; 0 (∩)</text>
+            <text x="188" y="142" font-size="10" fill="#334155">ниже касательной</text>`);
+        case 7:
+          return svgWrap('Точка перегиба (смена знака f\'\')', `
+            ${axes}
+            <path d="M 75 140 C 125 135, 145 92, 165 88 C 185 84, 210 38, 265 30" fill="none" stroke="#4f46e5" stroke-width="2.5"/>
+            <line x1="105" y1="115" x2="225" y2="61" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <circle cx="165" cy="88" r="4.5" fill="#e11d48"/>
+            <text x="72" y="102" font-size="10" fill="#e11d48" font-weight="700">f''&lt;0 (∩)</text>
+            <text x="208" y="105" font-size="10" fill="#059669" font-weight="700">f''&gt;0 (∪)</text>
+            <text x="173" y="84" font-size="10" fill="#0f172a" font-weight="700">Перегиб</text>`);
+        case 8:
+          return svgWrap('Асимптоты и эскиз графика', `
+            ${axes}
+            <line x1="145" y1="18" x2="145" y2="155" stroke="#e11d48" stroke-width="1.6" stroke-dasharray="5 3"/>
+            <line x1="50" y1="138" x2="285" y2="35" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="5 3"/>
+            <path d="M 60 125 Q 130 105 138 155" fill="none" stroke="#4f46e5" stroke-width="2.2"/>
+            <path d="M 152 20 Q 160 88 275 45" fill="none" stroke="#4f46e5" stroke-width="2.2"/>
+            <text x="150" y="28" font-size="9.5" fill="#e11d48" font-weight="700">верт. x=a</text>
+            <text x="208" y="34" font-size="9.5" fill="#d97706" font-weight="700">накл. y=kx+b</text>`);
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
+        case 16:
+        case 17: {
+          const eqMap = {
+            9:  ['√f(x) = √g(x)', 'f(x) = g(x)', 'f(x) ≥ 0 (или g ≥ 0)', '1 система (ОДЗ одного корня)'],
+            10: ['√f(x) = g(x)', 'f(x) = g²(x)', 'g(x) ≥ 0 (f ≥ 0 авто)', 'Правая часть обязана быть ≥ 0'],
+            11: ['√f(x) > √g(x)', 'f(x) > g(x)', 'g(x) ≥ 0 (меньшее ≥ 0)', 'f > g ≥ 0 выполняется само'],
+            12: ['√f(x) > g(x)', '1) g<0 и f≥0', '2) g≥0 и f > g²', 'Совокупность 2 систем (ИЛИ)'],
+            13: ['√f(x) < g(x)', 'g(x) > 0 и f(x) ≥ 0', 'f(x) < g²(x)', 'Все 3 условия одновременно (И)'],
+            14: ['a^f(x) = a^g(x)', 'f(x) = g(x)', 'a > 0, a ≠ 1', 'Функция строго монотонна'],
+            15: ['a^f(x) < a^g(x)', 'a > 1 ⇒ f < g', '0 < a < 1 ⇒ f > g', 'При 0 < a < 1 знак меняется!'],
+            16: ['logₐ f(x) = logₐ g(x)', 'f(x) = g(x)', 'f(x) > 0 (строго!)', 'a > 0, a ≠ 1; ОДЗ одного'],
+            17: ['logₐ f(x) > logₐ g(x)', 'a>1 ⇒ f>g и g>0', '0<a<1 ⇒ f<g и f>0', 'Ограничиваем > 0 МЕНЬШЕЕ!']
+          };
+          const [top, b1, b2, note] = eqMap[qid];
+          return svgWrap('Схема равносильного перехода', `
+            <rect x="55" y="14" width="210" height="34" rx="10" fill="#4f46e5"/>
+            <text x="160" y="35" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="700">${top}</text>
+            <line x1="160" y1="48" x2="160" y2="66" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr-i-${qid})"/>
+            <rect x="20" y="72" width="132" height="46" rx="10" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+            <text x="86" y="99" text-anchor="middle" font-size="11" fill="#065f46" font-weight="700">${b1}</text>
+            <rect x="168" y="72" width="132" height="46" rx="10" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>
+            <text x="234" y="99" text-anchor="middle" font-size="11" fill="#312e81" font-weight="700">${b2}</text>
+            <rect x="28" y="132" width="264" height="28" rx="8" fill="#fef3c7" stroke="#fcd34d"/>
+            <text x="160" y="150" text-anchor="middle" font-size="10.5" fill="#92400e" font-weight="600">${note}</text>`);
+        }
+        case 18:
+          return svgWrap('Прямой цилиндр (l = h)', `
+            <ellipse cx="160" cy="40" rx="68" ry="18" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+            <line x1="92" y1="40" x2="92" y2="132" stroke="#4f46e5" stroke-width="2"/>
+            <line x1="228" y1="40" x2="228" y2="132" stroke="#4f46e5" stroke-width="2"/>
+            <path d="M 92 132 A 68 18 0 0 0 228 132" fill="none" stroke="#4f46e5" stroke-width="2"/>
+            <path d="M 92 132 A 68 18 0 0 1 228 132" fill="none" stroke="#4f46e5" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <line x1="160" y1="40" x2="160" y2="132" stroke="#059669" stroke-width="1.8" stroke-dasharray="4 3"/>
+            <line x1="160" y1="132" x2="228" y2="132" stroke="#e11d48" stroke-width="2"/>
+            <text x="166" y="90" font-size="12" fill="#059669" font-weight="700">h</text>
+            <text x="190" y="126" font-size="12" fill="#e11d48" font-weight="700">R</text>
+            <text x="236" y="90" font-size="11" fill="#4f46e5" font-weight="700">l = h</text>`);
+        case 19:
+          return svgWrap('Конус (l² = R² + h²)', `
+            <ellipse cx="160" cy="136" rx="74" ry="18" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+            <line x1="160" y1="24" x2="86" y2="136" stroke="#4f46e5" stroke-width="2.2"/>
+            <line x1="160" y1="24" x2="234" y2="136" stroke="#4f46e5" stroke-width="2.2"/>
+            <line x1="160" y1="24" x2="160" y2="136" stroke="#059669" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="160" y1="136" x2="234" y2="136" stroke="#e11d48" stroke-width="2"/>
+            <rect x="160" y="126" width="10" height="10" fill="none" stroke="#059669" stroke-width="1.4"/>
+            <text x="145" y="88" font-size="12" fill="#059669" font-weight="700">h</text>
+            <text x="192" y="130" font-size="12" fill="#e11d48" font-weight="700">R</text>
+            <text x="206" y="76" font-size="12" fill="#4f46e5" font-weight="700">l</text>`);
+        case 20:
+          return svgWrap('Сфера и шар (центр O, радиус R)', `
+            <circle cx="160" cy="88" r="64" fill="#eef2ff" stroke="#4f46e5" stroke-width="2.2"/>
+            <ellipse cx="160" cy="88" rx="64" ry="20" fill="none" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4 3"/>
+            <circle cx="160" cy="88" r="3.5" fill="#0f172a"/>
+            <line x1="160" y1="88" x2="214" y2="54" stroke="#e11d48" stroke-width="2.2"/>
+            <text x="142" y="84" font-size="11" fill="#0f172a" font-weight="700">O</text>
+            <text x="188" y="64" font-size="12" fill="#e11d48" font-weight="700">R</text>`);
+        case 21:
+          return svgWrap('Усечённый конус (R, r, h, l)', `
+            <ellipse cx="160" cy="40" rx="44" ry="13" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2"/>
+            <ellipse cx="160" cy="136" rx="76" ry="18" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+            <line x1="116" y1="40" x2="84" y2="136" stroke="#4f46e5" stroke-width="2.2"/>
+            <line x1="204" y1="40" x2="236" y2="136" stroke="#4f46e5" stroke-width="2.2"/>
+            <line x1="160" y1="40" x2="160" y2="136" stroke="#059669" stroke-width="2" stroke-dasharray="4 3"/>
+            <line x1="160" y1="40" x2="204" y2="40" stroke="#e11d48" stroke-width="2"/>
+            <line x1="160" y1="136" x2="236" y2="136" stroke="#e11d48" stroke-width="2"/>
+            <text x="178" y="34" font-size="11" fill="#e11d48" font-weight="700">r</text>
+            <text x="194" y="130" font-size="12" fill="#e11d48" font-weight="700">R</text>
+            <text x="146" y="92" font-size="12" fill="#059669" font-weight="700">h</text>
+            <text x="228" y="88" font-size="12" fill="#4f46e5" font-weight="700">l</text>`);
+        case 22:
+          return svgWrap('Векторы и скалярное произведение', `
+            <line x1="55" y1="128" x2="245" y2="128" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arr-i-${qid})"/>
+            <line x1="55" y1="128" x2="185" y2="44" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-e-${qid})"/>
+            <path d="M 105 128 A 50 50 0 0 0 96 102" fill="none" stroke="#f59e0b" stroke-width="2"/>
+            <text x="112" y="118" font-size="12" fill="#d97706" font-weight="700">φ</text>
+            <text x="110" y="68" font-size="12" fill="#059669" font-weight="700">a⃗</text>
+            <text x="175" y="146" font-size="12" fill="#4f46e5" font-weight="700">b⃗</text>
+            <text x="42" y="142" font-size="10" fill="#334155">A</text>`);
+        case 23:
+          return svgWrap('Перпендикулярность и коллинеарность', `
+            <rect x="18" y="20" width="132" height="135" rx="12" fill="#ecfdf5" stroke="#a7f3d0"/>
+            <line x1="52" y1="120" x2="122" y2="120" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-e-${qid})"/>
+            <line x1="52" y1="120" x2="52" y2="52" stroke="#4f46e5" stroke-width="2.4" marker-end="url(#arr-i-${qid})"/>
+            <rect x="52" y="108" width="12" height="12" fill="none" stroke="#059669" stroke-width="1.5"/>
+            <text x="36" y="38" font-size="11" fill="#065f46" font-weight="700">a⃗ ⊥ b⃗ : a⃗·b⃗ = 0</text>
+            <rect x="170" y="20" width="132" height="135" rx="12" fill="#eef2ff" stroke="#c7d2fe"/>
+            <line x1="192" y1="80" x2="278" y2="62" stroke="#4f46e5" stroke-width="2.4" marker-end="url(#arr-i-${qid})"/>
+            <line x1="192" y1="115" x2="255" y2="102" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-e-${qid})"/>
+            <text x="190" y="38" font-size="11" fill="#312e81" font-weight="700">a⃗ ∥ b⃗ : b⃗ = k·a⃗</text>`);
+        case 24:
+          return svgWrap('Компланарные векторы в плоскости', `
+            <polygon points="35,130 115,50 285,50 205,130" fill="#eef2ff" stroke="#818cf8" stroke-width="1.8"/>
+            <line x1="115" y1="108" x2="205" y2="108" stroke="#4f46e5" stroke-width="2.4" marker-end="url(#arr-i-${qid})"/>
+            <line x1="115" y1="108" x2="155" y2="66" stroke="#059669" stroke-width="2.4" marker-end="url(#arr-e-${qid})"/>
+            <line x1="115" y1="108" x2="232" y2="70" stroke="#e11d48" stroke-width="2.4"/>
+            <text x="165" y="122" font-size="11" fill="#4f46e5" font-weight="700">a⃗</text>
+            <text x="122" y="82" font-size="11" fill="#059669" font-weight="700">b⃗</text>
+            <text x="198" y="80" font-size="11" fill="#e11d48" font-weight="700">c⃗ = xa⃗+yb⃗</text>`);
+        case 25:
+          return svgWrap('Прямая y = kx + b и угол φ', `
+            ${axes}
+            <line x1="55" y1="138" x2="265" y2="42" stroke="#4f46e5" stroke-width="2.4"/>
+            <line x1="95" y1="145" x2="235" y2="25" stroke="#059669" stroke-width="2.2"/>
+            <circle cx="45" cy="108" r="3.5" fill="#e11d48"/>
+            <text x="26" y="111" font-size="11" fill="#e11d48" font-weight="700">b</text>
+            <text x="172" y="72" font-size="11" fill="#d97706" font-weight="700">φ</text>
+            <text x="215" y="42" font-size="10" fill="#059669" font-weight="700">k₂</text>
+            <text x="245" y="65" font-size="10" fill="#4f46e5" font-weight="700">k₁</text>`);
+        case 26:
+          return svgWrap('Общее уравнение и нормаль n⃗(A;B)', `
+            ${axes}
+            <line x1="65" y1="45" x2="265" y2="135" stroke="#4f46e5" stroke-width="2.5"/>
+            <line x1="165" y1="90" x2="200" y2="30" stroke="#e11d48" stroke-width="2.4"/>
+            <text x="206" y="38" font-size="11" fill="#e11d48" font-weight="700">n⃗ = (A; B) ⊥</text>
+            <text x="180" y="128" font-size="10.5" fill="#4f46e5" font-weight="700">Ax + By + C = 0</text>`);
+        case 27:
+          return svgWrap('Прямая в отрезках x/a + y/b = 1', `
+            ${axes}
+            <line x1="35" y1="40" x2="260" y2="152" stroke="#4f46e5" stroke-width="2.5"/>
+            <circle cx="45" cy="45" r="4" fill="#e11d48"/>
+            <circle cx="245" cy="145" r="4" fill="#059669"/>
+            <text x="55" y="47" font-size="11" fill="#e11d48" font-weight="700">(0; b)</text>
+            <text x="232" y="162" font-size="11" fill="#059669" font-weight="700">(a; 0)</text>`);
+        case 28:
+          return svgWrap('Расстояние d от точки M₀ до прямой', `
+            ${axes}
+            <line x1="65" y1="138" x2="265" y2="38" stroke="#4f46e5" stroke-width="2.5"/>
+            <circle cx="130" cy="45" r="4.5" fill="#e11d48"/>
+            <line x1="130" y1="45" x2="156" y2="93" stroke="#059669" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="90" y="42" font-size="11" fill="#e11d48" font-weight="700">M₀(x₀;y₀)</text>
+            <text x="150" y="72" font-size="12" fill="#059669" font-weight="700">d (⊥)</text>`);
+        case 29:
+          return svgWrap('Расстояние от точки M₀ до плоскости', `
+            <polygon points="35,135 110,75 285,75 210,135" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+            <circle cx="165" cy="30" r="4.5" fill="#e11d48"/>
+            <line x1="165" y1="30" x2="165" y2="105" stroke="#059669" stroke-width="2.2" stroke-dasharray="4 3"/>
+            <circle cx="165" cy="105" r="3" fill="#059669"/>
+            <line x1="220" y1="105" x2="220" y2="52" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr-i-${qid})"/>
+            <text x="174" y="34" font-size="11" fill="#e11d48" font-weight="700">M₀</text>
+            <text x="172" y="70" font-size="12" fill="#059669" font-weight="700">d</text>
+            <text x="228" y="64" font-size="11" fill="#4f46e5" font-weight="700">n⃗(A;B;C)</text>`);
+        case 30:
+          return svgWrap('Угол φ между двумя плоскостями', `
+            <polygon points="35,135 105,82 275,82 205,135" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+            <polygon points="75,135 140,30 275,30 210,135" fill="#ecfdf5" fill-opacity="0.6" stroke="#059669" stroke-width="1.8"/>
+            <line x1="160" y1="105" x2="160" y2="50" stroke="#4f46e5" stroke-width="2" marker-end="url(#arr-i-${qid})"/>
+            <line x1="160" y1="105" x2="205" y2="66" stroke="#059669" stroke-width="2" marker-end="url(#arr-e-${qid})"/>
+            <text x="142" y="54" font-size="10.5" fill="#4f46e5" font-weight="700">n⃗₁</text>
+            <text x="208" y="68" font-size="10.5" fill="#059669" font-weight="700">n⃗₂</text>
+            <text x="172" y="78" font-size="11" fill="#d97706" font-weight="700">φ</text>`);
+        case 31:
+          return svgWrap('Плоскость в отрезках (a, b, c)', `
+            <line x1="120" y1="115" x2="120" y2="20" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-${qid})"/>
+            <line x1="120" y1="115" x2="265" y2="115" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-${qid})"/>
+            <line x1="120" y1="115" x2="55" y2="158" stroke="#64748b" stroke-width="1.6" marker-end="url(#arr-${qid})"/>
+            <polygon points="120,42 225,115 76,144" fill="#eef2ff" fill-opacity="0.85" stroke="#4f46e5" stroke-width="2.2"/>
+            <text x="128" y="42" font-size="11" fill="#4f46e5" font-weight="700">c (Oz)</text>
+            <text x="225" y="132" font-size="11" fill="#059669" font-weight="700">b (Oy)</text>
+            <text x="42" y="146" font-size="11" fill="#e11d48" font-weight="700">a (Ox)</text>`);
+        case 32:
+          return svgWrap('Прямая в пространстве (M₀ и s⃗)', `
+            <line x1="40" y1="138" x2="280" y2="38" stroke="#4f46e5" stroke-width="2.5"/>
+            <circle cx="115" cy="107" r="4.5" fill="#0f172a"/>
+            <line x1="115" y1="107" x2="205" y2="69" stroke="#059669" stroke-width="3.2" marker-end="url(#arr-e-${qid})"/>
+            <text x="86" y="128" font-size="11" fill="#0f172a" font-weight="700">M₀(x₀;y₀;z₀)</text>
+            <text x="172" y="64" font-size="11" fill="#059669" font-weight="700">s⃗ = (m; n; p)</text>`);
+        case 33:
+          return svgWrap('Расстояние d от точки M₀ до прямой', `
+            <line x1="35" y1="128" x2="285" y2="128" stroke="#4f46e5" stroke-width="2.4"/>
+            <polygon points="85,128 210,128 255,55 130,55" fill="#eef2ff" stroke="#a5b4fc" stroke-width="1.5"/>
+            <line x1="85" y1="128" x2="210" y2="128" stroke="#059669" stroke-width="2.8" marker-end="url(#arr-e-${qid})"/>
+            <line x1="85" y1="128" x2="130" y2="55" stroke="#4f46e5" stroke-width="2.2" marker-end="url(#arr-i-${qid})"/>
+            <line x1="130" y1="55" x2="130" y2="128" stroke="#e11d48" stroke-width="2" stroke-dasharray="4 3"/>
+            <text x="122" y="45" font-size="11" fill="#e11d48" font-weight="700">M₀</text>
+            <text x="72" y="144" font-size="10.5" fill="#0f172a" font-weight="700">M₁</text>
+            <text x="136" y="96" font-size="12" fill="#e11d48" font-weight="700">d</text>
+            <text x="160" y="144" font-size="11" fill="#059669" font-weight="700">s⃗</text>`);
+        case 34:
+          return svgWrap('Угол φ прямой и плоскости (sin φ!)', `
+            <polygon points="30,135 105,82 290,82 215,135" fill="#eef2ff" stroke="#4f46e5" stroke-width="2"/>
+            <line x1="145" y1="110" x2="145" y2="30" stroke="#e11d48" stroke-width="2.2" marker-end="url(#arr-${qid})"/>
+            <line x1="145" y1="110" x2="245" y2="42" stroke="#059669" stroke-width="2.5" marker-end="url(#arr-e-${qid})"/>
+            <line x1="145" y1="110" x2="245" y2="110" stroke="#94a3b8" stroke-width="1.6" stroke-dasharray="4 3"/>
+            <text x="125" y="42" font-size="11" fill="#e11d48" font-weight="700">n⃗</text>
+            <text x="248" y="46" font-size="11" fill="#059669" font-weight="700">s⃗</text>
+            <text x="195" y="102" font-size="12" fill="#059669" font-weight="700">φ</text>
+            <text x="155" y="68" font-size="10" fill="#d97706" font-weight="700">90°−φ</text>`);
+        default:
+          return '';
+      }
+    }
 
     // =========================================================================
     // 2. STATE MANAGEMENT (LOCALSTORAGE SAFE)
@@ -1073,6 +2117,7 @@
     let expandedAllTheory = false;
     let openTheoryIds = new Set();
     let cardPanelMode = {};
+    let practiceVariantIdx = {}; // { [qId]: 0 | 1 | 2 }
     let timerSeconds = 45 * 60;
     let timerInterval = null;
     let mskCountdownInterval = null;
@@ -1140,7 +2185,6 @@
       const mEl = document.getElementById('cd-mins');
       const sEl = document.getElementById('cd-secs');
       const pillEl = document.getElementById('countdown-text');
-      const nowEl = document.getElementById('msk-now-clock');
       const targetEl = document.getElementById('msk-target-label');
 
       if (dEl) dEl.textContent = String(days);
@@ -1154,23 +2198,12 @@
           : `${days}д ${pad(hours)}:${pad(mins)}:${pad(secs)}`;
       }
 
-      if (nowEl) {
-        try {
-          nowEl.textContent = new Intl.DateTimeFormat('ru-RU', {
-            timeZone: 'Europe/Moscow',
-            day: '2-digit', month: '2-digit', year: 'numeric',
-            hour: '2-digit', minute: '2-digit', second: '2-digit'
-          }).format(new Date(nowMs));
-        } catch (e) {
-          const mskDate = new Date(nowMs + 3 * 3600 * 1000);
-          nowEl.textContent = `${pad(mskDate.getUTCHours())}:${pad(mskDate.getUTCMinutes())}:${pad(mskDate.getUTCSeconds())} МСК`;
-        }
-      }
-
       if (targetEl) {
         const examObj = new Date(state.examDate + 'T09:00:00+03:00');
-        const dateStr = isNaN(examObj.getTime()) ? state.examDate : examObj.toLocaleDateString('ru-RU', { timeZone: 'Europe/Moscow' });
-        targetEl.textContent = `${dateStr} в 09:00 МСК`;
+        const dateStr = isNaN(examObj.getTime())
+          ? state.examDate
+          : examObj.toLocaleDateString('ru-RU', { timeZone: 'Europe/Moscow', day: 'numeric', month: 'long', year: 'numeric' });
+        targetEl.textContent = `${dateStr} · 09:00`;
       }
     }
 
@@ -1210,17 +2243,54 @@
     // =========================================================================
     // 4. CARD RENDERERS (TODAY DUAL CARD, THEORY CARD, PRACTICE CARD)
     // =========================================================================
+    function isTopicPracticeSolved(qid) {
+      const variants = TOPIC_PRACTICE[qid] || [];
+      return variants.some((_, idx) => state.topicPracticeSolved && state.topicPracticeSolved[`${qid}-${idx}`] && state.topicPracticeSolved[`${qid}-${idx}`].correct);
+    }
+
+    function getTotalSolvedExamples() {
+      let total = 0;
+      let solved = 0;
+      QUESTIONS.forEach(q => {
+        const variants = TOPIC_PRACTICE[q.id] || [];
+        total += variants.length;
+        variants.forEach((_, idx) => {
+          if (state.topicPracticeSolved && state.topicPracticeSolved[`${q.id}-${idx}`] && state.topicPracticeSolved[`${q.id}-${idx}`].correct) solved++;
+        });
+      });
+      return { solved, total };
+    }
+
     function renderPracticeBody(q) {
-      const tp = TOPIC_PRACTICE[q.id];
-      if (!tp) return '';
-      const solvedState = state.topicPracticeSolved && state.topicPracticeSolved[q.id];
+      const variants = TOPIC_PRACTICE[q.id];
+      if (!variants || variants.length === 0) return '';
+      const vIdx = practiceVariantIdx[q.id] || 0;
+      const tp = variants[vIdx] || variants[0];
+      const key = `${q.id}-${vIdx}`;
+      const solvedState = state.topicPracticeSolved && state.topicPracticeSolved[key];
+      const solvedCountForTopic = variants.filter((_, idx) => state.topicPracticeSolved && state.topicPracticeSolved[`${q.id}-${idx}`] && state.topicPracticeSolved[`${q.id}-${idx}`].correct).length;
 
       return `
         <div class="space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-1.5">
+              ${variants.map((_, idx) => {
+                const vSolved = state.topicPracticeSolved && state.topicPracticeSolved[`${q.id}-${idx}`] && state.topicPracticeSolved[`${q.id}-${idx}`].correct;
+                const active = idx === vIdx;
+                return `
+                  <button type="button" data-action="switch-practice-variant" data-qid="${q.id}" data-vidx="${idx}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold transition border ${active ? 'bg-slate-900 text-white border-slate-900' : vSolved ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' : 'bg-white/90 text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                    Пример ${idx + 1}${vSolved ? ' ✓' : ''}
+                  </button>`;
+              }).join('')}
+            </div>
+            <span class="text-[11px] font-medium text-slate-500">Решено по теме: ${solvedCountForTopic}/${variants.length}</span>
+          </div>
+
           <div class="p-3.5 rounded-xl bg-gradient-to-br from-emerald-50/90 to-teal-50/60 border border-emerald-200/80">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Задача по теме №${q.id}</div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Задача ${vIdx + 1} из ${variants.length} · Тема №${q.id}</div>
             <p class="text-sm font-semibold text-slate-900 leading-relaxed">${tp.task}</p>
           </div>
+
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
             ${tp.options.map((opt, idx) => {
               let btnClass = 'bg-white/95 hover:bg-slate-50 border-slate-200 text-slate-800';
@@ -1230,18 +2300,22 @@
                 else btnClass = 'bg-white/60 text-slate-400 border-slate-200';
               }
               return `
-                <button type="button" data-action="answer-topic-practice" data-qid="${q.id}" data-opt="${idx}" class="px-3.5 py-2.5 rounded-xl border text-left text-xs sm:text-[13px] font-semibold transition ${btnClass}">
+                <button type="button" data-action="answer-topic-practice" data-qid="${q.id}" data-vidx="${vIdx}" data-opt="${idx}" class="px-3.5 py-2.5 rounded-xl border text-left text-xs sm:text-[13px] font-semibold transition ${btnClass}">
                   ${opt}
                 </button>`;
             }).join('')}
           </div>
+
           ${solvedState ? `
             <div class="p-3 rounded-xl text-xs leading-relaxed border ${solvedState.correct ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
-              <div class="font-bold mb-1">${solvedState.correct ? '✓ Верно! Практика по теме засчитана.' : '✕ Не совсем — посмотри разбор и попробуй ещё раз:'}</div>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <span class="font-bold">${solvedState.correct ? '✓ Верно! Отличная работа.' : '✕ Не совсем — посмотри разбор и попробуй ещё раз:'}</span>
+                ${vIdx < variants.length - 1 ? `<button type="button" data-action="switch-practice-variant" data-qid="${q.id}" data-vidx="${vIdx + 1}" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold transition">Следующий пример →</button>` : ''}
+              </div>
               <div>${tp.solution}</div>
             </div>
           ` : `
-            <p class="text-xs text-slate-500">Выбери ответ, чтобы проверить себя и открыть разбор решения.</p>
+            <p class="text-xs text-slate-500">Выбери ответ, чтобы проверить себя и открыть пошаговый разбор.</p>
           `}
         </div>`;
     }
@@ -1261,8 +2335,7 @@
       const mod = MODULES[q.module];
       const panelMode = cardPanelMode[q.id] || null;
       const note = state.notes[q.id] || '';
-      const solvedState = state.topicPracticeSolved && state.topicPracticeSolved[q.id];
-      const isPracticeSolved = Boolean(solvedState && solvedState.correct);
+      const isPracticeSolved = isTopicPracticeSolved(q.id);
 
       const statusStyles = {
         new:    'border-slate-200/80',
@@ -1296,8 +2369,11 @@
           </div>
 
           ${panelMode === 'theory' ? `
-            <div class="mt-3.5 pt-3.5 border-t border-slate-200/70 space-y-3 text-sm text-slate-700 fade-in">
-              <div>${q.summary}</div>
+            <div class="mt-3.5 pt-3.5 border-t border-slate-200/70 space-y-3.5 text-sm text-slate-700 fade-in">
+              <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 items-start">
+                <div class="lg:col-span-3 space-y-3">${q.summary}</div>
+                <div class="lg:col-span-2">${getTopicDiagram(q.id)}</div>
+              </div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <span class="text-xs text-slate-500">Разобрал теорию? Закрепи задачей:</span>
                 <button type="button" data-action="toggle-panel" data-panel="practice" data-qid="${q.id}" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">Перейти к практике →</button>
@@ -1353,8 +2429,11 @@
           </div>
 
           ${isOpen ? `
-            <div class="mt-3.5 pt-3.5 border-t border-slate-200/70 space-y-3 text-sm text-slate-700 fade-in">
-              <div>${q.summary}</div>
+            <div class="mt-3.5 pt-3.5 border-t border-slate-200/70 space-y-3.5 text-sm text-slate-700 fade-in">
+              <div class="grid grid-cols-1 lg:grid-cols-5 gap-4 items-start">
+                <div class="lg:col-span-3 space-y-3">${q.summary}</div>
+                <div class="lg:col-span-2">${getTopicDiagram(q.id)}</div>
+              </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-500 mb-1">Личная заметка:</label>
                 <textarea data-action="note" data-qid="${q.id}" rows="2" placeholder="Запиши свой пример или подсказку..." class="w-full rounded-xl border border-slate-200 bg-white/95 p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">${note.replace(/</g, '&lt;')}</textarea>
@@ -1366,8 +2445,7 @@
 
     function renderPracticeCard(q) {
       const mod = MODULES[q.module];
-      const solvedState = state.topicPracticeSolved && state.topicPracticeSolved[q.id];
-      const isSolved = Boolean(solvedState && solvedState.correct);
+      const isSolved = isTopicPracticeSolved(q.id);
 
       return `
         <article id="practice-q-${q.id}" class="glass-card rounded-2xl border ${isSolved ? 'border-emerald-300 bg-emerald-50/35' : 'border-slate-200/80'} p-4 sm:p-5 shadow-sm transition space-y-3">
@@ -1392,16 +2470,16 @@
     function renderKPIs() {
       const knownCount = QUESTIONS.filter(q => getStatus(q.id) === 'known').length;
       const reviewCount = QUESTIONS.filter(q => getStatus(q.id) === 'review').length;
-      const pracSolvedCount = QUESTIONS.filter(q => state.topicPracticeSolved && state.topicPracticeSolved[q.id] && state.topicPracticeSolved[q.id].correct).length;
+      const { solved: pracSolvedCount, total: pracTotalCount } = getTotalSolvedExamples();
       const pct = Math.round((knownCount / QUESTIONS.length) * 100);
-      const pracPct = Math.round((pracSolvedCount / QUESTIONS.length) * 100);
+      const pracPct = pracTotalCount ? Math.round((pracSolvedCount / pracTotalCount) * 100) : 0;
       const plan = DAY_PLAN[state.currentDay - 1];
 
       document.getElementById('kpi-known').textContent = `${knownCount} / ${QUESTIONS.length}`;
       document.getElementById('kpi-percent').textContent = `${pct}%`;
       document.getElementById('kpi-bar').style.width = `${pct}%`;
 
-      document.getElementById('kpi-practice-solved').textContent = `${pracSolvedCount} / ${QUESTIONS.length}`;
+      document.getElementById('kpi-practice-solved').textContent = `${pracSolvedCount} / ${pracTotalCount}`;
       document.getElementById('kpi-practice-pct').textContent = `${pracPct}%`;
       document.getElementById('kpi-practice-bar').style.width = `${pracPct}%`;
 
@@ -1522,13 +2600,13 @@
       const solvedFilter = document.getElementById('practice-solved-filter').value;
 
       const filtered = QUESTIONS.filter(q => {
-        const tp = TOPIC_PRACTICE[q.id];
-        const solvedState = state.topicPracticeSolved && state.topicPracticeSolved[q.id];
-        const isSolved = Boolean(solvedState && solvedState.correct);
+        const variants = TOPIC_PRACTICE[q.id] || [];
+        const isSolved = isTopicPracticeSolved(q.id);
         if (modFilter !== 'all' && q.module !== modFilter) return false;
         if (solvedFilter === 'solved' && !isSolved) return false;
         if (solvedFilter === 'unsolved' && isSolved) return false;
-        if (qStr && !(`№${q.id} ${q.text} ${tp ? tp.task : ''}`).toLowerCase().includes(qStr)) return false;
+        const allTasksText = variants.map(v => v.task).join(' ');
+        if (qStr && !(`№${q.id} ${q.text} ${allTasksText}`).toLowerCase().includes(qStr)) return false;
         return true;
       });
 
@@ -1695,17 +2773,23 @@
         if (openTheoryIds.has(qid)) openTheoryIds.delete(qid);
         else openTheoryIds.add(qid);
         renderAll();
+      } else if (action === 'switch-practice-variant') {
+        const qid = Number(btn.dataset.qid);
+        practiceVariantIdx[qid] = Number(btn.dataset.vidx);
+        renderAll();
       } else if (action === 'answer-topic-practice') {
         const qid = Number(btn.dataset.qid);
+        const vIdx = Number(btn.dataset.vidx || 0);
         const optIdx = Number(btn.dataset.opt);
-        const tp = TOPIC_PRACTICE[qid];
+        const variants = TOPIC_PRACTICE[qid];
+        const tp = variants && variants[vIdx];
         if (tp) {
           const isCorrect = optIdx === tp.correct;
           if (!state.topicPracticeSolved) state.topicPracticeSolved = {};
-          state.topicPracticeSolved[qid] = { selected: optIdx, correct: isCorrect };
+          state.topicPracticeSolved[`${qid}-${vIdx}`] = { selected: optIdx, correct: isCorrect };
           saveState();
           renderAll();
-          if (isCorrect) showToast(`Задача по теме №${qid} решена верно!`);
+          if (isCorrect) showToast(`Пример ${vIdx + 1} по теме №${qid} решён верно!`);
         }
       } else if (action === 'go-practice') {
         const qid = Number(btn.dataset.qid);
