@@ -2,11 +2,11 @@
 <html lang="ru">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Зачёт по математике 11У — План на 20 дней (Школа № 1580)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <style>
     :root {
       color-scheme: light;
@@ -20,20 +20,17 @@
         radial-gradient(at 80% 100%, rgba(168, 85, 247, 0.08) 0px, transparent 50%);
       background-attachment: fixed;
       color: #0f172a;
+      -webkit-tap-highlight-color: transparent;
     }
     .math-box {
       font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
       background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
       border-left: 3px solid #6366f1;
-      padding: 0.65rem 0.9rem;
+      padding: 0.65rem 0.85rem;
       border-radius: 0.75rem;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
       line-height: 1.55;
       overflow-x: auto;
-    }
-    .glass-card {
-      background: rgba(255, 255, 255, 0.88);
-      backdrop-filter: blur(12px);
     }
     .frac {
       display: inline-flex;
@@ -51,10 +48,32 @@
     .frac > span:last-child {
       padding: 1px 3px 0;
     }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.80);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-color: rgba(226, 232, 240, 0.85);
+    }
     .tab-active {
       background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-      color: #ffffff;
+      color: #ffffff !important;
       box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.35);
+    }
+    .mobile-tab-active {
+      color: #4f46e5 !important;
+    }
+    .mobile-tab-active .mob-dot {
+      opacity: 1;
+    }
+    .step-pill-active {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 10px -2px rgba(79, 70, 229, 0.35);
+    }
+    .step-pill-practice-active {
+      background: linear-gradient(135deg, #059669 0%, #0d9488 100%);
+      color: #ffffff;
+      box-shadow: 0 3px 10px -2px rgba(5, 150, 105, 0.35);
     }
     .fade-in {
       animation: fadeIn 0.2s ease-out;
@@ -65,158 +84,162 @@
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen flex flex-col relative overflow-x-hidden">
+  <!-- Interactive 3D Mathematical Sculpture Background -->
+  <canvas id="bg-3d-canvas" class="fixed inset-0 w-full h-full -z-10 pointer-events-none" aria-hidden="true"></canvas>
+
   <!-- Top Header -->
   <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20">
-          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 h-14 sm:h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+        <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20">
+          <i data-lucide="graduation-cap" class="w-4 h-4 sm:w-5 sm:h-5"></i>
         </div>
         <div class="min-w-0">
-          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Зачёт 11У · Математика</h1>
-          <p class="text-xs text-slate-500 truncate">сава сучкаа · Школа № 1580 · 20 дней</p>
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate leading-tight">Зачёт 11У · Математика</h1>
+          <p class="text-[11px] sm:text-xs text-slate-500 truncate leading-tight">сава сучкаа · Школа № 1580</p>
         </div>
       </div>
 
-      <!-- Desktop Nav -->
-      <nav class="hidden md:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/60" aria-label="Основная навигация">
-        <button data-nav="today" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition text-slate-700 hover:text-slate-900">Сегодня</button>
-        <button data-nav="bank" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition text-slate-700 hover:text-slate-900">34 вопроса</button>
-        <button data-nav="exam" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition text-slate-700 hover:text-slate-900">Билет</button>
-        <button data-nav="arch" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition text-slate-700 hover:text-slate-900">Прогресс и архитектура</button>
+      <!-- Desktop Single-Line Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/60 shrink-0" aria-label="Основная навигация">
+        <button data-nav="today" class="nav-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-sm font-medium transition text-slate-700 hover:text-slate-900">Сегодня</button>
+        <button data-nav="theory" class="nav-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-sm font-medium transition text-slate-700 hover:text-slate-900">Теория</button>
+        <button data-nav="practice" class="nav-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-sm font-medium transition text-slate-700 hover:text-slate-900">Практика</button>
+        <button data-nav="exam" class="nav-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-sm font-medium transition text-slate-700 hover:text-slate-900">Билет</button>
       </nav>
 
-      <!-- Mobile Menu Toggle + Live MSK Countdown Pill -->
-      <div class="flex items-center gap-2 shrink-0">
-        <div id="countdown-pill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-indigo-50 to-violet-50 text-indigo-700 text-xs font-semibold border border-indigo-200/70 shadow-sm">
-          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-          <span id="countdown-text" class="font-mono">--д --:--:-- МСК</span>
-        </div>
-        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Меню">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-      </div>
-    </div>
-
-    <!-- Mobile Nav Drawer -->
-    <div id="mobile-nav" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-2 space-y-1">
-      <button data-nav="today" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700">Сегодня (План на день)</button>
-      <button data-nav="bank" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700">Все 34 вопроса</button>
-      <button data-nav="exam" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700">Симулятор билета</button>
-      <button data-nav="arch" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700">Прогресс и архитектура</button>
+      <!-- Live MSK Pill (also toggles banner visibility) -->
+      <button id="countdown-pill" type="button" title="Показать или скрыть большой таймер" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-gradient-to-r from-indigo-50 to-violet-50 hover:from-indigo-100 hover:to-violet-100 text-indigo-700 text-[11px] sm:text-xs font-semibold border border-indigo-200/70 shadow-sm shrink-0 transition">
+        <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
+        <span id="countdown-text" class="font-mono whitespace-nowrap">--д --:--:--</span>
+        <i id="pill-eye-icon" data-lucide="chevron-up" class="w-3.5 h-3.5 text-indigo-500 shrink-0"></i>
+      </button>
     </div>
   </header>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
-    <!-- Live MSK Countdown Banner -->
-    <section class="mb-5 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-violet-950 text-white p-4 sm:p-5 shadow-lg shadow-indigo-950/15 border border-white/10">
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-        <div class="space-y-1">
-          <div class="inline-flex items-center gap-2 text-xs font-semibold text-indigo-200 bg-white/10 px-2.5 py-1 rounded-full">
-            <i data-lucide="radio" class="w-3.5 h-3.5 text-emerald-400"></i>
-            <span>Реальное время · Москва (UTC+3)</span>
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 pt-4 sm:pt-6 pb-24 md:pb-8">
+    <!-- Collapsible Full-Width Live MSK Countdown Banner -->
+    <section id="msk-banner" class="mb-4 sm:mb-5 rounded-2xl sm:rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-violet-950 text-white p-4 sm:p-5 shadow-lg shadow-indigo-950/15 border border-white/10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4">
+        <div class="space-y-1.5 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <div class="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-indigo-200 bg-white/10 px-2.5 py-1 rounded-full">
+              <i data-lucide="radio" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+              <span>Реальное время · Москва (UTC+3)</span>
+            </div>
+            <button id="hide-banner-btn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-[11px] font-medium text-indigo-100 transition shrink-0">
+              <i data-lucide="eye-off" class="w-3 h-3"></i>
+              <span>Скрыть</span>
+            </button>
           </div>
-          <p class="text-xs sm:text-sm text-slate-300">
-            Сейчас в Москве: <span id="msk-now-clock" class="font-mono font-semibold text-white">--:--:--</span>
-            · Старт зачёта: <span id="msk-target-label" class="font-semibold text-indigo-200">22.12.2026 в 09:00 МСК</span>
+          <p class="text-xs sm:text-sm text-slate-300 leading-snug">
+            Москва: <span id="msk-now-clock" class="font-mono font-semibold text-white">--:--:--</span>
+            <span class="hidden sm:inline"> · </span><br class="sm:hidden" />
+            Зачёт: <span id="msk-target-label" class="font-semibold text-indigo-200">22.12.2026 в 09:00 МСК</span>
           </p>
         </div>
-        <div class="grid grid-cols-4 gap-2 sm:gap-2.5 shrink-0">
-          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl px-3 py-2 text-center min-w-[64px]">
-            <div id="cd-days" class="font-mono text-lg sm:text-xl font-bold leading-none">--</div>
-            <div class="text-[10px] text-indigo-200 mt-1 uppercase tracking-wider">дней</div>
+        <div class="grid grid-cols-4 gap-1.5 sm:gap-2.5 shrink-0 w-full md:w-auto">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl sm:rounded-2xl px-2 sm:px-3 py-2 text-center min-w-0">
+            <div id="cd-days" class="font-mono text-base sm:text-xl font-bold leading-none">--</div>
+            <div class="text-[9px] sm:text-[10px] text-indigo-200 mt-1 uppercase tracking-wider">дней</div>
           </div>
-          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl px-3 py-2 text-center min-w-[64px]">
-            <div id="cd-hours" class="font-mono text-lg sm:text-xl font-bold leading-none">--</div>
-            <div class="text-[10px] text-indigo-200 mt-1 uppercase tracking-wider">часов</div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl sm:rounded-2xl px-2 sm:px-3 py-2 text-center min-w-0">
+            <div id="cd-hours" class="font-mono text-base sm:text-xl font-bold leading-none">--</div>
+            <div class="text-[9px] sm:text-[10px] text-indigo-200 mt-1 uppercase tracking-wider">часов</div>
           </div>
-          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl px-3 py-2 text-center min-w-[64px]">
-            <div id="cd-mins" class="font-mono text-lg sm:text-xl font-bold leading-none">--</div>
-            <div class="text-[10px] text-indigo-200 mt-1 uppercase tracking-wider">минут</div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl sm:rounded-2xl px-2 sm:px-3 py-2 text-center min-w-0">
+            <div id="cd-mins" class="font-mono text-base sm:text-xl font-bold leading-none">--</div>
+            <div class="text-[9px] sm:text-[10px] text-indigo-200 mt-1 uppercase tracking-wider">минут</div>
           </div>
-          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl px-3 py-2 text-center min-w-[64px]">
-            <div id="cd-secs" class="font-mono text-lg sm:text-xl font-bold leading-none text-emerald-300">--</div>
-            <div class="text-[10px] text-indigo-200 mt-1 uppercase tracking-wider">секунд</div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-xl sm:rounded-2xl px-2 sm:px-3 py-2 text-center min-w-0">
+            <div id="cd-secs" class="font-mono text-base sm:text-xl font-bold leading-none text-emerald-300">--</div>
+            <div class="text-[9px] sm:text-[10px] text-indigo-200 mt-1 uppercase tracking-wider">секунд</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- KPI Strip -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
-      <div class="glass-card rounded-2xl border border-slate-200/80 p-4 shadow-sm hover:shadow-md transition">
-        <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
-          <span>Выучено вопросов</span>
-          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+    <!-- Compact KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-3 mb-5 sm:mb-6">
+      <div class="glass-card rounded-2xl border p-3.5 sm:p-4 shadow-sm">
+        <div class="flex items-center justify-between text-[11px] sm:text-xs text-slate-500 mb-1">
+          <span>Теория</span>
+          <i data-lucide="book-open" class="w-4 h-4 text-indigo-500 shrink-0"></i>
         </div>
-        <div class="flex items-baseline gap-2">
-          <span id="kpi-known" class="text-2xl font-bold text-slate-900">0 / 34</span>
-          <span id="kpi-percent" class="text-xs font-semibold text-emerald-600">0%</span>
+        <div class="flex items-baseline gap-1.5">
+          <span id="kpi-known" class="text-xl sm:text-2xl font-bold text-slate-900">0 / 34</span>
+          <span id="kpi-percent" class="text-xs font-semibold text-indigo-600">0%</span>
         </div>
         <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
-          <div id="kpi-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+          <div id="kpi-bar" class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
         </div>
       </div>
 
-      <div class="glass-card rounded-2xl border border-slate-200/80 p-4 shadow-sm hover:shadow-md transition">
-        <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
-          <span>На повторении</span>
-          <i data-lucide="refresh-cw" class="w-4 h-4 text-amber-500"></i>
+      <div class="glass-card rounded-2xl border p-3.5 sm:p-4 shadow-sm">
+        <div class="flex items-center justify-between text-[11px] sm:text-xs text-slate-500 mb-1">
+          <span>Практика</span>
+          <i data-lucide="zap" class="w-4 h-4 text-emerald-500 shrink-0"></i>
         </div>
-        <div class="text-2xl font-bold text-slate-900" id="kpi-review">0</div>
-        <p class="text-xs text-slate-500 mt-1">Требуют закрепления</p>
+        <div class="flex items-baseline gap-1.5">
+          <span id="kpi-practice-solved" class="text-xl sm:text-2xl font-bold text-slate-900">0 / 34</span>
+          <span id="kpi-practice-pct" class="text-xs font-semibold text-emerald-600">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
+          <div id="kpi-practice-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
       </div>
 
-      <div class="glass-card rounded-2xl border border-slate-200/80 p-4 shadow-sm hover:shadow-md transition">
-        <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
-          <span>Текущий день плана</span>
-          <i data-lucide="calendar-days" class="w-4 h-4 text-indigo-500"></i>
+      <div class="glass-card rounded-2xl border p-3.5 sm:p-4 shadow-sm">
+        <div class="flex items-center justify-between text-[11px] sm:text-xs text-slate-500 mb-1">
+          <span>Текущий день</span>
+          <i data-lucide="calendar-days" class="w-4 h-4 text-violet-500 shrink-0"></i>
         </div>
-        <div class="flex items-baseline gap-2">
-          <span id="kpi-day" class="text-2xl font-bold text-slate-900">День 1</span>
+        <div class="flex items-baseline gap-1.5">
+          <span id="kpi-day" class="text-xl sm:text-2xl font-bold text-slate-900">День 1</span>
           <span class="text-xs text-slate-500">из 20</span>
         </div>
-        <p id="kpi-phase" class="text-xs text-indigo-600 font-medium mt-1 truncate">Фаза 1: База</p>
+        <p id="kpi-phase" class="text-[11px] sm:text-xs text-violet-600 font-medium mt-1 truncate">Фаза 1: База</p>
       </div>
 
-      <div class="glass-card rounded-2xl border border-slate-200/80 p-4 shadow-sm hover:shadow-md transition">
-        <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
-          <span>Закрыто дней</span>
-          <i data-lucide="flame" class="w-4 h-4 text-orange-500"></i>
+      <div class="glass-card rounded-2xl border p-3.5 sm:p-4 shadow-sm">
+        <div class="flex items-center justify-between text-[11px] sm:text-xs text-slate-500 mb-1">
+          <span>На повторении</span>
+          <i data-lucide="refresh-cw" class="w-4 h-4 text-amber-500 shrink-0"></i>
         </div>
         <div class="flex items-baseline gap-2">
-          <span id="kpi-streak" class="text-2xl font-bold text-slate-900">0</span>
-          <span class="text-xs text-slate-500">дн. выполнено</span>
+          <span id="kpi-review" class="text-xl sm:text-2xl font-bold text-slate-900">0</span>
+          <span class="text-[11px] text-slate-500">· закрыто <strong id="kpi-streak" class="text-slate-700">0</strong> дн.</span>
         </div>
-        <p class="text-xs text-slate-500 mt-1">Зачёт: <span id="kpi-exam-date" class="font-medium text-slate-700">22.12.2026</span></p>
+        <p class="text-[11px] sm:text-xs text-slate-500 mt-1 truncate">Зачёт: <span id="kpi-exam-date" class="font-medium text-slate-700">22.12.2026</span></p>
       </div>
     </section>
 
     <!-- VIEW 1: TODAY -->
-    <section id="view-today" class="view-section space-y-6 fade-in">
+    <section id="view-today" class="view-section space-y-5 sm:space-y-6 fade-in">
       <!-- Day Selector Bar -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <div class="flex items-center gap-2">
-              <span id="day-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">Фаза 1 · Новая теория</span>
+      <div class="glass-card rounded-2xl border p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3.5">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="day-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-100 text-indigo-700">Фаза 1 · Новая теория</span>
               <span id="day-date-label" class="text-xs text-slate-500">2 декабря 2026</span>
             </div>
-            <h2 id="day-title" class="text-lg sm:text-xl font-bold text-slate-900 mt-1">День 1: Производная и её смысл</h2>
-            <p id="day-subtitle" class="text-sm text-slate-600 mt-0.5">Изучи новые вопросы, проговори определения вслух и реши 1 практическую задачу.</p>
+            <h2 id="day-title" class="text-base sm:text-xl font-bold text-slate-900 mt-1.5 leading-snug">День 1: Производная и её смыслы</h2>
+            <p id="day-subtitle" class="text-xs sm:text-sm text-slate-600 mt-0.5">Сначала разбери теорию, затем сразу реши задачу к каждой теме.</p>
           </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button id="prev-day-btn" type="button" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 disabled:opacity-40" aria-label="Предыдущий день">
-              <i data-lucide="chevron-left" class="w-4 h-4"></i>
-            </button>
-            <select id="day-select" class="px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
-            </select>
-            <button id="next-day-btn" type="button" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 disabled:opacity-40" aria-label="Следующий день">
-              <i data-lucide="chevron-right" class="w-4 h-4"></i>
-            </button>
-            <button id="complete-day-btn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 bg-indigo-600 text-white hover:bg-indigo-700">
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 flex-1 sm:flex-initial">
+              <button id="prev-day-btn" type="button" class="p-2.5 rounded-xl border border-slate-200 bg-white/90 hover:bg-white text-slate-700 disabled:opacity-40" aria-label="Предыдущий день">
+                <i data-lucide="chevron-left" class="w-4 h-4"></i>
+              </button>
+              <select id="day-select" class="flex-1 sm:flex-initial px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium bg-white/95 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+              <button id="next-day-btn" type="button" class="p-2.5 rounded-xl border border-slate-200 bg-white/90 hover:bg-white text-slate-700 disabled:opacity-40" aria-label="Следующий день">
+                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <button id="complete-day-btn" type="button" class="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 bg-indigo-600 text-white hover:bg-indigo-700">
               <i data-lucide="check" class="w-4 h-4"></i>
               <span id="complete-day-text">Завершить день</span>
             </button>
@@ -224,54 +247,60 @@
         </div>
       </div>
 
-      <!-- Today's New Questions -->
+      <!-- Today's Topics (Theory -> Practice) -->
       <div>
         <div class="flex items-center justify-between mb-3">
-          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
-            <i data-lucide="book-open" class="w-4 h-4 text-indigo-600"></i>
-            <span id="today-main-heading">Новые вопросы на сегодня</span>
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i>
+            <span id="today-main-heading">Темы на сегодня (Теория → Практика)</span>
           </h3>
           <span id="today-new-count" class="text-xs font-medium text-slate-500"></span>
         </div>
         <div id="today-new-list" class="space-y-3"></div>
       </div>
 
-      <!-- Spaced Repetition Block -->
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Spaced Repetition + Daily Checklist -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div class="lg:col-span-2">
           <div class="flex items-center justify-between mb-3">
-            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
               <i data-lucide="repeat" class="w-4 h-4 text-amber-600"></i>
-              <span>Интервальное повторение (SRS)</span>
+              <span>Интервальное повторение</span>
             </h3>
-            <span class="text-xs text-slate-500">Кривая Эббингауза: +1, +3, +7 дн.</span>
+            <span class="text-[11px] sm:text-xs text-slate-500">+1, +3, +7 дн.</span>
           </div>
           <div id="today-srs-list" class="space-y-3"></div>
         </div>
 
-        <!-- Daily Practice Checklist -->
         <div>
-          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
+          <h3 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
             <i data-lucide="pen-tool" class="w-4 h-4 text-emerald-600"></i>
-            <span>Практика из билета</span>
+            <span>Мини-чек-лист дня</span>
           </h3>
-          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
-            <p class="text-xs text-slate-500">В реальном билете 5 практических задач (пункты 4–8). Делай минимум по 1–2 задачи каждый день:</p>
+          <div class="glass-card rounded-2xl border p-4 shadow-sm space-y-3">
+            <p class="text-xs text-slate-500">Дополнительные задания из практической части билета (пункты 4–8):</p>
             <div id="daily-practice-list" class="space-y-2.5"></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- VIEW 2: QUESTION BANK -->
-    <section id="view-bank" class="view-section hidden space-y-5 fade-in">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
-        <div class="flex flex-col md:flex-row gap-3">
-          <div class="relative flex-1">
-            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-            <input id="bank-search" type="text" placeholder="Поиск по тексту вопроса или формуле (например: нормаль, конус, компланарность)..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+    <!-- VIEW 2: DEDICATED THEORY PAGE -->
+    <section id="view-theory" class="view-section hidden space-y-4 sm:space-y-5 fade-in">
+      <div class="glass-card rounded-2xl border p-4 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Теория · Все 34 вопроса</h2>
+            <p class="text-xs text-slate-500">Конспекты, формулы, определения и личные заметки по каждому вопросу.</p>
           </div>
-          <select id="bank-module-filter" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <button id="toggle-all-theory-btn" type="button" class="self-start sm:self-auto px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold transition">Развернуть все конспекты</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="theory-search" type="text" placeholder="Поиск по вопросу или формуле..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white/95 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <select id="theory-module-filter" class="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white/95 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
             <option value="all">Все модули (34)</option>
             <option value="derivative">1. Производная и графики (1–8)</option>
             <option value="equations">2. Равносильность уравнений (9–17)</option>
@@ -279,190 +308,115 @@
             <option value="vectors">4. Векторы в пространстве (22–24)</option>
             <option value="analytic">5. Аналитическая геометрия (25–34)</option>
           </select>
-          <select id="bank-status-filter" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <select id="theory-status-filter" class="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white/95 text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
             <option value="all">Любой статус</option>
             <option value="new">Не изучено</option>
             <option value="review">Нужно повторить</option>
             <option value="known">Знаю уверенно</option>
           </select>
         </div>
-        <div class="flex items-center justify-between text-xs text-slate-500">
-          <span id="bank-count-label">Показано: 34 из 34 вопросов</span>
-          <button id="toggle-all-notes-btn" type="button" class="text-indigo-600 hover:text-indigo-800 font-medium">Развернуть все конспекты</button>
-        </div>
+        <div class="text-xs text-slate-500" id="theory-count-label">Показано: 34 из 34 вопросов</div>
       </div>
 
-      <div id="bank-list" class="space-y-3"></div>
+      <div id="theory-list" class="space-y-3"></div>
     </section>
 
-    <!-- VIEW 3: EXAM TICKET SIMULATOR -->
-    <section id="view-exam" class="view-section hidden space-y-5 fade-in">
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <!-- VIEW 3: DEDICATED PRACTICE PAGE -->
+    <section id="view-practice" class="view-section hidden space-y-4 sm:space-y-5 fade-in">
+      <div class="glass-card rounded-2xl border p-4 shadow-sm space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-slate-900">Практика · 34 задачи по темам</h2>
+            <p class="text-xs text-slate-500">Для каждой теоретической темы — отдельная задача с автопроверкой и разбором.</p>
+          </div>
+          <button id="reset-practice-btn" type="button" class="self-start sm:self-auto px-3 py-1.5 rounded-xl border border-slate-200 bg-white/90 hover:bg-slate-50 text-slate-700 text-xs font-semibold transition">Сбросить ответы</button>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="practice-search" type="text" placeholder="Поиск по задаче или теме..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-white/95 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <select id="practice-module-filter" class="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white/95 text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">Все модули (34)</option>
+            <option value="derivative">1. Производная и графики (1–8)</option>
+            <option value="equations">2. Равносильность уравнений (9–17)</option>
+            <option value="solids">3. Тела вращения (18–21)</option>
+            <option value="vectors">4. Векторы в пространстве (22–24)</option>
+            <option value="analytic">5. Аналитическая геометрия (25–34)</option>
+          </select>
+          <select id="practice-solved-filter" class="px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white/95 text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <option value="all">Все задачи</option>
+            <option value="unsolved">Ещё не решены</option>
+            <option value="solved">Решены верно</option>
+          </select>
+        </div>
+        <div class="text-xs text-slate-500" id="practice-count-label">Показано: 34 из 34 задач</div>
+      </div>
+
+      <div id="practice-list" class="space-y-3"></div>
+    </section>
+
+    <!-- VIEW 4: EXAM TICKET SIMULATOR -->
+    <section id="view-exam" class="view-section hidden space-y-4 sm:space-y-5 fade-in">
+      <div class="glass-card rounded-2xl border p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">Симулятор зачётного билета (11У)</h2>
-          <p class="text-sm text-slate-600 mt-0.5">Собран строго по «Содержанию билета» из твоего файла: 3 вопроса теории + 5 практических задач.</p>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900">Симулятор зачётного билета (11У)</h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-0.5">3 вопроса теории + 5 практических задач строго по структуре твоего билета.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
-          <div class="flex items-center gap-2 bg-slate-100 px-3 py-2 rounded-xl">
-            <i data-lucide="timer" class="w-4 h-4 text-slate-600"></i>
-            <span id="exam-timer" class="font-mono text-sm font-bold text-slate-900">45:00</span>
-            <button id="timer-toggle-btn" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 ml-1">Старт</button>
-            <button id="timer-reset-btn" type="button" class="text-xs text-slate-500 hover:text-slate-700">Сброс</button>
+          <div class="flex items-center gap-2 bg-slate-100/90 px-3 py-2 rounded-xl flex-1 sm:flex-initial justify-between sm:justify-start">
+            <div class="flex items-center gap-1.5">
+              <i data-lucide="timer" class="w-4 h-4 text-slate-600"></i>
+              <span id="exam-timer" class="font-mono text-sm font-bold text-slate-900">45:00</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="timer-toggle-btn" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800">Старт</button>
+              <button id="timer-reset-btn" type="button" class="text-xs text-slate-500 hover:text-slate-700">Сброс</button>
+            </div>
           </div>
-          <button id="generate-ticket-btn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-1.5 transition">
+          <button id="generate-ticket-btn" type="button" class="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-1.5 transition">
             <i data-lucide="shuffle" class="w-4 h-4"></i>
             <span>Новый билет</span>
           </button>
         </div>
       </div>
 
-      <div id="ticket-container" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4"></div>
-    </section>
-
-    <!-- VIEW 4: PROGRESS & ARCHITECTURE -->
-    <section id="view-arch" class="view-section hidden space-y-6 fade-in">
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <!-- Module Mastery Chart -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
-          <h3 class="text-base font-bold text-slate-900 mb-1">Готовность по 5 модулям</h3>
-          <p class="text-xs text-slate-500 mb-4">Процент уверенно выученных вопросов в каждом разделе программы</p>
-          <div class="relative h-72">
-            <canvas id="module-chart"></canvas>
-          </div>
-        </div>
-
-        <!-- 20-Day Roadmap Calendar -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
-          <div class="flex items-center justify-between mb-3">
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Дорожная карта на 20 дней</h3>
-              <p class="text-xs text-slate-500">Нажми на любой день, чтобы открыть его план</p>
-            </div>
-            <div class="flex items-center gap-2 text-xs">
-              <label for="exam-date-input" class="text-slate-500">Дата зачёта:</label>
-              <input id="exam-date-input" type="date" class="px-2 py-1 rounded-lg border border-slate-200 text-xs font-medium text-slate-800" />
-            </div>
-          </div>
-          <div id="roadmap-grid" class="grid grid-cols-4 sm:grid-cols-5 gap-2 flex-1"></div>
-          <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 mt-4 pt-3 border-t border-slate-100">
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-100 border border-indigo-300"></span> Дни 1–14: Теория</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-100 border border-amber-300"></span> Дни 15–18: Слабые места</span>
-            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> День закрыт</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Proposed System Architecture -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Архитектура приложения</span>
-            <h3 class="text-lg font-bold text-slate-900">Как устроен этот сайт и как развернуть его на своём домене</h3>
-          </div>
-          <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-medium border border-emerald-200 self-start">Сейчас работает: Local-First SPA</span>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="flex items-center gap-2 font-bold text-sm text-slate-900">
-              <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs flex items-center justify-center">1</span>
-              <span>Слой данных и расписания</span>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              <strong>34 вопроса</strong> разбиты на 5 тематических модулей и разложены по 14 дням (по 2–3 вопроса/день). Дни 15–18 выделены под «хвосты» и практику из билета, а Дни 19–20 — под полные пробные билеты.
-            </p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="flex items-center gap-2 font-bold text-sm text-slate-900">
-              <span class="w-6 h-6 rounded-lg bg-amber-500 text-white text-xs flex items-center justify-center">2</span>
-              <span>Движок повторений (SRS)</span>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Каждый изученный вопрос автоматически попадает в блок повторения через <strong>+1, +3 и +7 дней</strong>. Если нажать «Нужно повторить», вопрос принудительно всплывает в следующем дне.
-            </p>
-          </div>
-
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="flex items-center gap-2 font-bold text-sm text-slate-900">
-              <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white text-xs flex items-center justify-center">3</span>
-              <span>Хранение и масштабирование</span>
-            </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
-              Сейчас прогресс и заметки хранятся в <code>localStorage</code> браузера (плюс JSON-бэкап ниже). Для синхронизации между телефоном и ПК достаточно подключить <strong>Supabase</strong> (Auth + PostgreSQL) и <strong>Telegram-бота</strong> для ежедневных пушей.
-            </p>
-          </div>
-        </div>
-
-        <!-- Production Stack Blueprint -->
-        <div class="rounded-xl border border-slate-200 overflow-hidden">
-          <div class="bg-slate-100 px-4 py-2.5 text-xs font-bold text-slate-700 flex items-center justify-between">
-            <span>Рекомендуемый стек для деплоя (если захочешь вынести на хостинг)</span>
-            <span class="text-slate-500 font-normal">Бесплатный tier: Vercel + Supabase</span>
-          </div>
-          <div class="divide-y divide-slate-100 text-xs">
-            <div class="grid grid-cols-1 sm:grid-cols-3 px-4 py-2.5 gap-1">
-              <span class="font-semibold text-slate-800">Frontend</span>
-              <span class="sm:col-span-2 text-slate-600">Next.js (App Router) или Vite + React, Tailwind CSS, KaTeX (для сложных формул), PWA-манифест (чтобы открывать как приложение с экрана телефона).</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 px-4 py-2.5 gap-1">
-              <span class="font-semibold text-slate-800">Backend & БД</span>
-              <span class="sm:col-span-2 text-slate-600">Supabase (PostgreSQL): таблицы <code>questions</code>, <code>user_progress</code> (status, next_review_date, ease_factor), <code>daily_logs</code>, <code>ticket_attempts</code>.</span>
-            </div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 px-4 py-2.5 gap-1">
-              <span class="font-semibold text-slate-800">Уведомления</span>
-              <span class="sm:col-span-2 text-slate-600">Cron-задача (GitHub Actions / Supabase Edge Function) в 18:00 шлёт в Telegram список из 2–3 вопросов на сегодня и ссылку на сайт.</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Backup / Reset Controls -->
-        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="export-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i>
-              <span>Экспорт прогресса (JSON)</span>
-            </button>
-            <label class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5 cursor-pointer">
-              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-              <span>Импорт JSON</span>
-              <input id="import-input" type="file" accept="application/json" class="hidden" />
-            </label>
-          </div>
-          <button id="reset-modal-open-btn" type="button" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold flex items-center gap-1.5">
-            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            <span>Сбросить прогресс</span>
-          </button>
-        </div>
-      </div>
+      <div id="ticket-container" class="glass-card rounded-2xl border p-4 sm:p-6 shadow-sm space-y-4"></div>
     </section>
   </main>
 
-  <!-- Reset Confirmation Modal -->
-  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
-      <div class="flex items-start gap-3">
-        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
-          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
-        </div>
-        <div>
-          <h3 class="text-base font-bold text-slate-900">Сбросить весь прогресс?</h3>
-          <p class="text-xs text-slate-600 mt-1">Все статусы вопросов, заметки и закрытые дни будут очищены. Это действие нельзя отменить.</p>
-        </div>
-      </div>
-      <div class="flex justify-end gap-2">
-        <button id="reset-cancel-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">Отмена</button>
-        <button id="reset-confirm-btn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700">Да, сбросить</button>
-      </div>
+  <!-- Mobile Fixed Bottom Tab Bar -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/90 backdrop-blur-lg border-t border-slate-200/90 px-2 pt-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]" aria-label="Мобильная навигация">
+    <div class="grid grid-cols-4 gap-1 max-w-md mx-auto">
+      <button data-nav="today" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 transition">
+        <i data-lucide="calendar-check" class="w-5 h-5"></i>
+        <span class="text-[11px] font-semibold mt-0.5">Сегодня</span>
+        <span class="mob-dot w-1 h-1 rounded-full bg-indigo-600 mt-0.5 opacity-0 transition"></span>
+      </button>
+      <button data-nav="theory" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 transition">
+        <i data-lucide="book-open" class="w-5 h-5"></i>
+        <span class="text-[11px] font-semibold mt-0.5">Теория</span>
+        <span class="mob-dot w-1 h-1 rounded-full bg-indigo-600 mt-0.5 opacity-0 transition"></span>
+      </button>
+      <button data-nav="practice" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 transition">
+        <i data-lucide="zap" class="w-5 h-5"></i>
+        <span class="text-[11px] font-semibold mt-0.5">Практика</span>
+        <span class="mob-dot w-1 h-1 rounded-full bg-indigo-600 mt-0.5 opacity-0 transition"></span>
+      </button>
+      <button data-nav="exam" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 transition">
+        <i data-lucide="file-check-2" class="w-5 h-5"></i>
+        <span class="text-[11px] font-semibold mt-0.5">Билет</span>
+        <span class="mob-dot w-1 h-1 rounded-full bg-indigo-600 mt-0.5 opacity-0 transition"></span>
+      </button>
     </div>
-  </div>
+  </nav>
 
   <!-- Toast Container -->
-  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+  <div id="toast" class="fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
 
   <script>
     // =========================================================================
-    // 1. COMPLETE DATA: ALL 34 QUESTIONS + CONSPECTS + 20-DAY SCHEDULE + TICKET
+    // 1. COMPLETE DATA: ALL 34 QUESTIONS + CONSPECTS + 20-DAY SCHEDULE + PRACTICE
     // =========================================================================
     const MODULES = {
       derivative: { name: 'Производная и графики', color: '#4f46e5', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
@@ -834,6 +788,216 @@
       { day: 20, phase: 3, title: 'Финальный прогон перед зачётом', subtitle: 'Лёгкое повторение формул, 1 контрольный билет и полноценный отдых перед зачётом.', practice: ['Быстрый прогон всех 34 вопросов (проверка формул)', 'Выспаться перед зачётом!'] }
     ];
 
+    // =========================================================================
+    // 1B. TOPIC-SPECIFIC PRACTICE FOR ALL 34 QUESTIONS (THEORY -> PRACTICE)
+    // =========================================================================
+    const TOPIC_PRACTICE = {
+      1: {
+        task: 'Найдите производную сложной функции f(x) = (3x² − 5x)⁴ в точке x₀ = 1.',
+        options: ['f\'(1) = −32', 'f\'(1) = 32', 'f\'(1) = −8'],
+        correct: 0,
+        solution: 'f\'(x) = 4(3x² − 5x)³ · (6x − 5). При x = 1: 3−5 = −2, 6−5 = 1 ⇒ f\'(1) = 4 · (−2)³ · 1 = 4 · (−8) = −32.'
+      },
+      2: {
+        task: 'Тело движется по закону s(t) = t³ − 6t² + 9t + 2. Найдите промежуток времени, когда функция s(t) убывает.',
+        options: ['t ∈ (1; 3)', 't ∈ (0; 2)', 't ∈ (3; +∞)'],
+        correct: 0,
+        solution: 'v(t) = s\'(t) = 3t² − 12t + 9 = 3(t − 1)(t − 3). Скорость отрицательна (функция убывает) при t ∈ (1; 3).'
+      },
+      3: {
+        task: 'Составьте уравнение касательной к графику функции y = x² − 3x + 4 в точке x₀ = 2.',
+        options: ['y = x', 'y = x + 2', 'y = 2x − 2'],
+        correct: 0,
+        solution: 'f(2) = 4 − 6 + 4 = 2; f\'(x) = 2x − 3 ⇒ f\'(2) = 1. Касательная: y = 2 + 1·(x − 2) = x.'
+      },
+      4: {
+        task: 'Найдите все критические точки функции f(x) = x³ − 12x + 7.',
+        options: ['x = −2 и x = 2', 'x = 0 и x = 4', 'x = −4 и x = 4'],
+        correct: 0,
+        solution: 'f\'(x) = 3x² − 12 = 3(x² − 4) = 0 ⇒ x = ±2. Обе точки входят в область определения.'
+      },
+      5: {
+        task: 'Определите точку максимума функции f(x) = x³ − 3x² + 5 с помощью достаточного условия.',
+        options: ['x_max = 0', 'x_max = 2', 'x_max = −1'],
+        correct: 0,
+        solution: 'f\'(x) = 3x(x − 2) = 0 ⇒ x = 0, x = 2. f\'\'(x) = 6x − 6. При x = 0: f\'\'(0) = −6 < 0 ⇒ x = 0 — максимум.'
+      },
+      6: {
+        task: 'На каком промежутке график функции f(x) = x³ − 6x² + 5x выпуклый вниз (вогнутый)?',
+        options: ['x ∈ (2; +∞)', 'x ∈ (−∞; 2)', 'x ∈ (0; 4)'],
+        correct: 0,
+        solution: 'f\'(x) = 3x² − 12x + 5, f\'\'(x) = 6x − 12. Выпуклость вниз при f\'\'(x) > 0 ⇒ 6x − 12 > 0 ⇒ x > 2.'
+      },
+      7: {
+        task: 'Найдите абсциссу точки перегиба графика функции f(x) = x³ − 9x² + 15x − 3.',
+        options: ['x = 3', 'x = 1', 'x = 5'],
+        correct: 0,
+        solution: 'f\'\'(x) = 6x − 18 = 0 ⇒ x = 3. При переходе через x = 3 знак f\'\'(x) меняется с «−» на «+», значит x = 3 — точка перегиба.'
+      },
+      8: {
+        task: 'Найдите вертикальную и горизонтальную асимптоты функции f(x) = (2x + 1) / (x − 3).',
+        options: ['x = 3 и y = 2', 'x = −3 и y = 1', 'x = 2 и y = 3'],
+        correct: 0,
+        solution: 'Знаменатель обращается в 0 при x = 3 (вертикальная асимптота). При x → ±∞ предел (2x+1)/(x−3) = 2 (горизонтальная y = 2).'
+      },
+      9: {
+        task: 'Решите уравнение √(x² − 3x) = √(2x − 6) через равносильную систему.',
+        options: ['x = 3', 'x = 2 и x = 3', 'Нет корней'],
+        correct: 0,
+        solution: 'Система: { x² − 3x = 2x − 6, 2x − 6 ≥ 0 } ⇒ x² − 5x + 6 = 0 (x = 2 или x = 3) при x ≥ 3 ⇒ подходит только x = 3.'
+      },
+      10: {
+        task: 'Решите уравнение √(x + 6) = x с помощью равносильной системы.',
+        options: ['x = 3', 'x = −2 и x = 3', 'x = −2'],
+        correct: 0,
+        solution: 'Система: { x + 6 = x², x ≥ 0 } ⇒ x² − x − 6 = 0 ⇒ корни 3 и −2. Условию x ≥ 0 удовлетворяет только x = 3.'
+      },
+      11: {
+        task: 'Решите неравенство √(3x − 1) > √(x + 5).',
+        options: ['x ∈ (3; +∞)', 'x ∈ [−5; 3)', 'x ∈ (1/3; 3)'],
+        correct: 0,
+        solution: 'Равносильная система: { 3x − 1 > x + 5, x + 5 ≥ 0 } ⇒ { 2x > 6, x ≥ −5 } ⇒ x > 3.'
+      },
+      12: {
+        task: 'Решите неравенство √(x + 2) > x.',
+        options: ['x ∈ [−2; 2)', 'x ∈ (−∞; 2)', 'x ∈ [0; 2)'],
+        correct: 0,
+        solution: '1) x < 0 и x + 2 ≥ 0 ⇒ [−2; 0). 2) x ≥ 0 и x + 2 > x² ⇒ x ∈ [0; 2). Объединяя, получаем [−2; 2).'
+      },
+      13: {
+        task: 'Решите неравенство √(x + 6) < x.',
+        options: ['x ∈ (3; +∞)', 'x ∈ [−6; 3)', 'x ∈ (0; 3)'],
+        correct: 0,
+        solution: 'Система: { x > 0, x + 6 ≥ 0, x + 6 < x² }. Из x² − x − 6 > 0 получаем x < −2 или x > 3. С учётом x > 0 ответ: (3; +∞).'
+      },
+      14: {
+        task: 'Решите показательное уравнение 2^(x² − 3x) = 2^4.',
+        options: ['x = −1 и x = 4', 'x = 1 и x = −4', 'x = 4'],
+        correct: 0,
+        solution: 'Так как основание 2 > 0 и 2 ≠ 1, приравниваем показатели: x² − 3x = 4 ⇒ x² − 3x − 4 = 0 ⇒ x = −1, x = 4.'
+      },
+      15: {
+        task: 'Решите показательное неравенство (1/3)^(2x − 1) < (1/3)^(x + 4).',
+        options: ['x ∈ (5; +∞)', 'x ∈ (−∞; 5)', 'x ∈ (−∞; 3)'],
+        correct: 0,
+        solution: 'Основание 0 < 1/3 < 1 — знак неравенства меняется на противоположный: 2x − 1 > x + 4 ⇒ x > 5.'
+      },
+      16: {
+        task: 'Решите уравнение log₂(x² − 4) = log₂(3x).',
+        options: ['x = 4', 'x = −1 и x = 4', 'x = −1'],
+        correct: 0,
+        solution: 'Система: { x² − 4 = 3x, 3x > 0 } ⇒ x² − 3x − 4 = 0 ⇒ x = 4 или x = −1. По условию x > 0 подходит только x = 4.'
+      },
+      17: {
+        task: 'Решите логарифмическое неравенство log_{0,5}(x − 1) > log_{0,5}(5 − x).',
+        options: ['x ∈ (1; 3)', 'x ∈ (3; 5)', 'x ∈ (1; 5)'],
+        correct: 0,
+        solution: 'Основание 0 < 0,5 < 1 ⇒ знак меняется и ограничиваем меньшее выражение > 0: { x − 1 < 5 − x, x − 1 > 0 } ⇒ 1 < x < 3.'
+      },
+      18: {
+        task: 'Радиус основания цилиндра R = 3 см, высота h = 5 см. Найдите площадь полной поверхности и объём.',
+        options: ['S = 48π см², V = 45π см³', 'S = 30π см², V = 45π см³', 'S = 48π см², V = 15π см³'],
+        correct: 0,
+        solution: 'S_полн = 2πR(R + h) = 2π·3·(3 + 5) = 48π см². V = πR²h = π·9·5 = 45π см³.'
+      },
+      19: {
+        task: 'Радиус основания конуса R = 6, высота h = 8. Найдите площадь боковой поверхности конуса.',
+        options: ['S_бок = 60π', 'S_бок = 48π', 'S_бок = 96π'],
+        correct: 0,
+        solution: 'Образующая l = √(R² + h²) = √(36 + 64) = 10. Тогда S_бок = πRl = π · 6 · 10 = 60π.'
+      },
+      20: {
+        task: 'Сфера задана уравнением (x − 2)² + (y + 1)² + z² = 9. Найдите площадь её поверхности и объём шара.',
+        options: ['S = 36π, V = 36π', 'S = 18π, V = 27π', 'S = 36π, V = 108π'],
+        correct: 0,
+        solution: 'R² = 9 ⇒ R = 3. S = 4πR² = 4π·9 = 36π; V = (4/3)πR³ = (4/3)π·27 = 36π.'
+      },
+      21: {
+        task: 'Радиусы оснований усечённого конуса R = 5 и r = 2, высота h = 4. Найдите объём.',
+        options: ['V = 52π', 'V = 39π', 'V = 156π'],
+        correct: 0,
+        solution: 'V = (1/3)πh(R² + Rr + r²) = (1/3)π · 4 · (25 + 10 + 4) = (1/3)π · 4 · 39 = 52π.'
+      },
+      22: {
+        task: 'Даны точки A(1; −2; 3) и B(4; 0; 1) и вектор c⃗ = (2; 1; −1). Найдите скалярное произведение AB⃗ · c⃗.',
+        options: ['10', '6', '−4'],
+        correct: 0,
+        solution: 'AB⃗ = (4−1; 0−(−2); 1−3) = (3; 2; −2). Скалярное произведение: 3·2 + 2·1 + (−2)·(−1) = 6 + 2 + 2 = 10.'
+      },
+      23: {
+        task: 'При каком значении m векторы a⃗ = (2; m; −3) и b⃗ = (3; −2; 2) перпендикулярны?',
+        options: ['m = 0', 'm = 3', 'm = −3'],
+        correct: 0,
+        solution: 'Условие перпендикулярности: a⃗·b⃗ = 0 ⇒ 2·3 + m·(−2) + (−3)·2 = 6 − 2m − 6 = 0 ⇒ −2m = 0 ⇒ m = 0.'
+      },
+      24: {
+        task: 'Компланарны ли векторы a⃗ = (1; 0; 1), b⃗ = (0; 1; 1) и c⃗ = (2; 3; 5)?',
+        options: ['Да, т.к. c⃗ = 2a⃗ + 3b⃗ (det = 0)', 'Нет, т.к. det = 2', 'Нет, т.к. они попарно не перпендикулярны'],
+        correct: 0,
+        solution: 'Проверим разложение: 2·(1;0;1) + 3·(0;1;1) = (2; 3; 5) = c⃗. Определитель равен 0 ⇒ векторы компланарны.'
+      },
+      25: {
+        task: 'Даны прямые y = 2x + 1 и y = kx − 5. При каком k они перпендикулярны?',
+        options: ['k = −0,5', 'k = 2', 'k = −2'],
+        correct: 0,
+        solution: 'Условие перпендикулярности: k₁ · k₂ = −1 ⇒ 2 · k = −1 ⇒ k = −0,5.'
+      },
+      26: {
+        task: 'Определите взаимное расположение прямых 3x − 4y + 5 = 0 и 4x + 3y − 1 = 0.',
+        options: ['Перпендикулярны', 'Параллельны', 'Совпадают'],
+        correct: 0,
+        solution: 'Проверяем A₁A₂ + B₁B₂ = 3·4 + (−4)·3 = 12 − 12 = 0 ⇒ прямые перпендикулярны.'
+      },
+      27: {
+        task: 'Прямая отсекает на оси Ox отрезок a = 4, а на оси Oy отрезок b = −2. Запишите её общее уравнение.',
+        options: ['x − 2y − 4 = 0', '2x − y − 4 = 0', 'x + 2y − 4 = 0'],
+        correct: 0,
+        solution: 'Уравнение в отрезках: x/4 + y/(−2) = 1. Умножаем на 4: x − 2y = 4 ⇒ x − 2y − 4 = 0.'
+      },
+      28: {
+        task: 'Найдите расстояние от точки M₀(2; −1) до прямой 3x + 4y − 12 = 0.',
+        options: ['d = 2', 'd = 10', 'd = 2,8'],
+        correct: 0,
+        solution: 'd = |3·2 + 4·(−1) − 12| / √(3² + 4²) = |6 − 4 − 12| / 5 = |−10| / 5 = 2.'
+      },
+      29: {
+        task: 'Найдите расстояние от точки M₀(1; −2; 2) до плоскости 2x − 2y + z − 17 = 0.',
+        options: ['d = 3', 'd = 9', 'd = 1'],
+        correct: 0,
+        solution: 'd = |2·1 − 2·(−2) + 1·2 − 17| / √(4 + 4 + 1) = |2 + 4 + 2 − 17| / 3 = |−9| / 3 = 3.'
+      },
+      30: {
+        task: 'Найдите косинус угла между плоскостями x + 2y − 2z + 1 = 0 и 2x + y + 2z − 5 = 0.',
+        options: ['cos φ = 0 (угол 90°)', 'cos φ = 1/3', 'cos φ = 2/3'],
+        correct: 0,
+        solution: 'n⃗₁ = (1; 2; −2), n⃗₂ = (2; 1; 2). Скалярное произведение: 1·2 + 2·1 + (−2)·2 = 2 + 2 − 4 = 0 ⇒ плоскости перпендикулярны.'
+      },
+      31: {
+        task: 'Плоскость отсекает на осях Ox, Oy, Oz отрезки 2, 3 и 6. Запишите её общее уравнение.',
+        options: ['3x + 2y + z − 6 = 0', '2x + 3y + 6z − 1 = 0', 'x + y + z − 6 = 0'],
+        correct: 0,
+        solution: 'x/2 + y/3 + z/6 = 1. Умножаем обе части на 6: 3x + 2y + z = 6 ⇒ 3x + 2y + z − 6 = 0.'
+      },
+      32: {
+        task: 'Дана прямая в параметрическом виде: x = 1 + 2t, y = −3 + t, z = 4 − 5t. Укажите её направляющий вектор s⃗.',
+        options: ['s⃗ = (2; 1; −5)', 's⃗ = (1; −3; 4)', 's⃗ = (3; −2; −1)'],
+        correct: 0,
+        solution: 'Коэффициенты при параметре t задают координаты направляющего вектора: s⃗ = (2; 1; −5), а (1; −3; 4) — точка на прямой.'
+      },
+      33: {
+        task: 'Найдите косинус угла между прямыми с направляющими векторами s⃗₁ = (1; 2; 2) и s⃗₂ = (2; −2; 1).',
+        options: ['cos φ = 0 (прямые ⊥)', 'cos φ = 4/9', 'cos φ = 1/9'],
+        correct: 0,
+        solution: 's⃗₁·s⃗₂ = 1·2 + 2·(−2) + 2·1 = 2 − 4 + 2 = 0 ⇒ cos φ = 0 (прямые перпендикулярны).'
+      },
+      34: {
+        task: 'Найдите синус угла между прямой (x−1)/2 = y/1 = (z+3)/2 и плоскостью 2x − 2y + z − 4 = 0.',
+        options: ['sin φ = 4/9', 'sin φ = 2/3', 'sin φ = 1/3'],
+        correct: 0,
+        solution: 's⃗ = (2; 1; 2), |s⃗| = 3; n⃗ = (2; −2; 1), |n⃗| = 3. sin φ = |2·2 + 1·(−2) + 2·1| / (3·3) = |4 − 2 + 2| / 9 = 4/9.'
+      }
+    };
+
     const PRACTICE_BANK = {
       4: [
         'Найдите наибольшее и наименьшее значения функции f(x) = x³ − 3x² − 9x + 5 на отрезке [−2; 4].',
@@ -862,29 +1026,36 @@
       ]
     };
 
+
     // =========================================================================
     // 2. STATE MANAGEMENT (LOCALSTORAGE SAFE)
     // =========================================================================
-    const STORAGE_KEY = 'zachet_11u_2026_state_v1';
+    const STORAGE_KEY = 'zachet_11u_2026_state_v2';
 
     function defaultState() {
       return {
         currentDay: 1,
         examDate: '2026-12-22',
-        statuses: {},      // { [qId]: 'new' | 'review' | 'known' }
-        notes: {},         // { [qId]: string }
-        completedDays: [], // number[]
-        practiceDone: {},  // { "day-idx": boolean }
+        statuses: {},
+        notes: {},
+        completedDays: [],
+        practiceDone: {},
+        topicPracticeSolved: {},
+        hideCountdownBanner: false,
         activeTab: 'today'
       };
     }
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('zachet_11u_2026_state_v1');
         if (!raw) return defaultState();
         const parsed = JSON.parse(raw);
-        return { ...defaultState(), ...parsed };
+        const merged = { ...defaultState(), ...parsed };
+        if (!['today', 'theory', 'practice', 'exam'].includes(merged.activeTab)) {
+          merged.activeTab = 'today';
+        }
+        return merged;
       } catch (e) {
         return defaultState();
       }
@@ -894,28 +1065,28 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (e) {
-        // Ignore storage errors in restricted environments
+        // Ignore storage errors
       }
     }
 
     let state = loadState();
-    let expandedAllBank = false;
-    let openSummaries = new Set();
-    let moduleChart = null;
+    let expandedAllTheory = false;
+    let openTheoryIds = new Set();
+    let cardPanelMode = {};
     let timerSeconds = 45 * 60;
     let timerInterval = null;
     let mskCountdownInterval = null;
     let currentTicket = null;
 
     // =========================================================================
-    // 3. HELPERS
+    // 3. HELPERS & REAL-TIME MSK COUNTDOWN
     // =========================================================================
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
       el.classList.remove('hidden');
       clearTimeout(el._t);
-      el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2400);
     }
 
     function getStatus(id) {
@@ -940,6 +1111,19 @@
       return target.getTime();
     }
 
+    function applyBannerVisibility() {
+      const banner = document.getElementById('msk-banner');
+      const icon = document.getElementById('pill-eye-icon');
+      if (banner) {
+        if (state.hideCountdownBanner) banner.classList.add('hidden');
+        else banner.classList.remove('hidden');
+      }
+      if (icon) {
+        icon.setAttribute('data-lucide', state.hideCountdownBanner ? 'chevron-down' : 'chevron-up');
+        if (window.lucide) lucide.createIcons();
+      }
+    }
+
     function updateMskCountdown() {
       const nowMs = Date.now();
       const targetMs = getMskExamTimestamp();
@@ -949,7 +1133,6 @@
       const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
       const mins = Math.floor((diffMs / (1000 * 60)) % 60);
       const secs = Math.floor((diffMs / 1000) % 60);
-
       const pad = n => String(n).padStart(2, '0');
 
       const dEl = document.getElementById('cd-days');
@@ -967,8 +1150,8 @@
 
       if (pillEl) {
         pillEl.textContent = diffMs === 0
-          ? 'Зачёт начался! (МСК)'
-          : `${days}д ${pad(hours)}:${pad(mins)}:${pad(secs)} МСК`;
+          ? 'Зачёт! (МСК)'
+          : `${days}д ${pad(hours)}:${pad(mins)}:${pad(secs)}`;
       }
 
       if (nowEl) {
@@ -998,7 +1181,6 @@
     }
 
     function getSrsQuestionsForDay(dayNum) {
-      // Spaced repetition intervals: +1, +3, +7 days from when a question was introduced
       const intervals = [1, 3, 7];
       const due = new Map();
       QUESTIONS.forEach(q => {
@@ -1006,11 +1188,11 @@
           const delta = dayNum - q.day;
           const st = getStatus(q.id);
           if (st === 'review') {
-            due.set(q.id, { q, reason: 'Отмечено «Повторить»' });
+            due.set(q.id, { q, reason: 'Повторить' });
           } else if (intervals.includes(delta) && st !== 'known') {
-            due.set(q.id, { q, reason: `Интервал +${delta} дн.` });
+            due.set(q.id, { q, reason: `+${delta} дн.` });
           } else if (intervals.includes(delta) && delta === 7) {
-            due.set(q.id, { q, reason: 'Контроль через +7 дн.' });
+            due.set(q.id, { q, reason: 'Контроль +7 дн.' });
           }
         }
       });
@@ -1018,9 +1200,7 @@
     }
 
     function getMainQuestionsForDay(dayNum) {
-      if (dayNum <= 14) {
-        return QUESTIONS.filter(q => q.day === dayNum);
-      }
+      if (dayNum <= 14) return QUESTIONS.filter(q => q.day === dayNum);
       if (dayNum === 15) return QUESTIONS.filter(q => (q.module === 'derivative' || q.module === 'equations') && getStatus(q.id) !== 'known');
       if (dayNum === 16) return QUESTIONS.filter(q => (q.module === 'solids' || q.module === 'vectors') && getStatus(q.id) !== 'known');
       if (dayNum === 17) return QUESTIONS.filter(q => q.module === 'analytic' && getStatus(q.id) !== 'known');
@@ -1028,53 +1208,181 @@
     }
 
     // =========================================================================
-    // 4. RENDER QUESTION CARD
+    // 4. CARD RENDERERS (TODAY DUAL CARD, THEORY CARD, PRACTICE CARD)
     // =========================================================================
-    function renderQuestionCard(q, extraBadge = '') {
+    function renderPracticeBody(q) {
+      const tp = TOPIC_PRACTICE[q.id];
+      if (!tp) return '';
+      const solvedState = state.topicPracticeSolved && state.topicPracticeSolved[q.id];
+
+      return `
+        <div class="space-y-3">
+          <div class="p-3.5 rounded-xl bg-gradient-to-br from-emerald-50/90 to-teal-50/60 border border-emerald-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Задача по теме №${q.id}</div>
+            <p class="text-sm font-semibold text-slate-900 leading-relaxed">${tp.task}</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            ${tp.options.map((opt, idx) => {
+              let btnClass = 'bg-white/95 hover:bg-slate-50 border-slate-200 text-slate-800';
+              if (solvedState) {
+                if (idx === tp.correct) btnClass = 'bg-emerald-600 text-white border-emerald-600 shadow-sm';
+                else if (idx === solvedState.selected) btnClass = 'bg-rose-100 text-rose-800 border-rose-300';
+                else btnClass = 'bg-white/60 text-slate-400 border-slate-200';
+              }
+              return `
+                <button type="button" data-action="answer-topic-practice" data-qid="${q.id}" data-opt="${idx}" class="px-3.5 py-2.5 rounded-xl border text-left text-xs sm:text-[13px] font-semibold transition ${btnClass}">
+                  ${opt}
+                </button>`;
+            }).join('')}
+          </div>
+          ${solvedState ? `
+            <div class="p-3 rounded-xl text-xs leading-relaxed border ${solvedState.correct ? 'bg-emerald-50 border-emerald-200 text-emerald-900' : 'bg-rose-50 border-rose-200 text-rose-900'}">
+              <div class="font-bold mb-1">${solvedState.correct ? '✓ Верно! Практика по теме засчитана.' : '✕ Не совсем — посмотри разбор и попробуй ещё раз:'}</div>
+              <div>${tp.solution}</div>
+            </div>
+          ` : `
+            <p class="text-xs text-slate-500">Выбери ответ, чтобы проверить себя и открыть разбор решения.</p>
+          `}
+        </div>`;
+    }
+
+    function renderStatusButtons(q) {
+      const st = getStatus(q.id);
+      return `
+        <div class="flex items-center gap-1">
+          <button type="button" data-action="status" data-qid="${q.id}" data-val="new" class="px-2 py-1 rounded-lg text-[11px] sm:text-xs font-medium transition ${st === 'new' ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Не знаю</button>
+          <button type="button" data-action="status" data-qid="${q.id}" data-val="review" class="px-2 py-1 rounded-lg text-[11px] sm:text-xs font-medium transition ${st === 'review' ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-700 hover:bg-amber-100'}">Повторить</button>
+          <button type="button" data-action="status" data-qid="${q.id}" data-val="known" class="px-2 py-1 rounded-lg text-[11px] sm:text-xs font-medium transition ${st === 'known' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">Знаю</button>
+        </div>`;
+    }
+
+    function renderTodayCard(q, extraBadge = '') {
       const st = getStatus(q.id);
       const mod = MODULES[q.module];
-      const isOpen = openSummaries.has(q.id);
+      const panelMode = cardPanelMode[q.id] || null;
       const note = state.notes[q.id] || '';
+      const solvedState = state.topicPracticeSolved && state.topicPracticeSolved[q.id];
+      const isPracticeSolved = Boolean(solvedState && solvedState.correct);
 
       const statusStyles = {
-        new:    'border-slate-200',
-        review: 'border-amber-300 bg-amber-50/30',
-        known:  'border-emerald-300 bg-emerald-50/30'
+        new:    'border-slate-200/80',
+        review: 'border-amber-300 bg-amber-50/40',
+        known:  'border-emerald-300 bg-emerald-50/40'
       };
 
       return `
-        <article class="glass-card rounded-2xl border ${statusStyles[st]} p-4 sm:p-5 shadow-sm hover:shadow-md transition" data-qid="${q.id}">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-            <div class="flex flex-wrap items-center gap-2">
+        <article class="glass-card rounded-2xl border ${statusStyles[st]} p-4 sm:p-5 shadow-sm transition" data-qid="${q.id}">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
               <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-lg bg-slate-900 text-white text-xs font-bold">№ ${q.id}</span>
-              <span class="text-xs font-medium px-2 py-0.5 rounded-lg border ${mod.badge}">${mod.name}</span>
-              <span class="text-xs text-slate-400">День ${q.day}</span>
-              ${extraBadge ? `<span class="text-xs font-medium px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800">${extraBadge}</span>` : ''}
+              <span class="text-[11px] sm:text-xs font-medium px-2 py-0.5 rounded-lg border ${mod.badge}">${mod.name}</span>
+              ${isPracticeSolved ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200">Практика ✓</span>' : ''}
+              ${extraBadge ? `<span class="text-[11px] font-medium px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800">${extraBadge}</span>` : ''}
             </div>
-            <div class="flex items-center gap-1">
-              <button type="button" data-action="status" data-qid="${q.id}" data-val="new" class="px-2 py-1 rounded-lg text-xs font-medium transition ${st === 'new' ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Не знаю</button>
-              <button type="button" data-action="status" data-qid="${q.id}" data-val="review" class="px-2 py-1 rounded-lg text-xs font-medium transition ${st === 'review' ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-700 hover:bg-amber-100'}">Повторить</button>
-              <button type="button" data-action="status" data-qid="${q.id}" data-val="known" class="px-2 py-1 rounded-lg text-xs font-medium transition ${st === 'known' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">Знаю</button>
-            </div>
+            ${renderStatusButtons(q)}
           </div>
 
           <p class="text-sm sm:text-[15px] font-medium text-slate-900 leading-relaxed mb-3">${q.text}</p>
 
-          <div class="flex items-center justify-between gap-2">
-            <button type="button" data-action="toggle-summary" data-qid="${q.id}" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1">
-              <i data-lucide="${isOpen ? 'eye-off' : 'eye'}" class="w-3.5 h-3.5"></i>
-              <span>${isOpen ? 'Скрыть конспект и формулы' : 'Проверить себя (показать конспект)'}</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-action="toggle-panel" data-panel="theory" data-qid="${q.id}" class="px-3 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition border ${panelMode === 'theory' ? 'step-pill-active border-transparent' : 'bg-indigo-50/80 text-indigo-700 border-indigo-200/70 hover:bg-indigo-100'}">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              <span>1. Теория</span>
             </button>
-            ${note ? '<span class="text-[11px] text-slate-400">Есть заметка</span>' : ''}
+            <button type="button" data-action="toggle-panel" data-panel="practice" data-qid="${q.id}" class="px-3 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition border ${panelMode === 'practice' ? 'step-pill-practice-active border-transparent' : 'bg-emerald-50/80 text-emerald-700 border-emerald-200/70 hover:bg-emerald-100'}">
+              <i data-lucide="zap" class="w-3.5 h-3.5"></i>
+              <span>2. Практика к теме</span>
+            </button>
           </div>
 
-          <div class="${isOpen ? 'block' : 'hidden'} mt-3 pt-3 border-t border-slate-100 space-y-3 text-sm text-slate-700">
-            <div>${q.summary}</div>
-            <div>
-              <label class="block text-xs font-semibold text-slate-500 mb-1">Личная заметка / пример:</label>
-              <textarea data-action="note" data-qid="${q.id}" rows="2" placeholder="Запиши свой пример или подсказку, чтобы не забыть на зачёте..." class="w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">${note.replace(/</g, '&lt;')}</textarea>
+          ${panelMode === 'theory' ? `
+            <div class="mt-3.5 pt-3.5 border-t border-slate-200/70 space-y-3 text-sm text-slate-700 fade-in">
+              <div>${q.summary}</div>
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span class="text-xs text-slate-500">Разобрал теорию? Закрепи задачей:</span>
+                <button type="button" data-action="toggle-panel" data-panel="practice" data-qid="${q.id}" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">Перейти к практике →</button>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Личная заметка:</label>
+                <textarea data-action="note" data-qid="${q.id}" rows="2" placeholder="Запиши свой пример или подсказку..." class="w-full rounded-xl border border-slate-200 bg-white/95 p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">${note.replace(/</g, '&lt;')}</textarea>
+              </div>
             </div>
+          ` : ''}
+
+          ${panelMode === 'practice' ? `
+            <div class="mt-3.5 pt-3.5 border-t border-slate-200/70 fade-in">
+              ${renderPracticeBody(q)}
+            </div>
+          ` : ''}
+        </article>`;
+    }
+
+    function renderTheoryCard(q) {
+      const st = getStatus(q.id);
+      const mod = MODULES[q.module];
+      const isOpen = openTheoryIds.has(q.id);
+      const note = state.notes[q.id] || '';
+
+      const statusStyles = {
+        new:    'border-slate-200/80',
+        review: 'border-amber-300 bg-amber-50/40',
+        known:  'border-emerald-300 bg-emerald-50/40'
+      };
+
+      return `
+        <article id="theory-q-${q.id}" class="glass-card rounded-2xl border ${statusStyles[st]} p-4 sm:p-5 shadow-sm transition">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-lg bg-slate-900 text-white text-xs font-bold">№ ${q.id}</span>
+              <span class="text-[11px] sm:text-xs font-medium px-2 py-0.5 rounded-lg border ${mod.badge}">${mod.name}</span>
+              <span class="text-xs text-slate-400">День ${q.day}</span>
+            </div>
+            ${renderStatusButtons(q)}
           </div>
+
+          <p class="text-sm sm:text-[15px] font-medium text-slate-900 leading-relaxed mb-3">${q.text}</p>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="button" data-action="toggle-theory" data-qid="${q.id}" class="px-3 py-1.5 rounded-xl text-xs font-semibold inline-flex items-center gap-1.5 transition border ${isOpen ? 'step-pill-active border-transparent' : 'bg-indigo-50/80 text-indigo-700 border-indigo-200/70 hover:bg-indigo-100'}">
+              <i data-lucide="${isOpen ? 'eye-off' : 'eye'}" class="w-3.5 h-3.5"></i>
+              <span>${isOpen ? 'Скрыть конспект' : 'Открыть конспект и формулы'}</span>
+            </button>
+            <button type="button" data-action="go-practice" data-qid="${q.id}" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900 inline-flex items-center gap-1">
+              <span>Задача по этой теме →</span>
+            </button>
+          </div>
+
+          ${isOpen ? `
+            <div class="mt-3.5 pt-3.5 border-t border-slate-200/70 space-y-3 text-sm text-slate-700 fade-in">
+              <div>${q.summary}</div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-500 mb-1">Личная заметка:</label>
+                <textarea data-action="note" data-qid="${q.id}" rows="2" placeholder="Запиши свой пример или подсказку..." class="w-full rounded-xl border border-slate-200 bg-white/95 p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">${note.replace(/</g, '&lt;')}</textarea>
+              </div>
+            </div>
+          ` : ''}
+        </article>`;
+    }
+
+    function renderPracticeCard(q) {
+      const mod = MODULES[q.module];
+      const solvedState = state.topicPracticeSolved && state.topicPracticeSolved[q.id];
+      const isSolved = Boolean(solvedState && solvedState.correct);
+
+      return `
+        <article id="practice-q-${q.id}" class="glass-card rounded-2xl border ${isSolved ? 'border-emerald-300 bg-emerald-50/35' : 'border-slate-200/80'} p-4 sm:p-5 shadow-sm transition space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-lg bg-slate-900 text-white text-xs font-bold">Тема № ${q.id}</span>
+              <span class="text-[11px] sm:text-xs font-medium px-2 py-0.5 rounded-lg border ${mod.badge}">${mod.name}</span>
+              ${isSolved ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200">Решено ✓</span>' : ''}
+            </div>
+            <button type="button" data-action="go-theory" data-qid="${q.id}" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1">
+              <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+              <span>Открыть теорию</span>
+            </button>
+          </div>
+          ${renderPracticeBody(q)}
         </article>`;
     }
 
@@ -1084,12 +1392,19 @@
     function renderKPIs() {
       const knownCount = QUESTIONS.filter(q => getStatus(q.id) === 'known').length;
       const reviewCount = QUESTIONS.filter(q => getStatus(q.id) === 'review').length;
+      const pracSolvedCount = QUESTIONS.filter(q => state.topicPracticeSolved && state.topicPracticeSolved[q.id] && state.topicPracticeSolved[q.id].correct).length;
       const pct = Math.round((knownCount / QUESTIONS.length) * 100);
+      const pracPct = Math.round((pracSolvedCount / QUESTIONS.length) * 100);
       const plan = DAY_PLAN[state.currentDay - 1];
 
       document.getElementById('kpi-known').textContent = `${knownCount} / ${QUESTIONS.length}`;
       document.getElementById('kpi-percent').textContent = `${pct}%`;
       document.getElementById('kpi-bar').style.width = `${pct}%`;
+
+      document.getElementById('kpi-practice-solved').textContent = `${pracSolvedCount} / ${QUESTIONS.length}`;
+      document.getElementById('kpi-practice-pct').textContent = `${pracPct}%`;
+      document.getElementById('kpi-practice-bar').style.width = `${pracPct}%`;
+
       document.getElementById('kpi-review').textContent = String(reviewCount);
       document.getElementById('kpi-day').textContent = `День ${state.currentDay}`;
       document.getElementById('kpi-phase').textContent =
@@ -1097,10 +1412,11 @@
         plan.phase === 2 ? 'Фаза 2: Пробелы и практика' : 'Фаза 3: Пробные билеты';
       document.getElementById('kpi-streak').textContent = String(state.completedDays.length);
 
-      const examObj = new Date(state.examDate + 'T12:00:00');
+      const examObj = new Date(state.examDate + 'T09:00:00+03:00');
       document.getElementById('kpi-exam-date').textContent = isNaN(examObj.getTime())
         ? state.examDate
-        : examObj.toLocaleDateString('ru-RU');
+        : examObj.toLocaleDateString('ru-RU', { timeZone: 'Europe/Moscow' });
+
       updateMskCountdown();
     }
 
@@ -1133,78 +1449,94 @@
       const completeBtn = document.getElementById('complete-day-btn');
       const completeTxt = document.getElementById('complete-day-text');
       if (isDone) {
-        completeBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 bg-emerald-600 text-white hover:bg-emerald-700';
+        completeBtn.className = 'w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 bg-emerald-600 text-white hover:bg-emerald-700';
         completeTxt.textContent = 'День закрыт';
       } else {
-        completeBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 bg-indigo-600 text-white hover:bg-indigo-700';
+        completeBtn.className = 'w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 bg-indigo-600 text-white hover:bg-indigo-700';
         completeTxt.textContent = 'Завершить день';
       }
 
-      // Main questions
       const mainQs = getMainQuestionsForDay(state.currentDay);
       document.getElementById('today-main-heading').textContent =
-        plan.phase === 1 ? 'Новые вопросы на сегодня' : 'Приоритетные вопросы (ещё не выучены)';
-      document.getElementById('today-new-count').textContent = `${mainQs.length} вопр.`;
+        plan.phase === 1 ? 'Темы на сегодня (Теория → Практика)' : 'Приоритетные темы (ещё не выучены)';
+      document.getElementById('today-new-count').textContent = `${mainQs.length} тем.`;
+
       const newContainer = document.getElementById('today-new-list');
       if (mainQs.length === 0) {
         newContainer.innerHTML = `
           <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-sm text-emerald-800 flex items-center gap-3">
             <i data-lucide="party-popper" class="w-5 h-5 shrink-0"></i>
-            <span>Все вопросы этого блока уже отмечены как «Знаю»! Переходи к симулятору билета для закрепления.</span>
+            <span>Все темы этого блока уже отмечены как «Знаю»! Переходи во вкладку «Билет» для тренировки.</span>
           </div>`;
       } else {
-        newContainer.innerHTML = mainQs.map(q => renderQuestionCard(q)).join('');
+        newContainer.innerHTML = mainQs.map(q => renderTodayCard(q)).join('');
       }
 
-      // SRS questions
       const srsItems = getSrsQuestionsForDay(state.currentDay);
       const srsContainer = document.getElementById('today-srs-list');
       if (srsItems.length === 0) {
         srsContainer.innerHTML = `
-          <div class="bg-white border border-slate-200 rounded-2xl p-5 text-sm text-slate-500">
+          <div class="glass-card border rounded-2xl p-4 sm:p-5 text-xs sm:text-sm text-slate-500">
             ${state.currentDay === 1
-              ? 'В День 1 повторений ещё нет — сосредоточься на первых двух вопросах. Завтра здесь появятся вопросы для закрепления.'
-              : 'На этот день срочных повторений нет. Если какой-то вопрос вызывает сомнения, отметь его «Повторить».'}
+              ? 'В День 1 повторений ещё нет — разбери первые две темы и реши к ним практику. Завтра здесь появятся вопросы на закрепление.'
+              : 'На этот день срочных повторений нет. Если какая-то тема вызывает сомнения, отметь её «Повторить».'}
           </div>`;
       } else {
-        srsContainer.innerHTML = srsItems.map(item => renderQuestionCard(item.q, item.reason)).join('');
+        srsContainer.innerHTML = srsItems.map(item => renderTodayCard(item.q, item.reason)).join('');
       }
 
-      // Daily practice checklist
       const pracContainer = document.getElementById('daily-practice-list');
       pracContainer.innerHTML = plan.practice.map((task, idx) => {
         const key = `${state.currentDay}-${idx}`;
         const checked = Boolean(state.practiceDone[key]);
         return `
-          <label class="flex items-start gap-2.5 p-2.5 rounded-xl border ${checked ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'} cursor-pointer transition">
+          <label class="flex items-start gap-2.5 p-2.5 rounded-xl border ${checked ? 'bg-emerald-50 border-emerald-200' : 'bg-white/70 border-slate-200'} cursor-pointer transition">
             <input type="checkbox" data-action="practice" data-key="${key}" ${checked ? 'checked' : ''} class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500" />
             <span class="text-xs leading-relaxed ${checked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">${task}</span>
           </label>`;
       }).join('');
     }
 
-    function renderBank() {
-      const qStr = document.getElementById('bank-search').value.trim().toLowerCase();
-      const modFilter = document.getElementById('bank-module-filter').value;
-      const stFilter = document.getElementById('bank-status-filter').value;
+    function renderTheoryPage() {
+      const qStr = document.getElementById('theory-search').value.trim().toLowerCase();
+      const modFilter = document.getElementById('theory-module-filter').value;
+      const stFilter = document.getElementById('theory-status-filter').value;
 
       const filtered = QUESTIONS.filter(q => {
         if (modFilter !== 'all' && q.module !== modFilter) return false;
         if (stFilter !== 'all' && getStatus(q.id) !== stFilter) return false;
-        if (qStr) {
-          const hay = (`№${q.id} ${q.text} ${q.summary}`).toLowerCase();
-          if (!hay.includes(qStr)) return false;
-        }
+        if (qStr && !(`№${q.id} ${q.text} ${q.summary}`).toLowerCase().includes(qStr)) return false;
         return true;
       });
 
-      document.getElementById('bank-count-label').textContent = `Показано: ${filtered.length} из ${QUESTIONS.length} вопросов`;
-      const container = document.getElementById('bank-list');
-      if (filtered.length === 0) {
-        container.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500">Ничего не найдено по выбранным фильтрам.</div>';
-      } else {
-        container.innerHTML = filtered.map(q => renderQuestionCard(q)).join('');
-      }
+      document.getElementById('theory-count-label').textContent = `Показано: ${filtered.length} из ${QUESTIONS.length} вопросов`;
+      const container = document.getElementById('theory-list');
+      container.innerHTML = filtered.length === 0
+        ? '<div class="glass-card rounded-2xl border p-6 text-center text-sm text-slate-500">Ничего не найдено по выбранным фильтрам.</div>'
+        : filtered.map(q => renderTheoryCard(q)).join('');
+    }
+
+    function renderPracticePage() {
+      const qStr = document.getElementById('practice-search').value.trim().toLowerCase();
+      const modFilter = document.getElementById('practice-module-filter').value;
+      const solvedFilter = document.getElementById('practice-solved-filter').value;
+
+      const filtered = QUESTIONS.filter(q => {
+        const tp = TOPIC_PRACTICE[q.id];
+        const solvedState = state.topicPracticeSolved && state.topicPracticeSolved[q.id];
+        const isSolved = Boolean(solvedState && solvedState.correct);
+        if (modFilter !== 'all' && q.module !== modFilter) return false;
+        if (solvedFilter === 'solved' && !isSolved) return false;
+        if (solvedFilter === 'unsolved' && isSolved) return false;
+        if (qStr && !(`№${q.id} ${q.text} ${tp ? tp.task : ''}`).toLowerCase().includes(qStr)) return false;
+        return true;
+      });
+
+      document.getElementById('practice-count-label').textContent = `Показано: ${filtered.length} из ${QUESTIONS.length} задач`;
+      const container = document.getElementById('practice-list');
+      container.innerHTML = filtered.length === 0
+        ? '<div class="glass-card rounded-2xl border p-6 text-center text-sm text-slate-500">Задач по выбранному фильтру нет.</div>'
+        : filtered.map(q => renderPracticeCard(q)).join('');
     }
 
     function generateTicket() {
@@ -1236,18 +1568,18 @@
       const container = document.getElementById('ticket-container');
 
       container.innerHTML = `
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-200/70">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Билет № ${currentTicket.number}</span>
-            <p class="text-xs text-slate-500">Отмечай пункты, которые смог уверенно ответить без шпаргалки</p>
+            <p class="text-xs text-slate-500">Отмечай пункты, которые смог уверенно решить без шпаргалки</p>
           </div>
           <span class="px-3 py-1 rounded-full text-xs font-bold ${doneCount >= 6 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-700'}">Готово: ${doneCount} / 8</span>
         </div>
         <div class="space-y-3">
           ${currentTicket.items.map((item, idx) => `
-            <div class="p-4 rounded-xl border ${item.done ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/50'}">
-              <div class="flex items-start justify-between gap-3">
-                <div class="space-y-1 flex-1">
+            <div class="p-3.5 sm:p-4 rounded-xl border ${item.done ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-white/70'}">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="space-y-1 flex-1 min-w-0">
                   <div class="flex items-center gap-2">
                     <span class="w-5 h-5 rounded-md bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">${item.num}</span>
                     <span class="text-xs font-semibold text-slate-500">${item.label}</span>
@@ -1261,81 +1593,13 @@
                       <div class="mt-2 p-3 bg-white rounded-xl border border-slate-200 text-xs text-slate-700">${item.q.summary}</div>
                     </details>` : ''}
                 </div>
-                <button type="button" data-action="ticket-check" data-idx="${idx}" class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${item.done ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'}">
+                <button type="button" data-action="ticket-check" data-idx="${idx}" class="self-start shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition ${item.done ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'}">
                   ${item.done ? 'Сдано ✓' : 'Ответил'}
                 </button>
               </div>
             </div>
           `).join('')}
         </div>`;
-    }
-
-    function renderArchitectureAndCharts() {
-      document.getElementById('exam-date-input').value = state.examDate;
-
-      // Roadmap 20-day grid
-      const grid = document.getElementById('roadmap-grid');
-      grid.innerHTML = DAY_PLAN.map(p => {
-        const done = state.completedDays.includes(p.day);
-        const isCurrent = state.currentDay === p.day;
-        const phaseStyle = done
-          ? 'bg-emerald-500 text-white border-emerald-600'
-          : p.phase === 1
-            ? 'bg-indigo-50 text-indigo-900 border-indigo-200 hover:bg-indigo-100'
-            : p.phase === 2
-              ? 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100'
-              : 'bg-purple-50 text-purple-900 border-purple-200 hover:bg-purple-100';
-
-        return `
-          <button type="button" data-action="jump-day" data-day="${p.day}" class="p-2.5 rounded-xl border text-left transition ${phaseStyle} ${isCurrent ? 'ring-2 ring-slate-900 ring-offset-1' : ''}">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold">Д${p.day}</span>
-              ${done ? '<span class="text-[10px]">✓</span>' : ''}
-            </div>
-            <div class="text-[10px] opacity-80 truncate mt-0.5">${p.title}</div>
-          </button>`;
-      }).join('');
-
-      // Module mastery Chart.js
-      const labels = [];
-      const values = [];
-      const colors = [];
-      Object.entries(MODULES).forEach(([key, mod]) => {
-        const qs = QUESTIONS.filter(q => q.module === key);
-        const known = qs.filter(q => getStatus(q.id) === 'known').length;
-        labels.push(mod.name);
-        values.push(Math.round((known / qs.length) * 100));
-        colors.push(mod.color);
-      });
-
-      const ctx = document.getElementById('module-chart').getContext('2d');
-      if (moduleChart) moduleChart.destroy();
-      moduleChart = new Chart(ctx, {
-        type: 'bar',
-        data: {
-          labels,
-          datasets: [{
-            label: 'Выучено (%)',
-            data: values,
-            backgroundColor: colors,
-            borderRadius: 8,
-            barThickness: 22
-          }]
-        },
-        options: {
-          indexAxis: 'y',
-          responsive: true,
-          maintainAspectRatio: false,
-          scales: {
-            x: { min: 0, max: 100, ticks: { callback: v => v + '%' }, grid: { color: '#f1f5f9' } },
-            y: { grid: { display: false }, ticks: { font: { size: 11 } } }
-          },
-          plugins: {
-            legend: { display: false },
-            tooltip: { callbacks: { label: ctx => ` Готовность: ${ctx.raw}%` } }
-          }
-        }
-      });
     }
 
     function switchTab(tab) {
@@ -1345,37 +1609,45 @@
       document.getElementById(`view-${tab}`).classList.remove('hidden');
 
       document.querySelectorAll('.nav-btn').forEach(btn => {
-        if (btn.dataset.nav === tab) {
-          btn.classList.add('tab-active');
-          btn.classList.remove('text-slate-700');
-        } else {
-          btn.classList.remove('tab-active');
-          btn.classList.add('text-slate-700');
-        }
+        if (btn.dataset.nav === tab) btn.classList.add('tab-active');
+        else btn.classList.remove('tab-active');
       });
-      document.getElementById('mobile-nav').classList.add('hidden');
+
+      document.querySelectorAll('.mob-nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tab) btn.classList.add('mobile-tab-active');
+        else btn.classList.remove('mobile-tab-active');
+      });
+
       renderAll();
     }
 
     function renderAll() {
       renderKPIs();
       if (state.activeTab === 'today') renderToday();
-      if (state.activeTab === 'bank') renderBank();
+      if (state.activeTab === 'theory') renderTheoryPage();
+      if (state.activeTab === 'practice') renderPracticePage();
       if (state.activeTab === 'exam') renderTicket();
-      if (state.activeTab === 'arch') renderArchitectureAndCharts();
       if (window.lucide) lucide.createIcons();
     }
 
     // =========================================================================
-    // 6. EVENT LISTENERS (DELEGATED & DIRECT)
+    // 6. EVENT LISTENERS
     // =========================================================================
-    document.querySelectorAll('.nav-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchTab(btn.dataset.nav));
+    document.querySelectorAll('.nav-btn, .mob-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        switchTab(btn.dataset.nav);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
     });
 
-    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
-      document.getElementById('mobile-nav').classList.toggle('hidden');
-    });
+    function toggleBanner() {
+      state.hideCountdownBanner = !state.hideCountdownBanner;
+      saveState();
+      applyBannerVisibility();
+    }
+
+    document.getElementById('hide-banner-btn').addEventListener('click', toggleBanner);
+    document.getElementById('countdown-pill').addEventListener('click', toggleBanner);
 
     document.getElementById('day-select').addEventListener('change', e => {
       state.currentDay = Number(e.target.value);
@@ -1398,37 +1670,70 @@
         showToast(`Отметка с Дня ${state.currentDay} снята`);
       } else {
         state.completedDays.push(state.currentDay);
-        showToast(`День ${state.currentDay} закрыт! Отличная работа.`);
+        showToast(`День ${state.currentDay} закрыт!`);
       }
       saveState();
       renderAll();
     });
 
-    // Global delegated clicks for cards, checkboxes, ticket, roadmap
     document.body.addEventListener('click', e => {
       const btn = e.target.closest('[data-action]');
       if (!btn) return;
       const action = btn.dataset.action;
 
       if (action === 'status') {
-        const qid = Number(btn.dataset.qid);
-        state.statuses[qid] = btn.dataset.val;
+        state.statuses[Number(btn.dataset.qid)] = btn.dataset.val;
         saveState();
         renderAll();
-      } else if (action === 'toggle-summary') {
+      } else if (action === 'toggle-panel') {
         const qid = Number(btn.dataset.qid);
-        if (openSummaries.has(qid)) openSummaries.delete(qid);
-        else openSummaries.add(qid);
+        const panel = btn.dataset.panel;
+        cardPanelMode[qid] = cardPanelMode[qid] === panel ? null : panel;
         renderAll();
+      } else if (action === 'toggle-theory') {
+        const qid = Number(btn.dataset.qid);
+        if (openTheoryIds.has(qid)) openTheoryIds.delete(qid);
+        else openTheoryIds.add(qid);
+        renderAll();
+      } else if (action === 'answer-topic-practice') {
+        const qid = Number(btn.dataset.qid);
+        const optIdx = Number(btn.dataset.opt);
+        const tp = TOPIC_PRACTICE[qid];
+        if (tp) {
+          const isCorrect = optIdx === tp.correct;
+          if (!state.topicPracticeSolved) state.topicPracticeSolved = {};
+          state.topicPracticeSolved[qid] = { selected: optIdx, correct: isCorrect };
+          saveState();
+          renderAll();
+          if (isCorrect) showToast(`Задача по теме №${qid} решена верно!`);
+        }
+      } else if (action === 'go-practice') {
+        const qid = Number(btn.dataset.qid);
+        document.getElementById('practice-search').value = '';
+        document.getElementById('practice-module-filter').value = 'all';
+        document.getElementById('practice-solved-filter').value = 'all';
+        switchTab('practice');
+        setTimeout(() => {
+          const el = document.getElementById(`practice-q-${qid}`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 60);
+      } else if (action === 'go-theory') {
+        const qid = Number(btn.dataset.qid);
+        openTheoryIds.add(qid);
+        document.getElementById('theory-search').value = '';
+        document.getElementById('theory-module-filter').value = 'all';
+        document.getElementById('theory-status-filter').value = 'all';
+        switchTab('theory');
+        setTimeout(() => {
+          const el = document.getElementById(`theory-q-${qid}`);
+          if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 60);
       } else if (action === 'ticket-check') {
         const idx = Number(btn.dataset.idx);
         if (currentTicket && currentTicket.items[idx]) {
           currentTicket.items[idx].done = !currentTicket.items[idx].done;
           renderTicket();
         }
-      } else if (action === 'jump-day') {
-        state.currentDay = Number(btn.dataset.day);
-        switchTab('today');
       }
     });
 
@@ -1442,27 +1747,43 @@
 
     document.body.addEventListener('input', e => {
       if (e.target.matches('[data-action="note"]')) {
-        const qid = Number(e.target.dataset.qid);
-        state.notes[qid] = e.target.value;
+        state.notes[Number(e.target.dataset.qid)] = e.target.value;
         saveState();
       }
     });
 
-    // Bank filters
-    ['bank-search', 'bank-module-filter', 'bank-status-filter'].forEach(id => {
-      document.getElementById(id).addEventListener('input', renderBank);
+    // Theory & Practice page filters
+    ['theory-search', 'theory-module-filter', 'theory-status-filter'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        renderTheoryPage();
+        if (window.lucide) lucide.createIcons();
+      });
     });
 
-    document.getElementById('toggle-all-notes-btn').addEventListener('click', () => {
-      expandedAllBank = !expandedAllBank;
-      if (expandedAllBank) QUESTIONS.forEach(q => openSummaries.add(q.id));
-      else openSummaries.clear();
-      document.getElementById('toggle-all-notes-btn').textContent = expandedAllBank ? 'Свернуть все конспекты' : 'Развернуть все конспекты';
-      renderBank();
+    document.getElementById('toggle-all-theory-btn').addEventListener('click', () => {
+      expandedAllTheory = !expandedAllTheory;
+      if (expandedAllTheory) QUESTIONS.forEach(q => openTheoryIds.add(q.id));
+      else openTheoryIds.clear();
+      document.getElementById('toggle-all-theory-btn').textContent = expandedAllTheory ? 'Свернуть все конспекты' : 'Развернуть все конспекты';
+      renderTheoryPage();
       if (window.lucide) lucide.createIcons();
     });
 
-    // Ticket & Timer
+    ['practice-search', 'practice-module-filter', 'practice-solved-filter'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        renderPracticePage();
+        if (window.lucide) lucide.createIcons();
+      });
+    });
+
+    document.getElementById('reset-practice-btn').addEventListener('click', () => {
+      state.topicPracticeSolved = {};
+      saveState();
+      renderAll();
+      showToast('Ответы по практике сброшены');
+    });
+
+    // Exam Ticket & Timer
     document.getElementById('generate-ticket-btn').addEventListener('click', () => {
       generateTicket();
       showToast('Сгенерирован новый билет!');
@@ -1504,68 +1825,154 @@
       updateTimerDisplay();
     });
 
-    // Exam Date & Export/Import/Reset
-    document.getElementById('exam-date-input').addEventListener('change', e => {
-      if (e.target.value) {
-        state.examDate = e.target.value;
-        saveState();
-        renderKPIs();
-        showToast('Дата зачёта обновлена');
+    // =========================================================================
+    // 7. THREE.JS 3D MATHEMATICAL SCULPTURE BACKGROUND (ALWAYS ON)
+    // =========================================================================
+    let bg3dAnimId = null;
+
+    function init3DBackground() {
+      const canvas = document.getElementById('bg-3d-canvas');
+      if (!canvas || !window.THREE) return;
+
+      let renderer;
+      try {
+        renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      } catch (e) {
+        canvas.style.display = 'none';
+        return;
       }
-    });
 
-    document.getElementById('export-btn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'zachet_11u_progress.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      showToast('Прогресс сохранён в JSON');
-    });
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 100);
+      camera.position.z = window.innerWidth < 640 ? 9.2 : 7.2;
 
-    document.getElementById('import-input').addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        try {
-          const parsed = JSON.parse(reader.result);
-          state = { ...defaultState(), ...parsed };
-          saveState();
-          renderAll();
-          showToast('Прогресс успешно загружен');
-        } catch (err) {
-          showToast('Ошибка: некорректный JSON-файл');
-        }
-      };
-      reader.readAsText(file);
-      e.target.value = '';
-    });
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.setSize(window.innerWidth, window.innerHeight);
 
-    const resetModal = document.getElementById('reset-modal');
-    document.getElementById('reset-modal-open-btn').addEventListener('click', () => {
-      resetModal.classList.remove('hidden');
-      resetModal.classList.add('flex');
-    });
-    document.getElementById('reset-cancel-btn').addEventListener('click', () => {
-      resetModal.classList.add('hidden');
-      resetModal.classList.remove('flex');
-    });
-    document.getElementById('reset-confirm-btn').addEventListener('click', () => {
-      state = defaultState();
-      openSummaries.clear();
-      saveState();
-      resetModal.classList.add('hidden');
-      resetModal.classList.remove('flex');
-      switchTab('today');
-      showToast('Прогресс сброшен');
-    });
+      scene.add(new THREE.AmbientLight(0xffffff, 0.85));
+
+      const dirLight1 = new THREE.DirectionalLight(0x818cf8, 1.35);
+      dirLight1.position.set(5, 6, 5);
+      scene.add(dirLight1);
+
+      const dirLight2 = new THREE.DirectionalLight(0x34d399, 1.0);
+      dirLight2.position.set(-6, -4, 4);
+      scene.add(dirLight2);
+
+      const pointLight = new THREE.PointLight(0xc084fc, 1.1, 20);
+      pointLight.position.set(0, 3, 4);
+      scene.add(pointLight);
+
+      const rootGroup = new THREE.Group();
+      scene.add(rootGroup);
+
+      const knotGeo = new THREE.TorusKnotGeometry(1.55, 0.42, 140, 24);
+      const knotMesh = new THREE.Mesh(
+        knotGeo,
+        new THREE.MeshPhongMaterial({
+          color: 0x6366f1,
+          emissive: 0x312e81,
+          emissiveIntensity: 0.25,
+          specular: 0xe0e7ff,
+          shininess: 95,
+          transparent: true,
+          opacity: 0.28
+        })
+      );
+      knotMesh.position.set(2.1, 0.2, -0.8);
+      rootGroup.add(knotMesh);
+      knotMesh.add(new THREE.Mesh(
+        knotGeo,
+        new THREE.MeshBasicMaterial({ color: 0x4f46e5, wireframe: true, transparent: true, opacity: 0.16 })
+      ));
+
+      const icoGeo = new THREE.IcosahedronGeometry(1.2, 0);
+      const icoMesh = new THREE.Mesh(
+        icoGeo,
+        new THREE.MeshPhongMaterial({
+          color: 0x10b981,
+          emissive: 0x065f46,
+          emissiveIntensity: 0.18,
+          transparent: true,
+          opacity: 0.20,
+          flatShading: true
+        })
+      );
+      icoMesh.position.set(-2.6, -1.1, -1.2);
+      rootGroup.add(icoMesh);
+      icoMesh.add(new THREE.Mesh(
+        icoGeo,
+        new THREE.MeshBasicMaterial({ color: 0x0d9488, wireframe: true, transparent: true, opacity: 0.22 })
+      ));
+
+      const octMesh = new THREE.Mesh(
+        new THREE.OctahedronGeometry(0.65, 0),
+        new THREE.MeshBasicMaterial({ color: 0x8b5cf6, wireframe: true, transparent: true, opacity: 0.26 })
+      );
+      octMesh.position.set(-2.2, 1.8, -1.5);
+      rootGroup.add(octMesh);
+
+      const pCount = 120;
+      const positions = new Float32Array(pCount * 3);
+      for (let i = 0; i < pCount; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 16;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 11;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 6 - 2;
+      }
+      const pGeo = new THREE.BufferGeometry();
+      pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const particles = new THREE.Points(
+        pGeo,
+        new THREE.PointsMaterial({ color: 0x6366f1, size: 0.06, transparent: true, opacity: 0.34 })
+      );
+      rootGroup.add(particles);
+
+      let targetMouseX = 0;
+      let targetMouseY = 0;
+      window.addEventListener('mousemove', e => {
+        targetMouseX = (e.clientX / window.innerWidth - 0.5) * 0.4;
+        targetMouseY = (e.clientY / window.innerHeight - 0.5) * 0.3;
+      });
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.position.z = window.innerWidth < 640 ? 9.2 : 7.2;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      function animate() {
+        bg3dAnimId = requestAnimationFrame(animate);
+        const t = performance.now() * 0.00045;
+
+        knotMesh.rotation.x = t * 0.7;
+        knotMesh.rotation.y = t * 0.95;
+        knotMesh.position.y = 0.2 + Math.sin(t * 2.1) * 0.18;
+
+        icoMesh.rotation.x = -t * 0.6;
+        icoMesh.rotation.y = t * 0.8;
+        icoMesh.position.y = -1.1 + Math.cos(t * 1.8) * 0.22;
+
+        octMesh.rotation.x = t * 1.1;
+        octMesh.rotation.z = t * 0.7;
+
+        particles.rotation.y = t * 0.15;
+
+        rootGroup.rotation.y += (targetMouseX - rootGroup.rotation.y) * 0.04;
+        rootGroup.rotation.x += (targetMouseY - rootGroup.rotation.x) * 0.04;
+
+        renderer.render(scene, camera);
+      }
+
+      if (bg3dAnimId) cancelAnimationFrame(bg3dAnimId);
+      animate();
+    }
 
     // Init
+    applyBannerVisibility();
     startMskCountdown();
     switchTab(state.activeTab || 'today');
+    init3DBackground();
   </script>
 </body>
 </html>
