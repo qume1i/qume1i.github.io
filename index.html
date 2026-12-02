@@ -120,12 +120,18 @@
         <button data-nav="exam" class="nav-btn whitespace-nowrap px-3.5 py-1.5 rounded-xl text-sm font-medium transition text-slate-700 hover:text-slate-900">Билет</button>
       </nav>
 
-      <!-- Live MSK Pill (also toggles banner visibility) -->
-      <button id="countdown-pill" type="button" title="Показать или скрыть большой таймер" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-gradient-to-r from-indigo-50 to-violet-50 hover:from-indigo-100 hover:to-violet-100 text-indigo-700 text-[11px] sm:text-xs font-semibold border border-indigo-200/70 shadow-sm shrink-0 transition">
+      <!-- Right Controls: Sync + Live MSK Pill -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="open-sync-btn" type="button" title="Синхронизация по короткому коду" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/90 hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 text-[11px] sm:text-xs font-semibold border border-slate-200/90 shadow-sm transition">
+          <i data-lucide="smartphone" class="w-3.5 h-3.5 text-indigo-600 shrink-0"></i>
+          <span class="hidden sm:inline">Код</span>
+        </button>
+        <button id="countdown-pill" type="button" title="Показать или скрыть большой таймер" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-gradient-to-r from-indigo-50 to-violet-50 hover:from-indigo-100 hover:to-violet-100 text-indigo-700 text-[11px] sm:text-xs font-semibold border border-indigo-200/70 shadow-sm shrink-0 transition">
         <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
         <span id="countdown-text" class="font-mono whitespace-nowrap">--д --:--:--</span>
         <i id="pill-eye-icon" data-lucide="chevron-up" class="w-3.5 h-3.5 text-indigo-500 shrink-0"></i>
       </button>
+      </div>
     </div>
   </header>
 
@@ -414,6 +420,48 @@
       </button>
     </div>
   </nav>
+
+  <!-- Short-Code Sync Modal -->
+  <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-slate-200 space-y-4 fade-in">
+      <div class="flex items-start justify-between gap-3">
+        <div>
+          <h3 class="text-base sm:text-lg font-bold text-slate-900">Синхронизация по коду</h3>
+          <p class="text-xs text-slate-500 mt-0.5">Перенеси прогресс между телефоном и компом без регистрации</p>
+        </div>
+        <button id="close-sync-btn" type="button" class="p-1.5 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" aria-label="Закрыть">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Export Short Code -->
+      <div class="p-4 rounded-2xl bg-gradient-to-br from-indigo-50 to-slate-50 border border-indigo-100 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-indigo-900">1. Твой код прогресса</span>
+          <span id="sync-code-len" class="text-[11px] font-medium text-indigo-600">5 симв.</span>
+        </div>
+        <div id="sync-code-display" class="font-mono text-lg sm:text-xl font-bold tracking-wider text-slate-900 bg-white rounded-xl border border-indigo-200/80 px-3.5 py-2.5 text-center select-all break-all">-----</div>
+        <button id="copy-sync-code-btn" type="button" class="w-full py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition">
+          <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+          <span>Скопировать код</span>
+        </button>
+      </div>
+
+      <!-- Import Short Code -->
+      <div class="space-y-2">
+        <label for="sync-code-input" class="block text-xs font-bold text-slate-800">2. Ввести код с другого устройства</label>
+        <div class="flex gap-2">
+          <input id="sync-code-input" type="text" autocomplete="off" spellcheck="false" placeholder="Например: 3K9P-7M2X" class="flex-1 min-w-0 font-mono uppercase px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          <button id="apply-sync-code-btn" type="button" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0 transition">Применить</button>
+        </div>
+        <p id="sync-error-msg" class="hidden text-xs text-rose-600 font-medium"></p>
+      </div>
+
+      <p class="text-[11px] text-slate-500 leading-relaxed pt-1 border-t border-slate-100">
+        Регистр и дефисы не важны (буквы I/L/O исключены, чтобы не путать с 1 и 0). Код переносит текущий день, закрытые дни, статусы всех 34 тем и все 102 решённые задачи.
+      </p>
+    </div>
+  </div>
 
   <!-- Toast Container -->
   <div id="toast" class="fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
@@ -2907,6 +2955,205 @@
       timerSeconds = 45 * 60;
       document.getElementById('timer-toggle-btn').textContent = 'Старт';
       updateTimerDisplay();
+    });
+
+    // =========================================================================
+    // 6B. COMPACT HAND-TYPEABLE SYNC CODE (CROCKFORD BASE32 + CHECKSUM)
+    // =========================================================================
+    const SYNC_ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'; // 32 unambiguous chars (no I, L, O, U)
+
+    function encodeSyncCode() {
+      const statusToInt = { new: 0, review: 1, known: 2 };
+      let n = 0n;
+
+      // Pack from high topic (34) down to 1 so untouched later topics stay 0 (short code!)
+      for (let q = 34; q >= 1; q--) {
+        const st = statusToInt[getStatus(q)] || 0;
+        let pracMask = 0;
+        for (let v = 0; v < 3; v++) {
+          if (state.topicPracticeSolved && state.topicPracticeSolved[`${q}-${v}`] && state.topicPracticeSolved[`${q}-${v}`].correct) {
+            pracMask |= (1 << v);
+          }
+        }
+        const topicVal = st * 8 + pracMask; // 0..23
+        if (q <= 20) {
+          const dayDone = state.completedDays.includes(q) ? 1 : 0;
+          n = n * 48n + BigInt(topicVal * 2 + dayDone);
+        } else {
+          n = n * 24n + BigInt(topicVal);
+        }
+      }
+
+      const curDay = Math.min(20, Math.max(1, Number(state.currentDay) || 1));
+      n = n * 20n + BigInt(curDay - 1);
+
+      // Convert BigInt to Base32
+      let chars = '';
+      if (n === 0n) {
+        chars = '0';
+      } else {
+        let tmp = n;
+        while (tmp > 0n) {
+          chars = SYNC_ALPHABET[Number(tmp % 32n)] + chars;
+          tmp = tmp / 32n;
+        }
+      }
+
+      // Append 1-char checksum (weighted mod 32) to catch typing mistakes
+      let sum = 7;
+      for (let i = 0; i < chars.length; i++) {
+        sum = (sum + SYNC_ALPHABET.indexOf(chars[i]) * (i + 3)) % 32;
+      }
+      const full = chars + SYNC_ALPHABET[sum];
+
+      // Format into easy-to-read 4-char blocks: XXXX-XXXX
+      return full.match(/.{1,4}/g).join('-');
+    }
+
+    function decodeSyncCode(rawInput) {
+      const cleaned = rawInput
+        .toUpperCase()
+        .replace(/[\s\-_]+/g, '')
+        .replace(/[IL]/g, '1')
+        .replace(/O/g, '0');
+
+      if (cleaned.length < 2) {
+        throw new Error('Код слишком короткий');
+      }
+
+      const payload = cleaned.slice(0, -1);
+      const checkChar = cleaned.slice(-1);
+
+      let n = 0n;
+      let sum = 7;
+      for (let i = 0; i < payload.length; i++) {
+        const idx = SYNC_ALPHABET.indexOf(payload[i]);
+        if (idx < 0) throw new Error(`Недопустимый символ «${payload[i]}»`);
+        sum = (sum + idx * (i + 3)) % 32;
+        n = n * 32n + BigInt(idx);
+      }
+
+      if (SYNC_ALPHABET[sum] !== checkChar) {
+        throw new Error('Опечатка в коде — проверь символы');
+      }
+
+      const intToStatus = ['new', 'review', 'known'];
+      const newDay = Number(n % 20n) + 1;
+      n = n / 20n;
+
+      const newStatuses = {};
+      const newCompletedDays = [];
+      const newPracticeSolved = {};
+
+      for (let q = 1; q <= 34; q++) {
+        let topicVal = 0;
+        if (q <= 20) {
+          const combined = Number(n % 48n);
+          n = n / 48n;
+          if (combined % 2 === 1) newCompletedDays.push(q);
+          topicVal = Math.floor(combined / 2);
+        } else {
+          topicVal = Number(n % 24n);
+          n = n / 24n;
+        }
+        const stIdx = Math.floor(topicVal / 8);
+        const pracMask = topicVal % 8;
+        if (stIdx > 0) newStatuses[q] = intToStatus[stIdx];
+        for (let v = 0; v < 3; v++) {
+          if (pracMask & (1 << v)) {
+            const tp = TOPIC_PRACTICE[q] && TOPIC_PRACTICE[q][v];
+            newPracticeSolved[`${q}-${v}`] = { selected: tp ? tp.correct : 0, correct: true };
+          }
+        }
+      }
+
+      if (n !== 0n) {
+        throw new Error('Код повреждён или слишком длинный');
+      }
+
+      return {
+        currentDay: newDay,
+        statuses: newStatuses,
+        completedDays: newCompletedDays,
+        topicPracticeSolved: newPracticeSolved
+      };
+    }
+
+    const syncModal = document.getElementById('sync-modal');
+    const syncDisplay = document.getElementById('sync-code-display');
+    const syncLen = document.getElementById('sync-code-len');
+    const syncInput = document.getElementById('sync-code-input');
+    const syncErr = document.getElementById('sync-error-msg');
+
+    function openSyncModal() {
+      const code = encodeSyncCode();
+      const rawLen = code.replace(/-/g, '').length;
+      syncDisplay.textContent = code;
+      syncLen.textContent = `${rawLen} симв.`;
+      syncInput.value = '';
+      syncErr.classList.add('hidden');
+      syncModal.classList.remove('hidden');
+      syncModal.classList.add('flex');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeSyncModal() {
+      syncModal.classList.add('hidden');
+      syncModal.classList.remove('flex');
+    }
+
+    document.getElementById('open-sync-btn').addEventListener('click', openSyncModal);
+    document.getElementById('close-sync-btn').addEventListener('click', closeSyncModal);
+    syncModal.addEventListener('click', e => {
+      if (e.target === syncModal) closeSyncModal();
+    });
+
+    document.getElementById('copy-sync-code-btn').addEventListener('click', () => {
+      const code = syncDisplay.textContent;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(() => showToast('Код скопирован!')).catch(() => fallbackCopy(code));
+      } else {
+        fallbackCopy(code);
+      }
+    });
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Код скопирован!');
+      } catch (e) {
+        showToast('Выдели и скопируй код вручную');
+      }
+      document.body.removeChild(ta);
+    }
+
+    document.getElementById('apply-sync-code-btn').addEventListener('click', () => {
+      const raw = syncInput.value.trim();
+      if (!raw) {
+        syncErr.textContent = 'Введи код с другого устройства';
+        syncErr.classList.remove('hidden');
+        return;
+      }
+      try {
+        const decoded = decodeSyncCode(raw);
+        state.currentDay = decoded.currentDay;
+        state.statuses = decoded.statuses;
+        state.completedDays = decoded.completedDays;
+        state.topicPracticeSolved = decoded.topicPracticeSolved;
+        saveState();
+        closeSyncModal();
+        renderAll();
+        showToast('Прогресс успешно синхронизирован!');
+      } catch (err) {
+        syncErr.textContent = err.message || 'Неверный код';
+        syncErr.classList.remove('hidden');
+      }
     });
 
     // =========================================================================
