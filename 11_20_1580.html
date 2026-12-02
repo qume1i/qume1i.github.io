@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Зачёт по математике 11У — План на 20 дней (Школа № 1580)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f5f7ff;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(16, 185, 129, 0.10) 0px, transparent 45%),
+        radial-gradient(at 80% 100%, rgba(168, 85, 247, 0.08) 0px, transparent 50%);
+      background-attachment: fixed;
+      color: #0f172a;
+    }
+    .math-box {
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+      border-left: 3px solid #6366f1;
+      padding: 0.65rem 0.9rem;
+      border-radius: 0.75rem;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      overflow-x: auto;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+    }
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 2px;
+      font-size: 0.88em;
+      line-height: 1.1;
+    }
+    .frac > span:first-child {
+      border-bottom: 1px solid #334155;
+      padding: 0 3px 1px;
+    }
+    .frac > span:last-child {
+      padding: 1px 3px 0;
+    }
+    .tab-active {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 12px -2px rgba(79, 70, 229, 0.35);
+    }
+    .fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <!-- Top Header -->
+  <header class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 via-violet-600 to-fuchsia-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/20">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-bold text-slate-900 truncate">Зачёт 11У · Математика</h1>
+          <p class="text-xs text-slate-500 truncate">сава сучкаа · Школа № 1580 · 20 дней</p>
+        </div>
+      </div>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-1 bg-slate-100/90 p-1 rounded-2xl border border-slate-200/60" aria-label="Основная навигация">
+        <button data-nav="today" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition text-slate-700 hover:text-slate-900">Сегодня</button>
+        <button data-nav="bank" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition text-slate-700 hover:text-slate-900">34 вопроса</button>
+        <button data-nav="exam" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition text-slate-700 hover:text-slate-900">Билет</button>
+        <button data-nav="arch" class="nav-btn px-3.5 py-1.5 rounded-xl text-sm font-medium transition text-slate-700 hover:text-slate-900">Прогресс и архитектура</button>
+      </nav>
+
+      <!-- Mobile Menu Toggle + Live MSK Countdown Pill -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div id="countdown-pill" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-indigo-50 to-violet-50 text-indigo-700 text-xs font-semibold border border-indigo-200/70 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="countdown-text" class="font-mono">--д --:--:-- МСК</span>
+        </div>
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100" aria-label="Меню">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-nav" class="hidden md:hidden border-t border-slate-100 bg-white px-4 py-2 space-y-1">
+      <button data-nav="today" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700">Сегодня (План на день)</button>
+      <button data-nav="bank" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700">Все 34 вопроса</button>
+      <button data-nav="exam" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700">Симулятор билета</button>
+      <button data-nav="arch" class="nav-btn w-full text-left px-3 py-2 rounded-lg text-sm font-medium text-slate-700">Прогресс и архитектура</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6">
+    <!-- Live MSK Countdown Banner -->
+    <section class="mb-5 rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-violet-950 text-white p-4 sm:p-5 shadow-lg shadow-indigo-950/15 border border-white/10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 text-xs font-semibold text-indigo-200 bg-white/10 px-2.5 py-1 rounded-full">
+            <i data-lucide="radio" class="w-3.5 h-3.5 text-emerald-400"></i>
+            <span>Реальное время · Москва (UTC+3)</span>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-300">
+            Сейчас в Москве: <span id="msk-now-clock" class="font-mono font-semibold text-white">--:--:--</span>
+            · Старт зачёта: <span id="msk-target-label" class="font-semibold text-indigo-200">22.12.2026 в 09:00 МСК</span>
+          </p>
+        </div>
+        <div class="grid grid-cols-4 gap-2 sm:gap-2.5 shrink-0">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl px-3 py-2 text-center min-w-[64px]">
+            <div id="cd-days" class="font-mono text-lg sm:text-xl font-bold leading-none">--</div>
+            <div class="text-[10px] text-indigo-200 mt-1 uppercase tracking-wider">дней</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl px-3 py-2 text-center min-w-[64px]">
+            <div id="cd-hours" class="font-mono text-lg sm:text-xl font-bold leading-none">--</div>
+            <div class="text-[10px] text-indigo-200 mt-1 uppercase tracking-wider">часов</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl px-3 py-2 text-center min-w-[64px]">
+            <div id="cd-mins" class="font-mono text-lg sm:text-xl font-bold leading-none">--</div>
+            <div class="text-[10px] text-indigo-200 mt-1 uppercase tracking-wider">минут</div>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl px-3 py-2 text-center min-w-[64px]">
+            <div id="cd-secs" class="font-mono text-lg sm:text-xl font-bold leading-none text-emerald-300">--</div>
+            <div class="text-[10px] text-indigo-200 mt-1 uppercase tracking-wider">секунд</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-6">
+      <div class="glass-card rounded-2xl border border-slate-200/80 p-4 shadow-sm hover:shadow-md transition">
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+          <span>Выучено вопросов</span>
+          <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-500"></i>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpi-known" class="text-2xl font-bold text-slate-900">0 / 34</span>
+          <span id="kpi-percent" class="text-xs font-semibold text-emerald-600">0%</span>
+        </div>
+        <div class="w-full h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
+          <div id="kpi-bar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl border border-slate-200/80 p-4 shadow-sm hover:shadow-md transition">
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+          <span>На повторении</span>
+          <i data-lucide="refresh-cw" class="w-4 h-4 text-amber-500"></i>
+        </div>
+        <div class="text-2xl font-bold text-slate-900" id="kpi-review">0</div>
+        <p class="text-xs text-slate-500 mt-1">Требуют закрепления</p>
+      </div>
+
+      <div class="glass-card rounded-2xl border border-slate-200/80 p-4 shadow-sm hover:shadow-md transition">
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+          <span>Текущий день плана</span>
+          <i data-lucide="calendar-days" class="w-4 h-4 text-indigo-500"></i>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpi-day" class="text-2xl font-bold text-slate-900">День 1</span>
+          <span class="text-xs text-slate-500">из 20</span>
+        </div>
+        <p id="kpi-phase" class="text-xs text-indigo-600 font-medium mt-1 truncate">Фаза 1: База</p>
+      </div>
+
+      <div class="glass-card rounded-2xl border border-slate-200/80 p-4 shadow-sm hover:shadow-md transition">
+        <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+          <span>Закрыто дней</span>
+          <i data-lucide="flame" class="w-4 h-4 text-orange-500"></i>
+        </div>
+        <div class="flex items-baseline gap-2">
+          <span id="kpi-streak" class="text-2xl font-bold text-slate-900">0</span>
+          <span class="text-xs text-slate-500">дн. выполнено</span>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">Зачёт: <span id="kpi-exam-date" class="font-medium text-slate-700">22.12.2026</span></p>
+      </div>
+    </section>
+
+    <!-- VIEW 1: TODAY -->
+    <section id="view-today" class="view-section space-y-6 fade-in">
+      <!-- Day Selector Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="day-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-700">Фаза 1 · Новая теория</span>
+              <span id="day-date-label" class="text-xs text-slate-500">2 декабря 2026</span>
+            </div>
+            <h2 id="day-title" class="text-lg sm:text-xl font-bold text-slate-900 mt-1">День 1: Производная и её смысл</h2>
+            <p id="day-subtitle" class="text-sm text-slate-600 mt-0.5">Изучи новые вопросы, проговори определения вслух и реши 1 практическую задачу.</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="prev-day-btn" type="button" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 disabled:opacity-40" aria-label="Предыдущий день">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <select id="day-select" class="px-3 py-2 rounded-xl border border-slate-200 text-sm font-medium bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            </select>
+            <button id="next-day-btn" type="button" class="p-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 disabled:opacity-40" aria-label="Следующий день">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+            <button id="complete-day-btn" type="button" class="px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 bg-indigo-600 text-white hover:bg-indigo-700">
+              <i data-lucide="check" class="w-4 h-4"></i>
+              <span id="complete-day-text">Завершить день</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today's New Questions -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+            <i data-lucide="book-open" class="w-4 h-4 text-indigo-600"></i>
+            <span id="today-main-heading">Новые вопросы на сегодня</span>
+          </h3>
+          <span id="today-new-count" class="text-xs font-medium text-slate-500"></span>
+        </div>
+        <div id="today-new-list" class="space-y-3"></div>
+      </div>
+
+      <!-- Spaced Repetition Block -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="repeat" class="w-4 h-4 text-amber-600"></i>
+              <span>Интервальное повторение (SRS)</span>
+            </h3>
+            <span class="text-xs text-slate-500">Кривая Эббингауза: +1, +3, +7 дн.</span>
+          </div>
+          <div id="today-srs-list" class="space-y-3"></div>
+        </div>
+
+        <!-- Daily Practice Checklist -->
+        <div>
+          <h3 class="text-base font-bold text-slate-900 flex items-center gap-2 mb-3">
+            <i data-lucide="pen-tool" class="w-4 h-4 text-emerald-600"></i>
+            <span>Практика из билета</span>
+          </h3>
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+            <p class="text-xs text-slate-500">В реальном билете 5 практических задач (пункты 4–8). Делай минимум по 1–2 задачи каждый день:</p>
+            <div id="daily-practice-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUESTION BANK -->
+    <section id="view-bank" class="view-section hidden space-y-5 fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3">
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="bank-search" type="text" placeholder="Поиск по тексту вопроса или формуле (например: нормаль, конус, компланарность)..." class="w-full pl-10 pr-4 py-2 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <select id="bank-module-filter" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">Все модули (34)</option>
+            <option value="derivative">1. Производная и графики (1–8)</option>
+            <option value="equations">2. Равносильность уравнений (9–17)</option>
+            <option value="solids">3. Тела вращения (18–21)</option>
+            <option value="vectors">4. Векторы в пространстве (22–24)</option>
+            <option value="analytic">5. Аналитическая геометрия (25–34)</option>
+          </select>
+          <select id="bank-status-filter" class="px-3 py-2 rounded-xl border border-slate-200 text-sm bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+            <option value="all">Любой статус</option>
+            <option value="new">Не изучено</option>
+            <option value="review">Нужно повторить</option>
+            <option value="known">Знаю уверенно</option>
+          </select>
+        </div>
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span id="bank-count-label">Показано: 34 из 34 вопросов</span>
+          <button id="toggle-all-notes-btn" type="button" class="text-indigo-600 hover:text-indigo-800 font-medium">Развернуть все конспекты</button>
+        </div>
+      </div>
+
+      <div id="bank-list" class="space-y-3"></div>
+    </section>
+
+    <!-- VIEW 3: EXAM TICKET SIMULATOR -->
+    <section id="view-exam" class="view-section hidden space-y-5 fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">Симулятор зачётного билета (11У)</h2>
+          <p class="text-sm text-slate-600 mt-0.5">Собран строго по «Содержанию билета» из твоего файла: 3 вопроса теории + 5 практических задач.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-2 bg-slate-100 px-3 py-2 rounded-xl">
+            <i data-lucide="timer" class="w-4 h-4 text-slate-600"></i>
+            <span id="exam-timer" class="font-mono text-sm font-bold text-slate-900">45:00</span>
+            <button id="timer-toggle-btn" type="button" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 ml-1">Старт</button>
+            <button id="timer-reset-btn" type="button" class="text-xs text-slate-500 hover:text-slate-700">Сброс</button>
+          </div>
+          <button id="generate-ticket-btn" type="button" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="shuffle" class="w-4 h-4"></i>
+            <span>Новый билет</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="ticket-container" class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-4"></div>
+    </section>
+
+    <!-- VIEW 4: PROGRESS & ARCHITECTURE -->
+    <section id="view-arch" class="view-section hidden space-y-6 fade-in">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Module Mastery Chart -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm">
+          <h3 class="text-base font-bold text-slate-900 mb-1">Готовность по 5 модулям</h3>
+          <p class="text-xs text-slate-500 mb-4">Процент уверенно выученных вопросов в каждом разделе программы</p>
+          <div class="relative h-72">
+            <canvas id="module-chart"></canvas>
+          </div>
+        </div>
+
+        <!-- 20-Day Roadmap Calendar -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">Дорожная карта на 20 дней</h3>
+              <p class="text-xs text-slate-500">Нажми на любой день, чтобы открыть его план</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <label for="exam-date-input" class="text-slate-500">Дата зачёта:</label>
+              <input id="exam-date-input" type="date" class="px-2 py-1 rounded-lg border border-slate-200 text-xs font-medium text-slate-800" />
+            </div>
+          </div>
+          <div id="roadmap-grid" class="grid grid-cols-4 sm:grid-cols-5 gap-2 flex-1"></div>
+          <div class="flex flex-wrap items-center gap-4 text-xs text-slate-500 mt-4 pt-3 border-t border-slate-100">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-indigo-100 border border-indigo-300"></span> Дни 1–14: Теория</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-100 border border-amber-300"></span> Дни 15–18: Слабые места</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500"></span> День закрыт</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Proposed System Architecture -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-semibold uppercase tracking-wider text-indigo-600">Архитектура приложения</span>
+            <h3 class="text-lg font-bold text-slate-900">Как устроен этот сайт и как развернуть его на своём домене</h3>
+          </div>
+          <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 font-medium border border-emerald-200 self-start">Сейчас работает: Local-First SPA</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center gap-2 font-bold text-sm text-slate-900">
+              <span class="w-6 h-6 rounded-lg bg-indigo-600 text-white text-xs flex items-center justify-center">1</span>
+              <span>Слой данных и расписания</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>34 вопроса</strong> разбиты на 5 тематических модулей и разложены по 14 дням (по 2–3 вопроса/день). Дни 15–18 выделены под «хвосты» и практику из билета, а Дни 19–20 — под полные пробные билеты.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center gap-2 font-bold text-sm text-slate-900">
+              <span class="w-6 h-6 rounded-lg bg-amber-500 text-white text-xs flex items-center justify-center">2</span>
+              <span>Движок повторений (SRS)</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Каждый изученный вопрос автоматически попадает в блок повторения через <strong>+1, +3 и +7 дней</strong>. Если нажать «Нужно повторить», вопрос принудительно всплывает в следующем дне.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex items-center gap-2 font-bold text-sm text-slate-900">
+              <span class="w-6 h-6 rounded-lg bg-emerald-600 text-white text-xs flex items-center justify-center">3</span>
+              <span>Хранение и масштабирование</span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Сейчас прогресс и заметки хранятся в <code>localStorage</code> браузера (плюс JSON-бэкап ниже). Для синхронизации между телефоном и ПК достаточно подключить <strong>Supabase</strong> (Auth + PostgreSQL) и <strong>Telegram-бота</strong> для ежедневных пушей.
+            </p>
+          </div>
+        </div>
+
+        <!-- Production Stack Blueprint -->
+        <div class="rounded-xl border border-slate-200 overflow-hidden">
+          <div class="bg-slate-100 px-4 py-2.5 text-xs font-bold text-slate-700 flex items-center justify-between">
+            <span>Рекомендуемый стек для деплоя (если захочешь вынести на хостинг)</span>
+            <span class="text-slate-500 font-normal">Бесплатный tier: Vercel + Supabase</span>
+          </div>
+          <div class="divide-y divide-slate-100 text-xs">
+            <div class="grid grid-cols-1 sm:grid-cols-3 px-4 py-2.5 gap-1">
+              <span class="font-semibold text-slate-800">Frontend</span>
+              <span class="sm:col-span-2 text-slate-600">Next.js (App Router) или Vite + React, Tailwind CSS, KaTeX (для сложных формул), PWA-манифест (чтобы открывать как приложение с экрана телефона).</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 px-4 py-2.5 gap-1">
+              <span class="font-semibold text-slate-800">Backend & БД</span>
+              <span class="sm:col-span-2 text-slate-600">Supabase (PostgreSQL): таблицы <code>questions</code>, <code>user_progress</code> (status, next_review_date, ease_factor), <code>daily_logs</code>, <code>ticket_attempts</code>.</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 px-4 py-2.5 gap-1">
+              <span class="font-semibold text-slate-800">Уведомления</span>
+              <span class="sm:col-span-2 text-slate-600">Cron-задача (GitHub Actions / Supabase Edge Function) в 18:00 шлёт в Telegram список из 2–3 вопросов на сегодня и ссылку на сайт.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Backup / Reset Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="export-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              <span>Экспорт прогресса (JSON)</span>
+            </button>
+            <label class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5 cursor-pointer">
+              <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+              <span>Импорт JSON</span>
+              <input id="import-input" type="file" accept="application/json" class="hidden" />
+            </label>
+          </div>
+          <button id="reset-modal-open-btn" type="button" class="px-3.5 py-2 rounded-xl border border-rose-200 text-rose-600 hover:bg-rose-50 text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            <span>Сбросить прогресс</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Сбросить весь прогресс?</h3>
+          <p class="text-xs text-slate-600 mt-1">Все статусы вопросов, заметки и закрытые дни будут очищены. Это действие нельзя отменить.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button id="reset-cancel-btn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50">Отмена</button>
+        <button id="reset-confirm-btn" type="button" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-semibold hover:bg-rose-700">Да, сбросить</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 text-white text-xs font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE DATA: ALL 34 QUESTIONS + CONSPECTS + 20-DAY SCHEDULE + TICKET
+    // =========================================================================
+    const MODULES = {
+      derivative: { name: 'Производная и графики', color: '#4f46e5', badge: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+      equations:  { name: 'Равносильность уравнений', color: '#0891b2', badge: 'bg-cyan-50 text-cyan-700 border-cyan-200' },
+      solids:     { name: 'Тела вращения', color: '#d97706', badge: 'bg-amber-50 text-amber-700 border-amber-200' },
+      vectors:    { name: 'Векторы в пространстве', color: '#7c3aed', badge: 'bg-violet-50 text-violet-700 border-violet-200' },
+      analytic:   { name: 'Аналитическая геометрия', color: '#059669', badge: 'bg-emerald-50 text-emerald-700 border-emerald-200' }
+    };
+
+    const QUESTIONS = [
+      {
+        id: 1, module: 'derivative', day: 1,
+        text: 'Определение производной функции в точке. Сформулировать правила вычисления производной суммы, произведения, частного функций. Производная сложной функции. Привести примеры.',
+        summary: `
+          <p class="mb-2"><strong>Определение:</strong> Производной функции <em>f(x)</em> в точке <em>x<sub>0</sub></em> называется предел отношения приращения функции к приращению аргумента при Δx → 0 (если он существует):</p>
+          <div class="math-box mb-2">f'(x<sub>0</sub>) = lim<sub>Δx→0</sub> <span class="frac"><span>f(x<sub>0</sub> + Δx) − f(x<sub>0</sub>)</span><span>Δx</span></span></div>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>Сумма:</strong> (u ± v)' = u' ± v'</li>
+            <li><strong>Произведение:</strong> (u · v)' = u'v + uv', (c · u)' = c · u'</li>
+            <li><strong>Частное:</strong> (u / v)' = (u'v − uv') / v² (при v ≠ 0)</li>
+            <li><strong>Сложная функция:</strong> (f(g(x)))' = f'(g(x)) · g'(x)</li>
+            <li><strong>Пример:</strong> (sin(3x²))' = cos(3x²) · 6x</li>
+          </ul>`
+      },
+      {
+        id: 2, module: 'derivative', day: 1,
+        text: 'Геометрический смысл производной. Механический смысл производной. Сформулировать признаки возрастания (убывания) функции. Привести примеры.',
+        summary: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Геометрический смысл:</strong> f'(x<sub>0</sub>) = k = tg α — угловой коэффициент касательной к графику в точке x<sub>0</sub>.</li>
+            <li><strong>Механический смысл:</strong> v(t) = s'(t) — мгновенная скорость прямолинейного движения в момент времени t.</li>
+            <li><strong>Признак возрастания:</strong> если f'(x) &gt; 0 на интервале, то f(x) возрастает на нём.</li>
+            <li><strong>Признак убывания:</strong> если f'(x) &lt; 0 на интервале, то f(x) убывает на нём.</li>
+            <li><strong>Пример:</strong> f(x) = x² − 4x ⇒ f'(x) = 2x − 4 &gt; 0 при x &gt; 2 (возрастает), убывает при x &lt; 2.</li>
+          </ul>`
+      },
+      {
+        id: 3, module: 'derivative', day: 2,
+        text: 'Уравнение касательной к графику функции. Уравнение нормали к графику функции. Привести примеры.',
+        summary: `
+          <div class="math-box mb-2">
+            <strong>Касательная:</strong> y = f(x<sub>0</sub>) + f'(x<sub>0</sub>)(x − x<sub>0</sub>)<br/>
+            <strong>Нормаль</strong> (перпендикулярна касательной, при f'(x<sub>0</sub>) ≠ 0): y = f(x<sub>0</sub>) − <span class="frac"><span>1</span><span>f'(x<sub>0</sub>)</span></span>(x − x<sub>0</sub>)
+          </div>
+          <p>Если f'(x<sub>0</sub>) = 0, то касательная y = f(x<sub>0</sub>), а нормаль x = x<sub>0</sub>. <strong>Пример:</strong> для y = x² в x<sub>0</sub> = 1: y<sub>кас</sub> = 1 + 2(x − 1) = 2x − 1; y<sub>норм</sub> = 1 − 0.5(x − 1).</p>`
+      },
+      {
+        id: 4, module: 'derivative', day: 2,
+        text: 'Сформулировать определение точек максимума (минимума) функции. Сформулировать необходимые условия существования экстремума. Критические точки функции. Привести примеры.',
+        summary: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Точка максимума x<sub>0</sub>:</strong> существует окрестность U(x<sub>0</sub>), в которой для всех x выполняется f(x) ≤ f(x<sub>0</sub>). Для минимума: f(x) ≥ f(x<sub>0</sub>).</li>
+            <li><strong>Необходимое условие (теорема Ферма):</strong> если x<sub>0</sub> — точка экстремума и функция дифференцируема в x<sub>0</sub>, то f'(x<sub>0</sub>) = 0.</li>
+            <li><strong>Критические точки:</strong> внутренние точки области определения, где f'(x) = 0 или f'(x) не существует (например, y = |x| в x = 0).</li>
+          </ul>`
+      },
+      {
+        id: 5, module: 'derivative', day: 3,
+        text: 'Сформулировать определение точек максимума (минимума функции). Сформулировать достаточные условия экстремума функции. Привести примеры.',
+        summary: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>1-е достаточное условие (по знаку f'):</strong> если при переходе через критическую точку x<sub>0</sub> производная меняет знак с «+» на «−», то x<sub>0</sub> — максимум; с «−» на «+» — минимум.</li>
+            <li><strong>2-е достаточное условие (по f''):</strong> если f'(x<sub>0</sub>) = 0 и f''(x<sub>0</sub>) &lt; 0 ⇒ максимум; если f''(x<sub>0</sub>) &gt; 0 ⇒ минимум.</li>
+            <li><strong>Пример:</strong> f(x) = x³ − 3x: f' = 3(x² − 1), f'' = 6x. В x = −1: f'' = −6 &lt; 0 (max); в x = 1: f'' = 6 &gt; 0 (min).</li>
+          </ul>`
+      },
+      {
+        id: 6, module: 'derivative', day: 3,
+        text: 'Определение выпуклости (вогнутости) графика функции. Вторая производная функции, ее геометрический и механический смысл. Сформулировать признаки выпуклости и вогнутости графика функции. Привести примеры.',
+        summary: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Определение:</strong> график выпуклый вниз (вогнутый), если лежит выше любой касательной; выпуклый вверх — ниже любой касательной.</li>
+            <li><strong>Механический смысл f'':</strong> a(t) = v'(t) = s''(t) — мгновенное ускорение.</li>
+            <li><strong>Геометрический смысл f'':</strong> скорость изменения углового коэффициента касательной (характеризует направление выпуклости).</li>
+            <li><strong>Признаки:</strong> f''(x) &gt; 0 ⇒ выпукла вниз (∪); f''(x) &lt; 0 ⇒ выпукла вверх (∩).</li>
+          </ul>`
+      },
+      {
+        id: 7, module: 'derivative', day: 4,
+        text: 'Определение точек перегиба графика функции. Сформулировать необходимое и достаточное условия точки перегиба графика функции. Привести примеры.',
+        summary: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Точка перегиба:</strong> точка графика, разделяющая интервалы выпуклости вверх и выпуклости вниз (в которой существует касательная).</li>
+            <li><strong>Необходимое условие:</strong> в точке перегиба x<sub>0</sub> либо f''(x<sub>0</sub>) = 0, либо f''(x<sub>0</sub>) не существует.</li>
+            <li><strong>Достаточное условие:</strong> при переходе через x<sub>0</sub> вторая производная f''(x) меняет знак.</li>
+            <li><strong>Пример:</strong> y = x³ ⇒ y'' = 6x меняет знак в x = 0 ⇒ (0; 0) — точка перегиба.</li>
+          </ul>`
+      },
+      {
+        id: 8, module: 'derivative', day: 4,
+        text: 'Сформулировать алгоритм исследования и построения графика функции. Привести примеры.',
+        summary: `
+          <ol class="list-decimal pl-5 space-y-1">
+            <li>Область определения D(f) и точки разрыва.</li>
+            <li>Чётность/нечётность, периодичность.</li>
+            <li>Пересечения с осями Ox (нули) и Oy (f(0)), интервалы знакопостоянства.</li>
+            <li>Асимптоты (вертикальные, горизонтальные, наклонные y = kx + b).</li>
+            <li>Первая производная f'(x): интервалы монотонности и экстремумы.</li>
+            <li>Вторая производная f''(x): интервалы выпуклости и точки перегиба.</li>
+            <li>Сводная таблица и построение графика.</li>
+          </ol>`
+      },
+      {
+        id: 9, module: 'equations', day: 5,
+        text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную уравнению √f(x) = √g(x).',
+        summary: `
+          <p class="mb-2"><strong>Равносильные уравнения</strong> на множестве M имеют одинаковые множества корней на M. <strong>Уравнение-следствие</strong>: каждый корень первого уравнения является корнем второго (могут появиться посторонние корни).</p>
+          <div class="math-box">√f(x) = √g(x) ⇔ { f(x) = g(x), f(x) ≥ 0 } &nbsp;(или g(x) ≥ 0 — достаточно одного условия!)</div>`
+      },
+      {
+        id: 10, module: 'equations', day: 5,
+        text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную уравнению √f(x) = g(x).',
+        summary: `
+          <p class="mb-2">Ключевой момент: правая часть должна быть неотрицательной, тогда f(x) = g²(x) автоматически ≥ 0.</p>
+          <div class="math-box">√f(x) = g(x) ⇔ { f(x) = g²(x), g(x) ≥ 0 }</div>`
+      },
+      {
+        id: 11, module: 'equations', day: 5,
+        text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную неравенству √f(x) > √g(x).',
+        summary: `
+          <p class="mb-2">Если g(x) ≥ 0 и f(x) &gt; g(x), то f(x) автоматически &gt; 0.</p>
+          <div class="math-box">√f(x) &gt; √g(x) ⇔ { f(x) &gt; g(x), g(x) ≥ 0 }</div>`
+      },
+      {
+        id: 12, module: 'equations', day: 6,
+        text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную неравенству √f(x) > g(x).',
+        summary: `
+          <p class="mb-2">Разбираем два случая знака правой части g(x) — совокупность двух систем:</p>
+          <div class="math-box">√f(x) &gt; g(x) ⇔ [ { g(x) &lt; 0, f(x) ≥ 0 } &nbsp;ИЛИ&nbsp; { g(x) ≥ 0, f(x) &gt; g²(x) } ]</div>`
+      },
+      {
+        id: 13, module: 'equations', day: 6,
+        text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную неравенству √f(x) < g(x).',
+        summary: `
+          <p class="mb-2">Корень не может быть меньше отрицательного числа или нуля, поэтому g(x) строго &gt; 0:</p>
+          <div class="math-box">√f(x) &lt; g(x) ⇔ { g(x) &gt; 0, f(x) ≥ 0, f(x) &lt; g²(x) }</div>`
+      },
+      {
+        id: 14, module: 'equations', day: 6,
+        text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную уравнению a^(f(x)) = a^(g(x)).',
+        summary: `
+          <p class="mb-2">При постоянном основании a &gt; 0, a ≠ 1 показательная функция монотонна:</p>
+          <div class="math-box">a<sup>f(x)</sup> = a<sup>g(x)</sup> ⇔ f(x) = g(x) &nbsp;(при a &gt; 0, a ≠ 1)</div>
+          <p class="mt-1 text-xs text-slate-600">Если основание зависит от x (a(x) &gt; 0), дополнительно проверяют случай a(x) = 1.</p>`
+      },
+      {
+        id: 15, module: 'equations', day: 7,
+        text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную неравенству a^(f(x)) < a^(g(x)).',
+        summary: `
+          <div class="math-box mb-2">a<sup>f(x)</sup> &lt; a<sup>g(x)</sup> ⇔ [ { a &gt; 1, f(x) &lt; g(x) } &nbsp;ИЛИ&nbsp; { 0 &lt; a &lt; 1, f(x) &gt; g(x) } ]</div>
+          <p class="text-xs text-slate-600">Метод рационализации (при a &gt; 0): (a − 1)(f(x) − g(x)) &lt; 0.</p>`
+      },
+      {
+        id: 16, module: 'equations', day: 7,
+        text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную уравнению log_a f(x) = log_a g(x).',
+        summary: `
+          <p class="mb-2">При a &gt; 0, a ≠ 1 достаточно потребовать положительность одного из выражений:</p>
+          <div class="math-box">log<sub>a</sub> f(x) = log<sub>a</sub> g(x) ⇔ { f(x) = g(x), f(x) &gt; 0 } &nbsp;(или g(x) &gt; 0)</div>`
+      },
+      {
+        id: 17, module: 'equations', day: 7,
+        text: 'Дать определение равносильности уравнений на множестве. Уравнение – следствие на множестве. Выписать систему, равносильную неравенству log_a f(x) > log_a g(x).',
+        summary: `
+          <div class="math-box mb-2">log<sub>a</sub> f(x) &gt; log<sub>a</sub> g(x) ⇔<br/>
+          [ { a &gt; 1, f(x) &gt; g(x), g(x) &gt; 0 } &nbsp;ИЛИ&nbsp; { 0 &lt; a &lt; 1, f(x) &lt; g(x), f(x) &gt; 0 } ]</div>
+          <p class="text-xs text-slate-600">Обрати внимание: ограничиваем &gt; 0 именно меньшее выражение, большее станет &gt; 0 автоматически.</p>`
+      },
+      {
+        id: 18, module: 'solids', day: 8,
+        text: 'Цилиндр: его образующая, высота, радиус. Выписать формулу площади боковой поверхности цилиндра, формулу полной поверхности цилиндра, формулу объема цилиндра.',
+        summary: `
+          <p class="mb-2">В прямом круговом цилиндре образующая l равна высоте h (l = h), R — радиус основания.</p>
+          <div class="math-box">
+            S<sub>бок</sub> = 2πRh<br/>
+            S<sub>полн</sub> = 2πRh + 2πR² = 2πR(R + h)<br/>
+            V = πR²h
+          </div>`
+      },
+      {
+        id: 19, module: 'solids', day: 8,
+        text: 'Конус: его образующая, высота, радиус. Выписать формулу площади боковой поверхности конуса, формулу полной поверхности конуса, формулу объема конуса.',
+        summary: `
+          <p class="mb-2">Связь элементов прямого конуса: l² = R² + h² (l — образующая, h — высота, R — радиус основания).</p>
+          <div class="math-box">
+            S<sub>бок</sub> = πRl<br/>
+            S<sub>полн</sub> = πRl + πR² = πR(R + l)<br/>
+            V = <span class="frac"><span>1</span><span>3</span></span>πR²h
+          </div>`
+      },
+      {
+        id: 20, module: 'solids', day: 9,
+        text: 'Уравнение сферы. Площадь поверхности сферы. Формула объема шара с заданным радиусом.',
+        summary: `
+          <p class="mb-2">Сфера с центром O(x<sub>0</sub>; y<sub>0</sub>; z<sub>0</sub>) и радиусом R:</p>
+          <div class="math-box">
+            (x − x<sub>0</sub>)² + (y − y<sub>0</sub>)² + (z − z<sub>0</sub>)² = R²<br/>
+            S<sub>сферы</sub> = 4πR²<br/>
+            V<sub>шара</sub> = <span class="frac"><span>4</span><span>3</span></span>πR³
+          </div>`
+      },
+      {
+        id: 21, module: 'solids', day: 9,
+        text: 'Усеченный конус: его образующая, высота, радиусы оснований. Формула полной поверхности усеченного конуса. Формула объема усеченного конуса.',
+        summary: `
+          <p class="mb-2">Радиусы оснований R и r, высота h, образующая l = √(h² + (R − r)²).</p>
+          <div class="math-box">
+            S<sub>бок</sub> = π(R + r)l<br/>
+            S<sub>полн</sub> = π(R + r)l + πR² + πr²<br/>
+            V = <span class="frac"><span>1</span><span>3</span></span>πh(R² + Rr + r²)
+          </div>`
+      },
+      {
+        id: 22, module: 'vectors', day: 10,
+        text: 'Формула нахождения координат вектора в пространстве по координатам его начала и конца. Формула нахождения координат произведения вектора на число в пространстве. Скалярное произведение векторов – формула нахождения.',
+        summary: `
+          <div class="math-box">
+            <strong>Вектор по точкам A и B:</strong> AB⃗ = (x<sub>B</sub>−x<sub>A</sub>; y<sub>B</sub>−y<sub>A</sub>; z<sub>B</sub>−z<sub>A</sub>)<br/>
+            <strong>Умножение на число k:</strong> k·a⃗ = (k·a<sub>x</sub>; k·a<sub>y</sub>; k·a<sub>z</sub>)<br/>
+            <strong>Скалярное произведение:</strong> a⃗·b⃗ = |a⃗|·|b⃗|·cos φ = a<sub>x</sub>b<sub>x</sub> + a<sub>y</sub>b<sub>y</sub> + a<sub>z</sub>b<sub>z</sub>
+          </div>`
+      },
+      {
+        id: 23, module: 'vectors', day: 10,
+        text: 'Косинус угла между векторами – формула нахождения. Условие перпендикулярности векторов в пространстве. Условие коллинеарности векторов в пространстве. Привести примеры.',
+        summary: `
+          <div class="math-box mb-2">
+            cos φ = <span class="frac"><span>a<sub>x</sub>b<sub>x</sub> + a<sub>y</sub>b<sub>y</sub> + a<sub>z</sub>b<sub>z</sub></span><span>√(a<sub>x</sub>²+a<sub>y</sub>²+a<sub>z</sub>²) · √(b<sub>x</sub>²+b<sub>y</sub>²+b<sub>z</sub>²)</span></span><br/>
+            <strong>Перпендикулярность (a⃗ ⊥ b⃗):</strong> a<sub>x</sub>b<sub>x</sub> + a<sub>y</sub>b<sub>y</sub> + a<sub>z</sub>b<sub>z</sub> = 0<br/>
+            <strong>Коллинеарность (a⃗ ∥ b⃗):</strong> b⃗ = k·a⃗ ⇔ a<sub>x</sub>/b<sub>x</sub> = a<sub>y</sub>/b<sub>y</sub> = a<sub>z</sub>/b<sub>z</sub>
+          </div>
+          <p class="text-xs text-slate-600">Пример: (1; 2; −1) ⊥ (2; 0; 2), т.к. 2 + 0 − 2 = 0.</p>`
+      },
+      {
+        id: 24, module: 'vectors', day: 10,
+        text: 'Определение компланарности векторов в пространстве. Признак компланарности векторов. Привести примеры.',
+        summary: `
+          <ul class="list-disc pl-5 space-y-1.5">
+            <li><strong>Определение:</strong> векторы называются компланарными, если при откладывании от одной точки они лежат в одной плоскости (или параллельны одной плоскости).</li>
+            <li><strong>Признак:</strong> если вектор c⃗ можно разложить по двум неколлинеарным векторам a⃗ и b⃗ (c⃗ = x·a⃗ + y·b⃗), то a⃗, b⃗, c⃗ компланарны.</li>
+            <li><strong>Координатный критерий:</strong> определитель 3×3 из координат векторов равен 0 (смешанное произведение (a⃗, b⃗, c⃗) = 0).</li>
+          </ul>`
+      },
+      {
+        id: 25, module: 'analytic', day: 11,
+        text: 'Аналитическая геометрия на плоскости. Уравнение прямой с угловым коэффициентом. Вычисление угла между двумя прямыми, условия параллельности и перпендикулярности прямых. Привести примеры.',
+        summary: `
+          <div class="math-box">
+            <strong>Уравнение:</strong> y = kx + b (k = tg α)<br/>
+            <strong>Угол между прямыми:</strong> tg φ = |<span class="frac"><span>k<sub>2</sub> − k<sub>1</sub></span><span>1 + k<sub>1</sub>k<sub>2</sub></span></span>|<br/>
+            <strong>Параллельность:</strong> k<sub>1</sub> = k<sub>2</sub> &nbsp;|&nbsp; <strong>Перпендикулярность:</strong> k<sub>1</sub> · k<sub>2</sub> = −1
+          </div>`
+      },
+      {
+        id: 26, module: 'analytic', day: 11,
+        text: 'Аналитическая геометрия на плоскости. Общее уравнение прямой. Условия параллельности и перпендикулярности прямых, заданных в общем виде. Привести примеры.',
+        summary: `
+          <div class="math-box">
+            <strong>Общее уравнение:</strong> Ax + By + C = 0, нормальный вектор n⃗ = (A; B)<br/>
+            <strong>Параллельность:</strong> A<sub>1</sub>/A<sub>2</sub> = B<sub>1</sub>/B<sub>2</sub> (или A<sub>1</sub>B<sub>2</sub> − A<sub>2</sub>B<sub>1</sub> = 0)<br/>
+            <strong>Перпендикулярность:</strong> A<sub>1</sub>A<sub>2</sub> + B<sub>1</sub>B<sub>2</sub> = 0
+          </div>`
+      },
+      {
+        id: 27, module: 'analytic', day: 11,
+        text: 'Аналитическая геометрия на плоскости. Уравнение прямой «в отрезках». Уравнение прямой, проходящей через две данные точки. Привести примеры.',
+        summary: `
+          <div class="math-box">
+            <strong>В отрезках:</strong> <span class="frac"><span>x</span><span>a</span></span> + <span class="frac"><span>y</span><span>b</span></span> = 1 (отсекает отрезки a на Ox и b на Oy)<br/>
+            <strong>Через две точки M<sub>1</sub>(x<sub>1</sub>; y<sub>1</sub>) и M<sub>2</sub>(x<sub>2</sub>; y<sub>2</sub>):</strong> <span class="frac"><span>x − x<sub>1</sub></span><span>x<sub>2</sub> − x<sub>1</sub></span></span> = <span class="frac"><span>y − y<sub>1</sub></span><span>y<sub>2</sub> − y<sub>1</sub></span></span>
+          </div>`
+      },
+      {
+        id: 28, module: 'analytic', day: 12,
+        text: 'Аналитическая геометрия на плоскости. Нормальное уравнение прямой. Расстояние от точки до прямой. Привести примеры.',
+        summary: `
+          <div class="math-box mb-2">
+            <strong>Нормальное уравнение:</strong> x·cos α + y·sin α − p = 0 (p ≥ 0 — расстояние от O(0;0) до прямой)<br/>
+            <strong>Нормирующий множитель:</strong> μ = ±1 / √(A² + B²) (знак противоположен знаку C)<br/>
+            <strong>Расстояние от M<sub>0</sub>(x<sub>0</sub>; y<sub>0</sub>):</strong> d = <span class="frac"><span>|Ax<sub>0</sub> + By<sub>0</sub> + C|</span><span>√(A² + B²)</span></span>
+          </div>`
+      },
+      {
+        id: 29, module: 'analytic', day: 12,
+        text: 'Аналитическая геометрия в пространстве. Нормальное уравнение плоскости. Вывод формулы для расстояния от точки до плоскости. Привести примеры.',
+        summary: `
+          <div class="math-box mb-2">
+            <strong>Нормальное уравнение:</strong> x·cos α + y·cos β + z·cos γ − p = 0 (p ≥ 0)<br/>
+            <strong>Расстояние от M<sub>0</sub>(x<sub>0</sub>; y<sub>0</sub>; z<sub>0</sub>):</strong> d = <span class="frac"><span>|Ax<sub>0</sub> + By<sub>0</sub> + Cz<sub>0</sub> + D|</span><span>√(A² + B² + C²)</span></span>
+          </div>
+          <p class="text-xs text-slate-600"><strong>Идея вывода:</strong> берём точку M<sub>1</sub> на плоскости, проецируем вектор M<sub>1</sub>M<sub>0</sub> на единичный вектор нормали n⃗/|n⃗| и используем Ax<sub>1</sub>+By<sub>1</sub>+Cz<sub>1</sub> = −D.</p>`
+      },
+      {
+        id: 30, module: 'analytic', day: 13,
+        text: 'Аналитическая геометрия в пространстве. Общее уравнение плоскости. Взаимное расположение плоскостей. Вычисление угла между плоскостями. Условие параллельности и перпендикулярности плоскостей. Привести примеры.',
+        summary: `
+          <div class="math-box">
+            <strong>Общее уравнение:</strong> Ax + By + Cz + D = 0, нормаль n⃗ = (A; B; C)<br/>
+            <strong>Угол:</strong> cos φ = |n⃗<sub>1</sub>·n⃗<sub>2</sub>| / (|n⃗<sub>1</sub>|·|n⃗<sub>2</sub>|)<br/>
+            <strong>Параллельны:</strong> A<sub>1</sub>/A<sub>2</sub> = B<sub>1</sub>/B<sub>2</sub> = C<sub>1</sub>/C<sub>2</sub> (≠ D<sub>1</sub>/D<sub>2</sub>; если =, то совпадают)<br/>
+            <strong>Перпендикулярны:</strong> A<sub>1</sub>A<sub>2</sub> + B<sub>1</sub>B<sub>2</sub> + C<sub>1</sub>C<sub>2</sub> = 0
+          </div>`
+      },
+      {
+        id: 31, module: 'analytic', day: 13,
+        text: 'Аналитическая геометрия в пространстве. Уравнение плоскости в отрезках. Уравнение плоскости, проходящей через три заданные точки. Привести примеры.',
+        summary: `
+          <div class="math-box mb-2">
+            <strong>В отрезках:</strong> <span class="frac"><span>x</span><span>a</span></span> + <span class="frac"><span>y</span><span>b</span></span> + <span class="frac"><span>z</span><span>c</span></span> = 1<br/>
+            <strong>Через 3 точки M<sub>1</sub>, M<sub>2</sub>, M<sub>3</sub>:</strong> условие компланарности векторов M<sub>1</sub>M, M<sub>1</sub>M<sub>2</sub>, M<sub>1</sub>M<sub>3</sub>:<br/>
+            det [ (x−x<sub>1</sub>, y−y<sub>1</sub>, z−z<sub>1</sub>); (x<sub>2</sub>−x<sub>1</sub>, y<sub>2</sub>−y<sub>1</sub>, z<sub>2</sub>−z<sub>1</sub>); (x<sub>3</sub>−x<sub>1</sub>, y<sub>3</sub>−y<sub>1</sub>, z<sub>3</sub>−z<sub>1</sub>) ] = 0
+          </div>`
+      },
+      {
+        id: 32, module: 'analytic', day: 14,
+        text: 'Аналитическая геометрия в пространстве. Уравнения прямой в пространстве. Различные виды уравнений прямой в пространстве (векторное, параметрическое, каноническое, как пересечение двух плоскостей). Привести примеры.',
+        summary: `
+          <p class="mb-1.5">Точка M<sub>0</sub>(x<sub>0</sub>; y<sub>0</sub>; z<sub>0</sub>) и направляющий вектор s⃗ = (m; n; p):</p>
+          <div class="math-box">
+            <strong>Векторное:</strong> r⃗ = r⃗<sub>0</sub> + t·s⃗<br/>
+            <strong>Параметрическое:</strong> x = x<sub>0</sub>+mt, y = y<sub>0</sub>+nt, z = z<sub>0</sub>+pt<br/>
+            <strong>Каноническое:</strong> (x−x<sub>0</sub>)/m = (y−y<sub>0</sub>)/n = (z−z<sub>0</sub>)/p<br/>
+            <strong>Пересечение плоскостей:</strong> { A<sub>1</sub>x+B<sub>1</sub>y+C<sub>1</sub>z+D<sub>1</sub>=0, A<sub>2</sub>x+B<sub>2</sub>y+C<sub>2</sub>z+D<sub>2</sub>=0 }
+          </div>`
+      },
+      {
+        id: 33, module: 'analytic', day: 14,
+        text: 'Аналитическая геометрия в пространстве. Уравнение прямой, проходящей через две данные точки. Взаимное расположение прямых в пространстве. Вычисление угла между двумя прямыми в пространстве. Условия параллельности и перпендикулярности прямых в пространстве. Вычисление расстояния от данной точки до данной прямой в пространстве. Привести примеры.',
+        summary: `
+          <div class="math-box">
+            <strong>Через 2 точки:</strong> (x−x<sub>1</sub>)/(x<sub>2</sub>−x<sub>1</sub>) = (y−y<sub>1</sub>)/(y<sub>2</sub>−y<sub>1</sub>) = (z−z<sub>1</sub>)/(z<sub>2</sub>−z<sub>1</sub>)<br/>
+            <strong>Угол:</strong> cos φ = |s⃗<sub>1</sub>·s⃗<sub>2</sub>| / (|s⃗<sub>1</sub>|·|s⃗<sub>2</sub>|)<br/>
+            <strong>∥:</strong> s⃗<sub>1</sub> ∥ s⃗<sub>2</sub> &nbsp;|&nbsp; <strong>⊥:</strong> s⃗<sub>1</sub>·s⃗<sub>2</sub> = 0 &nbsp;|&nbsp; <strong>Скрещиваются:</strong> (M<sub>1</sub>M<sub>2</sub>, s⃗<sub>1</sub>, s⃗<sub>2</sub>) ≠ 0<br/>
+            <strong>Расстояние от M<sub>0</sub> до прямой (через M<sub>1</sub>, s⃗):</strong> d = |M<sub>1</sub>M<sub>0</sub> × s⃗| / |s⃗|
+          </div>`
+      },
+      {
+        id: 34, module: 'analytic', day: 14,
+        text: 'Аналитическая геометрия. Взаимное расположение прямой и плоскости в пространстве. Вычисление угла между прямой и плоскостью. Условия параллельности и перпендикулярности прямой и плоскости. Привести примеры.',
+        summary: `
+          <p class="mb-1.5">Прямая с направляющим вектором s⃗ = (m; n; p) и плоскость с нормалью n⃗ = (A; B; C):</p>
+          <div class="math-box">
+            <strong>Угол между прямой и плоскостью:</strong> sin φ = <span class="frac"><span>|Am + Bn + Cp|</span><span>√(A²+B²+C²) · √(m²+n²+p²)</span></span><br/>
+            <strong>Параллельность (прямая ∥ плоскости):</strong> s⃗ ⊥ n⃗ ⇔ Am + Bn + Cp = 0<br/>
+            <strong>Перпендикулярность (прямая ⊥ плоскости):</strong> s⃗ ∥ n⃗ ⇔ A/m = B/n = C/p
+          </div>`
+      }
+    ];
+
+    const DAY_PLAN = [
+      { day: 1, phase: 1, title: 'Производная и её смыслы', subtitle: 'Фундамент матанализа: определение, правила, геометрический и механический смысл.', practice: ['Найти производную сложной функции (3 примера)', 'Решить 1 задачу на физический смысл производной'] },
+      { day: 2, phase: 1, title: 'Касательная, нормаль и экстремумы', subtitle: 'Уравнения касательной/нормали и теорема Ферма.', practice: ['Составить уравнение касательной и нормали к параболе', '1 базовая задача по теории вероятностей'] },
+      { day: 3, phase: 1, title: 'Достаточные условия и выпуклость', subtitle: 'Связь первой и второй производной с формой графика.', practice: ['Найти экстремумы кубической функции через f\' и f\'\'', '1 задача на условную вероятность / дерево'] },
+      { day: 4, phase: 1, title: 'Перегибы и полное исследование', subtitle: 'Завершаем модуль «Производная»: точки перегиба и 7-шаговый алгоритм.', practice: ['Полностью исследовать 1 рациональную функцию', 'Повторить формулы производных элементарных функций'] },
+      { day: 5, phase: 1, title: 'Равносильность и корни (ч. 1)', subtitle: 'Учимся писать строгие равносильные системы без потери ОДЗ.', practice: ['Решить 2 иррациональных уравнения типа √f = √g и √f = g', '1 задача на доказательство по планиметрии (окружность)'] },
+      { day: 6, phase: 1, title: 'Иррациональные и показательные', subtitle: 'Неравенства с корнями (два случая знака!) и показательные уравнения.', practice: ['Решить 2 неравенства: √f > g и √f < g', '1 задача по теории вероятностей (формула Бернулли / комбинаторика)'] },
+      { day: 7, phase: 1, title: 'Показательные и логарифмические', subtitle: 'Закрываем блок равносильности: основания a > 1 и 0 < a < 1.', practice: ['Решить 1 показательное и 2 логарифмических неравенства', 'Проверить все 9 систем (вопросы 9–17) по памяти'] },
+      { day: 8, phase: 1, title: 'Тела вращения: цилиндр и конус', subtitle: 'Формулы площадей и объёмов + связь образующей, радиуса и высоты.', practice: ['1 задача на сечение цилиндра / конуса', '1 задача на приложение производной (оптимизация объема)'] },
+      { day: 9, phase: 1, title: 'Сфера, шар и усечённый конус', subtitle: 'Уравнение сферы в координатах и формулы усечённого конуса.', practice: ['1 стереометрическая задача со сферой', '1 задача на доказательство по планиметрии (подобие)'] },
+      { day: 10, phase: 1, title: 'Векторы в пространстве', subtitle: 'Координаты, скалярное произведение, перпендикулярность и компланарность.', practice: ['Проверить компланарность 3 векторов через определитель', 'Найти угол между диагоналями куба векторным методом'] },
+      { day: 11, phase: 1, title: 'Аналитическая геометрия на плоскости (ч. 1)', subtitle: 'Прямая с угловым коэффициентом, общее уравнение, в отрезках и через 2 точки.', practice: ['Написать 4 вида уравнения одной и той же прямой', 'Найти угол между двумя прямыми на плоскости'] },
+      { day: 12, phase: 1, title: 'Нормальные уравнения и расстояния', subtitle: 'Нормальное уравнение прямой и плоскости + вывод формулы расстояния.', practice: ['Вывести формулу расстояния от точки до плоскости на чистом листе', 'Решить 1 задачу на расстояние от точки до плоскости'] },
+      { day: 13, phase: 1, title: 'Плоскости в пространстве', subtitle: 'Общее уравнение, углы, параллельность/перпендикулярность и плоскость по 3 точкам.', practice: ['Составить уравнение плоскости по 3 точкам', '1 логарифмическое неравенство из практики билета'] },
+      { day: 14, phase: 1, title: 'Прямая в пространстве и плоскость', subtitle: 'Финальный день новой теории: все виды уравнений прямой и углы с плоскостью.', practice: ['Перевести прямую из пересечения плоскостей в канонический вид', 'Найти угол между прямой и плоскостью'] },
+      { day: 15, phase: 2, title: 'Закрытие пробелов: Производная + Уравнения', subtitle: 'Повторяем все сложные вопросы из модулей 1 и 2, добиваем до статуса «Знаю».', practice: ['Решить 2 задачи на приложение производной (№4 билета)', 'Решить 2 неравенства (№6 билета)'] },
+      { day: 16, phase: 2, title: 'Закрытие пробелов: Стереометрия + Векторы', subtitle: 'Прогон формул тел вращения и векторных критериев.', practice: ['Решить 2 задачи по стереометрии (№8 билета)', '1 задача по теории вероятностей (№5 билета)'] },
+      { day: 17, phase: 2, title: 'Закрытие пробелов: Аналитическая геометрия', subtitle: 'Самый объёмный блок (вопросы 25–34): сверяем все формулы углов и расстояний.', practice: ['Выписать на лист все 10 формул аналитической геометрии по памяти', '1 задача на доказательство по планиметрии (№7 билета)'] },
+      { day: 18, phase: 2, title: 'Интенсив по практической части билета', subtitle: 'Отрабатываем все 5 типов задач (пункты 4–8 билета) без подглядывания.', practice: ['Решить полный практический блок (задачи №4, 5, 6, 7, 8)', 'Проверить слабые вопросы со статусом «Повторить»'] },
+      { day: 19, phase: 3, title: 'Генеральная репетиция №1', subtitle: 'Перейди во вкладку «Билет», запусти таймер 45 минут и прорешай 2 случайных билета.', practice: ['Пройти 2 полных билета в Симуляторе на время', 'Разобрать ошибки в теории и практике'] },
+      { day: 20, phase: 3, title: 'Финальный прогон перед зачётом', subtitle: 'Лёгкое повторение формул, 1 контрольный билет и полноценный отдых перед зачётом.', practice: ['Быстрый прогон всех 34 вопросов (проверка формул)', 'Выспаться перед зачётом!'] }
+    ];
+
+    const PRACTICE_BANK = {
+      4: [
+        'Найдите наибольшее и наименьшее значения функции f(x) = x³ − 3x² − 9x + 5 на отрезке [−2; 4].',
+        'Составьте уравнения касательной и нормали к графику функции y = x² − 4x + 3 в точке x₀ = 3.',
+        'Найдите промежутки выпуклости и точки перегиба функции f(x) = x⁴ − 6x² + 2.'
+      ],
+      5: [
+        'В урне 5 белых и 7 чёрных шаров. Наудачу вынимают 3 шара. Найдите вероятность того, что среди них ровно 2 белых.',
+        'Два стрелка независимо стреляют по мишени с вероятностями попадания 0,7 и 0,8. Найдите вероятность того, что мишень будет поражена хотя бы один раз.',
+        'На фабрике 60% изделий производит 1-й станок (брак 2%) и 40% — 2-й станок (брак 5%). Найти вероятность, что случайно выбранное изделие бракованное.'
+      ],
+      6: [
+        'Решите неравенство: √(2x + 3) > x.',
+        'Решите неравенство: log_{0.5}(x² − 5x + 6) ≥ −1.',
+        'Решите неравенство: 4ˣ − 3·2ˣ⁺¹ + 8 < 0.'
+      ],
+      7: [
+        'В треугольнике ABC проведены высоты AA₁ и CC₁. Докажите, что треугольники A₁BC₁ и ABC подобны.',
+        'Окружность касается сторон угла с вершиной A в точках B и C. Докажите, что прямая AO делит отрезок BC пополам и перпендикулярна ему.',
+        'В трапеции ABCD (AD ∥ BC) диагонали пересекаются в точке O. Докажите, что площади треугольников ABO и CDO равны.'
+      ],
+      8: [
+        'Даны точки A(1; 0; 2), B(3; −1; 1), C(0; 2; 4). Составьте уравнение плоскости ABC и найдите расстояние от начала координат до этой плоскости.',
+        'Образующая конуса равна 10 см и наклонена к плоскости основания под углом 60°. Найдите полную поверхность и объём конуса.',
+        'Найдите угол между прямой (x−1)/2 = (y+2)/(−1) = z/2 и плоскостью x + 2y − 2z + 5 = 0.'
+      ]
+    };
+
+    // =========================================================================
+    // 2. STATE MANAGEMENT (LOCALSTORAGE SAFE)
+    // =========================================================================
+    const STORAGE_KEY = 'zachet_11u_2026_state_v1';
+
+    function defaultState() {
+      return {
+        currentDay: 1,
+        examDate: '2026-12-22',
+        statuses: {},      // { [qId]: 'new' | 'review' | 'known' }
+        notes: {},         // { [qId]: string }
+        completedDays: [], // number[]
+        practiceDone: {},  // { "day-idx": boolean }
+        activeTab: 'today'
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return { ...defaultState(), ...parsed };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors in restricted environments
+      }
+    }
+
+    let state = loadState();
+    let expandedAllBank = false;
+    let openSummaries = new Set();
+    let moduleChart = null;
+    let timerSeconds = 45 * 60;
+    let timerInterval = null;
+    let mskCountdownInterval = null;
+    let currentTicket = null;
+
+    // =========================================================================
+    // 3. HELPERS
+    // =========================================================================
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function getStatus(id) {
+      return state.statuses[id] || 'new';
+    }
+
+    function formatRuDate(dateObj) {
+      return dateObj.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function getDayDate(dayNum) {
+      const exam = new Date(state.examDate + 'T12:00:00');
+      if (isNaN(exam.getTime())) return new Date(2026, 11, 2 + (dayNum - 1));
+      const d = new Date(exam);
+      d.setDate(exam.getDate() - (21 - dayNum));
+      return d;
+    }
+
+    function getMskExamTimestamp() {
+      const target = new Date(state.examDate + 'T09:00:00+03:00');
+      if (isNaN(target.getTime())) return new Date('2026-12-22T09:00:00+03:00').getTime();
+      return target.getTime();
+    }
+
+    function updateMskCountdown() {
+      const nowMs = Date.now();
+      const targetMs = getMskExamTimestamp();
+      const diffMs = Math.max(0, targetMs - nowMs);
+
+      const days = Math.floor(diffMs / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diffMs / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diffMs / (1000 * 60)) % 60);
+      const secs = Math.floor((diffMs / 1000) % 60);
+
+      const pad = n => String(n).padStart(2, '0');
+
+      const dEl = document.getElementById('cd-days');
+      const hEl = document.getElementById('cd-hours');
+      const mEl = document.getElementById('cd-mins');
+      const sEl = document.getElementById('cd-secs');
+      const pillEl = document.getElementById('countdown-text');
+      const nowEl = document.getElementById('msk-now-clock');
+      const targetEl = document.getElementById('msk-target-label');
+
+      if (dEl) dEl.textContent = String(days);
+      if (hEl) hEl.textContent = pad(hours);
+      if (mEl) mEl.textContent = pad(mins);
+      if (sEl) sEl.textContent = pad(secs);
+
+      if (pillEl) {
+        pillEl.textContent = diffMs === 0
+          ? 'Зачёт начался! (МСК)'
+          : `${days}д ${pad(hours)}:${pad(mins)}:${pad(secs)} МСК`;
+      }
+
+      if (nowEl) {
+        try {
+          nowEl.textContent = new Intl.DateTimeFormat('ru-RU', {
+            timeZone: 'Europe/Moscow',
+            day: '2-digit', month: '2-digit', year: 'numeric',
+            hour: '2-digit', minute: '2-digit', second: '2-digit'
+          }).format(new Date(nowMs));
+        } catch (e) {
+          const mskDate = new Date(nowMs + 3 * 3600 * 1000);
+          nowEl.textContent = `${pad(mskDate.getUTCHours())}:${pad(mskDate.getUTCMinutes())}:${pad(mskDate.getUTCSeconds())} МСК`;
+        }
+      }
+
+      if (targetEl) {
+        const examObj = new Date(state.examDate + 'T09:00:00+03:00');
+        const dateStr = isNaN(examObj.getTime()) ? state.examDate : examObj.toLocaleDateString('ru-RU', { timeZone: 'Europe/Moscow' });
+        targetEl.textContent = `${dateStr} в 09:00 МСК`;
+      }
+    }
+
+    function startMskCountdown() {
+      if (mskCountdownInterval) clearInterval(mskCountdownInterval);
+      updateMskCountdown();
+      mskCountdownInterval = setInterval(updateMskCountdown, 1000);
+    }
+
+    function getSrsQuestionsForDay(dayNum) {
+      // Spaced repetition intervals: +1, +3, +7 days from when a question was introduced
+      const intervals = [1, 3, 7];
+      const due = new Map();
+      QUESTIONS.forEach(q => {
+        if (q.day < dayNum) {
+          const delta = dayNum - q.day;
+          const st = getStatus(q.id);
+          if (st === 'review') {
+            due.set(q.id, { q, reason: 'Отмечено «Повторить»' });
+          } else if (intervals.includes(delta) && st !== 'known') {
+            due.set(q.id, { q, reason: `Интервал +${delta} дн.` });
+          } else if (intervals.includes(delta) && delta === 7) {
+            due.set(q.id, { q, reason: 'Контроль через +7 дн.' });
+          }
+        }
+      });
+      return Array.from(due.values()).slice(0, 6);
+    }
+
+    function getMainQuestionsForDay(dayNum) {
+      if (dayNum <= 14) {
+        return QUESTIONS.filter(q => q.day === dayNum);
+      }
+      if (dayNum === 15) return QUESTIONS.filter(q => (q.module === 'derivative' || q.module === 'equations') && getStatus(q.id) !== 'known');
+      if (dayNum === 16) return QUESTIONS.filter(q => (q.module === 'solids' || q.module === 'vectors') && getStatus(q.id) !== 'known');
+      if (dayNum === 17) return QUESTIONS.filter(q => q.module === 'analytic' && getStatus(q.id) !== 'known');
+      return QUESTIONS.filter(q => getStatus(q.id) !== 'known').slice(0, 6);
+    }
+
+    // =========================================================================
+    // 4. RENDER QUESTION CARD
+    // =========================================================================
+    function renderQuestionCard(q, extraBadge = '') {
+      const st = getStatus(q.id);
+      const mod = MODULES[q.module];
+      const isOpen = openSummaries.has(q.id);
+      const note = state.notes[q.id] || '';
+
+      const statusStyles = {
+        new:    'border-slate-200',
+        review: 'border-amber-300 bg-amber-50/30',
+        known:  'border-emerald-300 bg-emerald-50/30'
+      };
+
+      return `
+        <article class="glass-card rounded-2xl border ${statusStyles[st]} p-4 sm:p-5 shadow-sm hover:shadow-md transition" data-qid="${q.id}">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center justify-center px-2 py-0.5 rounded-lg bg-slate-900 text-white text-xs font-bold">№ ${q.id}</span>
+              <span class="text-xs font-medium px-2 py-0.5 rounded-lg border ${mod.badge}">${mod.name}</span>
+              <span class="text-xs text-slate-400">День ${q.day}</span>
+              ${extraBadge ? `<span class="text-xs font-medium px-2 py-0.5 rounded-lg bg-amber-100 text-amber-800">${extraBadge}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" data-action="status" data-qid="${q.id}" data-val="new" class="px-2 py-1 rounded-lg text-xs font-medium transition ${st === 'new' ? 'bg-slate-800 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">Не знаю</button>
+              <button type="button" data-action="status" data-qid="${q.id}" data-val="review" class="px-2 py-1 rounded-lg text-xs font-medium transition ${st === 'review' ? 'bg-amber-500 text-white' : 'bg-amber-50 text-amber-700 hover:bg-amber-100'}">Повторить</button>
+              <button type="button" data-action="status" data-qid="${q.id}" data-val="known" class="px-2 py-1 rounded-lg text-xs font-medium transition ${st === 'known' ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'}">Знаю</button>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-[15px] font-medium text-slate-900 leading-relaxed mb-3">${q.text}</p>
+
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" data-action="toggle-summary" data-qid="${q.id}" class="text-xs font-semibold text-indigo-600 hover:text-indigo-800 inline-flex items-center gap-1">
+              <i data-lucide="${isOpen ? 'eye-off' : 'eye'}" class="w-3.5 h-3.5"></i>
+              <span>${isOpen ? 'Скрыть конспект и формулы' : 'Проверить себя (показать конспект)'}</span>
+            </button>
+            ${note ? '<span class="text-[11px] text-slate-400">Есть заметка</span>' : ''}
+          </div>
+
+          <div class="${isOpen ? 'block' : 'hidden'} mt-3 pt-3 border-t border-slate-100 space-y-3 text-sm text-slate-700">
+            <div>${q.summary}</div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-500 mb-1">Личная заметка / пример:</label>
+              <textarea data-action="note" data-qid="${q.id}" rows="2" placeholder="Запиши свой пример или подсказку, чтобы не забыть на зачёте..." class="w-full rounded-xl border border-slate-200 p-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500">${note.replace(/</g, '&lt;')}</textarea>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    // =========================================================================
+    // 5. RENDER VIEWS
+    // =========================================================================
+    function renderKPIs() {
+      const knownCount = QUESTIONS.filter(q => getStatus(q.id) === 'known').length;
+      const reviewCount = QUESTIONS.filter(q => getStatus(q.id) === 'review').length;
+      const pct = Math.round((knownCount / QUESTIONS.length) * 100);
+      const plan = DAY_PLAN[state.currentDay - 1];
+
+      document.getElementById('kpi-known').textContent = `${knownCount} / ${QUESTIONS.length}`;
+      document.getElementById('kpi-percent').textContent = `${pct}%`;
+      document.getElementById('kpi-bar').style.width = `${pct}%`;
+      document.getElementById('kpi-review').textContent = String(reviewCount);
+      document.getElementById('kpi-day').textContent = `День ${state.currentDay}`;
+      document.getElementById('kpi-phase').textContent =
+        plan.phase === 1 ? 'Фаза 1: Новая теория' :
+        plan.phase === 2 ? 'Фаза 2: Пробелы и практика' : 'Фаза 3: Пробные билеты';
+      document.getElementById('kpi-streak').textContent = String(state.completedDays.length);
+
+      const examObj = new Date(state.examDate + 'T12:00:00');
+      document.getElementById('kpi-exam-date').textContent = isNaN(examObj.getTime())
+        ? state.examDate
+        : examObj.toLocaleDateString('ru-RU');
+      updateMskCountdown();
+    }
+
+    function renderToday() {
+      const plan = DAY_PLAN[state.currentDay - 1];
+      const daySel = document.getElementById('day-select');
+      if (daySel.options.length === 0) {
+        DAY_PLAN.forEach(p => {
+          const opt = document.createElement('option');
+          opt.value = p.day;
+          opt.textContent = `День ${p.day}`;
+          daySel.appendChild(opt);
+        });
+      }
+      daySel.value = String(state.currentDay);
+      document.getElementById('prev-day-btn').disabled = state.currentDay <= 1;
+      document.getElementById('next-day-btn').disabled = state.currentDay >= 20;
+
+      const phaseLabels = {
+        1: 'Фаза 1 · Новая теория',
+        2: 'Фаза 2 · Закрытие пробелов',
+        3: 'Фаза 3 · Генеральная репетиция'
+      };
+      document.getElementById('day-badge').textContent = phaseLabels[plan.phase];
+      document.getElementById('day-date-label').textContent = formatRuDate(getDayDate(state.currentDay));
+      document.getElementById('day-title').textContent = `День ${plan.day}: ${plan.title}`;
+      document.getElementById('day-subtitle').textContent = plan.subtitle;
+
+      const isDone = state.completedDays.includes(state.currentDay);
+      const completeBtn = document.getElementById('complete-day-btn');
+      const completeTxt = document.getElementById('complete-day-text');
+      if (isDone) {
+        completeBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 bg-emerald-600 text-white hover:bg-emerald-700';
+        completeTxt.textContent = 'День закрыт';
+      } else {
+        completeBtn.className = 'px-3.5 py-2 rounded-xl text-sm font-semibold transition flex items-center gap-1.5 bg-indigo-600 text-white hover:bg-indigo-700';
+        completeTxt.textContent = 'Завершить день';
+      }
+
+      // Main questions
+      const mainQs = getMainQuestionsForDay(state.currentDay);
+      document.getElementById('today-main-heading').textContent =
+        plan.phase === 1 ? 'Новые вопросы на сегодня' : 'Приоритетные вопросы (ещё не выучены)';
+      document.getElementById('today-new-count').textContent = `${mainQs.length} вопр.`;
+      const newContainer = document.getElementById('today-new-list');
+      if (mainQs.length === 0) {
+        newContainer.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-sm text-emerald-800 flex items-center gap-3">
+            <i data-lucide="party-popper" class="w-5 h-5 shrink-0"></i>
+            <span>Все вопросы этого блока уже отмечены как «Знаю»! Переходи к симулятору билета для закрепления.</span>
+          </div>`;
+      } else {
+        newContainer.innerHTML = mainQs.map(q => renderQuestionCard(q)).join('');
+      }
+
+      // SRS questions
+      const srsItems = getSrsQuestionsForDay(state.currentDay);
+      const srsContainer = document.getElementById('today-srs-list');
+      if (srsItems.length === 0) {
+        srsContainer.innerHTML = `
+          <div class="bg-white border border-slate-200 rounded-2xl p-5 text-sm text-slate-500">
+            ${state.currentDay === 1
+              ? 'В День 1 повторений ещё нет — сосредоточься на первых двух вопросах. Завтра здесь появятся вопросы для закрепления.'
+              : 'На этот день срочных повторений нет. Если какой-то вопрос вызывает сомнения, отметь его «Повторить».'}
+          </div>`;
+      } else {
+        srsContainer.innerHTML = srsItems.map(item => renderQuestionCard(item.q, item.reason)).join('');
+      }
+
+      // Daily practice checklist
+      const pracContainer = document.getElementById('daily-practice-list');
+      pracContainer.innerHTML = plan.practice.map((task, idx) => {
+        const key = `${state.currentDay}-${idx}`;
+        const checked = Boolean(state.practiceDone[key]);
+        return `
+          <label class="flex items-start gap-2.5 p-2.5 rounded-xl border ${checked ? 'bg-emerald-50 border-emerald-200' : 'bg-slate-50 border-slate-200'} cursor-pointer transition">
+            <input type="checkbox" data-action="practice" data-key="${key}" ${checked ? 'checked' : ''} class="mt-0.5 rounded text-emerald-600 focus:ring-emerald-500" />
+            <span class="text-xs leading-relaxed ${checked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">${task}</span>
+          </label>`;
+      }).join('');
+    }
+
+    function renderBank() {
+      const qStr = document.getElementById('bank-search').value.trim().toLowerCase();
+      const modFilter = document.getElementById('bank-module-filter').value;
+      const stFilter = document.getElementById('bank-status-filter').value;
+
+      const filtered = QUESTIONS.filter(q => {
+        if (modFilter !== 'all' && q.module !== modFilter) return false;
+        if (stFilter !== 'all' && getStatus(q.id) !== stFilter) return false;
+        if (qStr) {
+          const hay = (`№${q.id} ${q.text} ${q.summary}`).toLowerCase();
+          if (!hay.includes(qStr)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('bank-count-label').textContent = `Показано: ${filtered.length} из ${QUESTIONS.length} вопросов`;
+      const container = document.getElementById('bank-list');
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="bg-white rounded-2xl border border-slate-200 p-6 text-center text-sm text-slate-500">Ничего не найдено по выбранным фильтрам.</div>';
+      } else {
+        container.innerHTML = filtered.map(q => renderQuestionCard(q)).join('');
+      }
+    }
+
+    function generateTicket() {
+      const shuffled = [...QUESTIONS].sort(() => Math.random() - 0.5);
+      const q1 = shuffled[0];
+      const q2 = shuffled.find(q => q.id !== q1.id && q.module !== q1.module) || shuffled[1];
+      const q3 = shuffled.find(q => q.id !== q1.id && q.id !== q2.id && q.module !== q2.module) || shuffled[2];
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+      currentTicket = {
+        number: Math.floor(Math.random() * 25) + 1,
+        items: [
+          { num: 1, label: 'Формулировка теоремы / определения / формул', q: q1, type: 'theory', done: false },
+          { num: 2, label: 'Теоретический вопрос №2 (из списка)', q: q2, type: 'theory', done: false },
+          { num: 3, label: 'Теоретический вопрос №3 (из списка)', q: q3, type: 'theory', done: false },
+          { num: 4, label: 'Задача на приложение производной', text: pick(PRACTICE_BANK[4]), type: 'practice', done: false },
+          { num: 5, label: 'Задача по теории вероятностей', text: pick(PRACTICE_BANK[5]), type: 'practice', done: false },
+          { num: 6, label: 'Иррациональное, показательное или логарифмическое уравнение/неравенство', text: pick(PRACTICE_BANK[6]), type: 'practice', done: false },
+          { num: 7, label: 'Задача на доказательство по планиметрии', text: pick(PRACTICE_BANK[7]), type: 'practice', done: false },
+          { num: 8, label: 'Задача по стереометрии / аналитической геометрии', text: pick(PRACTICE_BANK[8]), type: 'practice', done: false }
+        ]
+      };
+      renderTicket();
+    }
+
+    function renderTicket() {
+      if (!currentTicket) generateTicket();
+      const doneCount = currentTicket.items.filter(i => i.done).length;
+      const container = document.getElementById('ticket-container');
+
+      container.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-slate-100">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">Билет № ${currentTicket.number}</span>
+            <p class="text-xs text-slate-500">Отмечай пункты, которые смог уверенно ответить без шпаргалки</p>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-bold ${doneCount >= 6 ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-700'}">Готово: ${doneCount} / 8</span>
+        </div>
+        <div class="space-y-3">
+          ${currentTicket.items.map((item, idx) => `
+            <div class="p-4 rounded-xl border ${item.done ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200 bg-slate-50/50'}">
+              <div class="flex items-start justify-between gap-3">
+                <div class="space-y-1 flex-1">
+                  <div class="flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-md bg-slate-900 text-white text-xs font-bold flex items-center justify-center shrink-0">${item.num}</span>
+                    <span class="text-xs font-semibold text-slate-500">${item.label}</span>
+                  </div>
+                  <p class="text-sm font-medium text-slate-900 leading-relaxed">
+                    ${item.type === 'theory' ? `<span class="text-indigo-600 font-bold">Вопрос №${item.q.id}:</span> ${item.q.text}` : item.text}
+                  </p>
+                  ${item.type === 'theory' ? `
+                    <details class="mt-2">
+                      <summary class="text-xs font-semibold text-indigo-600 cursor-pointer select-none">Показать шпаргалку</summary>
+                      <div class="mt-2 p-3 bg-white rounded-xl border border-slate-200 text-xs text-slate-700">${item.q.summary}</div>
+                    </details>` : ''}
+                </div>
+                <button type="button" data-action="ticket-check" data-idx="${idx}" class="shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition ${item.done ? 'bg-emerald-600 text-white' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'}">
+                  ${item.done ? 'Сдано ✓' : 'Ответил'}
+                </button>
+              </div>
+            </div>
+          `).join('')}
+        </div>`;
+    }
+
+    function renderArchitectureAndCharts() {
+      document.getElementById('exam-date-input').value = state.examDate;
+
+      // Roadmap 20-day grid
+      const grid = document.getElementById('roadmap-grid');
+      grid.innerHTML = DAY_PLAN.map(p => {
+        const done = state.completedDays.includes(p.day);
+        const isCurrent = state.currentDay === p.day;
+        const phaseStyle = done
+          ? 'bg-emerald-500 text-white border-emerald-600'
+          : p.phase === 1
+            ? 'bg-indigo-50 text-indigo-900 border-indigo-200 hover:bg-indigo-100'
+            : p.phase === 2
+              ? 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100'
+              : 'bg-purple-50 text-purple-900 border-purple-200 hover:bg-purple-100';
+
+        return `
+          <button type="button" data-action="jump-day" data-day="${p.day}" class="p-2.5 rounded-xl border text-left transition ${phaseStyle} ${isCurrent ? 'ring-2 ring-slate-900 ring-offset-1' : ''}">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold">Д${p.day}</span>
+              ${done ? '<span class="text-[10px]">✓</span>' : ''}
+            </div>
+            <div class="text-[10px] opacity-80 truncate mt-0.5">${p.title}</div>
+          </button>`;
+      }).join('');
+
+      // Module mastery Chart.js
+      const labels = [];
+      const values = [];
+      const colors = [];
+      Object.entries(MODULES).forEach(([key, mod]) => {
+        const qs = QUESTIONS.filter(q => q.module === key);
+        const known = qs.filter(q => getStatus(q.id) === 'known').length;
+        labels.push(mod.name);
+        values.push(Math.round((known / qs.length) * 100));
+        colors.push(mod.color);
+      });
+
+      const ctx = document.getElementById('module-chart').getContext('2d');
+      if (moduleChart) moduleChart.destroy();
+      moduleChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Выучено (%)',
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 8,
+            barThickness: 22
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: { min: 0, max: 100, ticks: { callback: v => v + '%' }, grid: { color: '#f1f5f9' } },
+            y: { grid: { display: false }, ticks: { font: { size: 11 } } }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: { callbacks: { label: ctx => ` Готовность: ${ctx.raw}%` } }
+          }
+        }
+      });
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState();
+      document.querySelectorAll('.view-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById(`view-${tab}`).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.nav === tab) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-slate-700');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-slate-700');
+        }
+      });
+      document.getElementById('mobile-nav').classList.add('hidden');
+      renderAll();
+    }
+
+    function renderAll() {
+      renderKPIs();
+      if (state.activeTab === 'today') renderToday();
+      if (state.activeTab === 'bank') renderBank();
+      if (state.activeTab === 'exam') renderTicket();
+      if (state.activeTab === 'arch') renderArchitectureAndCharts();
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 6. EVENT LISTENERS (DELEGATED & DIRECT)
+    // =========================================================================
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.nav));
+    });
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-nav').classList.toggle('hidden');
+    });
+
+    document.getElementById('day-select').addEventListener('change', e => {
+      state.currentDay = Number(e.target.value);
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('prev-day-btn').addEventListener('click', () => {
+      if (state.currentDay > 1) { state.currentDay--; saveState(); renderAll(); }
+    });
+
+    document.getElementById('next-day-btn').addEventListener('click', () => {
+      if (state.currentDay < 20) { state.currentDay++; saveState(); renderAll(); }
+    });
+
+    document.getElementById('complete-day-btn').addEventListener('click', () => {
+      const idx = state.completedDays.indexOf(state.currentDay);
+      if (idx >= 0) {
+        state.completedDays.splice(idx, 1);
+        showToast(`Отметка с Дня ${state.currentDay} снята`);
+      } else {
+        state.completedDays.push(state.currentDay);
+        showToast(`День ${state.currentDay} закрыт! Отличная работа.`);
+      }
+      saveState();
+      renderAll();
+    });
+
+    // Global delegated clicks for cards, checkboxes, ticket, roadmap
+    document.body.addEventListener('click', e => {
+      const btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      const action = btn.dataset.action;
+
+      if (action === 'status') {
+        const qid = Number(btn.dataset.qid);
+        state.statuses[qid] = btn.dataset.val;
+        saveState();
+        renderAll();
+      } else if (action === 'toggle-summary') {
+        const qid = Number(btn.dataset.qid);
+        if (openSummaries.has(qid)) openSummaries.delete(qid);
+        else openSummaries.add(qid);
+        renderAll();
+      } else if (action === 'ticket-check') {
+        const idx = Number(btn.dataset.idx);
+        if (currentTicket && currentTicket.items[idx]) {
+          currentTicket.items[idx].done = !currentTicket.items[idx].done;
+          renderTicket();
+        }
+      } else if (action === 'jump-day') {
+        state.currentDay = Number(btn.dataset.day);
+        switchTab('today');
+      }
+    });
+
+    document.body.addEventListener('change', e => {
+      if (e.target.matches('[data-action="practice"]')) {
+        state.practiceDone[e.target.dataset.key] = e.target.checked;
+        saveState();
+        renderToday();
+      }
+    });
+
+    document.body.addEventListener('input', e => {
+      if (e.target.matches('[data-action="note"]')) {
+        const qid = Number(e.target.dataset.qid);
+        state.notes[qid] = e.target.value;
+        saveState();
+      }
+    });
+
+    // Bank filters
+    ['bank-search', 'bank-module-filter', 'bank-status-filter'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderBank);
+    });
+
+    document.getElementById('toggle-all-notes-btn').addEventListener('click', () => {
+      expandedAllBank = !expandedAllBank;
+      if (expandedAllBank) QUESTIONS.forEach(q => openSummaries.add(q.id));
+      else openSummaries.clear();
+      document.getElementById('toggle-all-notes-btn').textContent = expandedAllBank ? 'Свернуть все конспекты' : 'Развернуть все конспекты';
+      renderBank();
+      if (window.lucide) lucide.createIcons();
+    });
+
+    // Ticket & Timer
+    document.getElementById('generate-ticket-btn').addEventListener('click', () => {
+      generateTicket();
+      showToast('Сгенерирован новый билет!');
+    });
+
+    function updateTimerDisplay() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, '0');
+      const s = String(timerSeconds % 60).padStart(2, '0');
+      document.getElementById('exam-timer').textContent = `${m}:${s}`;
+    }
+
+    document.getElementById('timer-toggle-btn').addEventListener('click', () => {
+      const btn = document.getElementById('timer-toggle-btn');
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        btn.textContent = 'Старт';
+      } else {
+        btn.textContent = 'Пауза';
+        timerInterval = setInterval(() => {
+          if (timerSeconds > 0) {
+            timerSeconds--;
+            updateTimerDisplay();
+          } else {
+            clearInterval(timerInterval);
+            timerInterval = null;
+            btn.textContent = 'Старт';
+            showToast('Время вышло! Проверь ответы по билету.');
+          }
+        }, 1000);
+      }
+    });
+
+    document.getElementById('timer-reset-btn').addEventListener('click', () => {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerSeconds = 45 * 60;
+      document.getElementById('timer-toggle-btn').textContent = 'Старт';
+      updateTimerDisplay();
+    });
+
+    // Exam Date & Export/Import/Reset
+    document.getElementById('exam-date-input').addEventListener('change', e => {
+      if (e.target.value) {
+        state.examDate = e.target.value;
+        saveState();
+        renderKPIs();
+        showToast('Дата зачёта обновлена');
+      }
+    });
+
+    document.getElementById('export-btn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'zachet_11u_progress.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Прогресс сохранён в JSON');
+    });
+
+    document.getElementById('import-input').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          state = { ...defaultState(), ...parsed };
+          saveState();
+          renderAll();
+          showToast('Прогресс успешно загружен');
+        } catch (err) {
+          showToast('Ошибка: некорректный JSON-файл');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    const resetModal = document.getElementById('reset-modal');
+    document.getElementById('reset-modal-open-btn').addEventListener('click', () => {
+      resetModal.classList.remove('hidden');
+      resetModal.classList.add('flex');
+    });
+    document.getElementById('reset-cancel-btn').addEventListener('click', () => {
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+    });
+    document.getElementById('reset-confirm-btn').addEventListener('click', () => {
+      state = defaultState();
+      openSummaries.clear();
+      saveState();
+      resetModal.classList.add('hidden');
+      resetModal.classList.remove('flex');
+      switchTab('today');
+      showToast('Прогресс сброшен');
+    });
+
+    // Init
+    startMskCountdown();
+    switchTab(state.activeTab || 'today');
+  </script>
+</body>
+</html>
