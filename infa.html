@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>савочка сучечка · 80+ — 115 задач и шаблоны с разбором кода</title>
+<title>савочка сучечка — 115 задач и шаблоны ФИПИ с разбором кода</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
@@ -94,6 +94,7 @@ tailwind.config = {
   .py-dec { color: #f472b6; font-weight: 600; }
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
 </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#090d16] dark:text-slate-100 min-h-screen transition-colors relative overflow-x-hidden">
@@ -108,7 +109,7 @@ tailwind.config = {
 <header class="sticky top-0 z-30 bg-white/85 dark:bg-[#0d1322]/85 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
     <div class="flex items-center gap-3 min-w-0">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white font-mono font-bold text-sm flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/25">80+</div>
+      <button type="button" id="logoTermBtn" class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-fuchsia-600 text-white font-mono font-extrabold text-sm flex items-center justify-center shrink-0 shadow-md shadow-indigo-500/25 transition-all active:scale-90 cursor-pointer" title="Кликни для турбо-импульса 3D-фона">&gt;_</button>
       <div class="truncate">
         <div class="font-display font-extrabold text-sm sm:text-base leading-tight tracking-tight truncate">савочка сучечка</div>
         <div class="text-[11px] text-slate-500 dark:text-slate-400 hidden sm:block">5 вариантов · 115 задач · Код с разбором</div>
@@ -682,6 +683,30 @@ function updateHUD() {
 }
 
 // ==================== TASK CARD RENDERER ====================
+
+const HYPE_PHRASES = [
+  'АБСОЛЮТНАЯ ДОМИНАЦИЯ · ФИПИ официально капитулировало!',
+  'ЛЕГЕНДА! Гвидо ван Россум аплодирует стоя!',
+  'ЧИСТАЯ МОЩЬ! Завтра комиссия проверит твой КИМ со слезами счастья.',
+  'МАШИНА, А НЕ ЧЕЛОВЕК! 80+ уже в кармане — курс на сотку!',
+  'ИДЕАЛЬНО. Составители ФИПИ сейчас нервно перепроверяют свои ключи.',
+  'БОГОПОДОБНО! Этот код можно вешать в Лувре.'
+];
+const ROAST_PHRASES = [
+  'С таким ответом даже калькулятор заплакал. Открывай разбор!',
+  'ФИПИ уже печатает тебе билет на пересдачу — перепроверь код!',
+  'Ты вообще условие читал или рандомом тыкал? Жми «Разбор + Python»!',
+  'Компилятор в шоке, Питон уволился. Пересчитай нормально!',
+  'Мимо 80+ со свистом! Загляни в подсказку и добей задачу.',
+  'Жёсткий промах. С такими цифрами даже Черепаха ушла бы со сцены.'
+];
+function pickByTask(arr, taskId) {
+  let h = 0;
+  const s = String(taskId || '');
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return arr[h % arr.length];
+}
+
 function renderTaskCard(task, mode) {
   const isExam = (mode === 'exam');
   const submitted = isExam ? !!state.examSubmitted[task.variant] : false;
@@ -724,14 +749,16 @@ function renderTaskCard(task, mode) {
 
   let feedbackHtml = '';
   if (showFeedback) {
+    const hype = pickByTask(HYPE_PHRASES, task.id);
+    const roast = pickByTask(ROAST_PHRASES, task.id);
     feedbackHtml = isRight
-      ? `<div class="mt-3 p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-sm font-semibold flex items-center justify-between gap-2">
-           <span>✓ Верно! (+1 первичный балл)</span>
-           <span class="font-mono text-xs">Ответ: ${escapeHtml(task.answer)}</span>
+      ? `<div class="mt-3 p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-sm flex flex-wrap items-center justify-between gap-2">
+           <div class="font-bold">⚡ ${escapeHtml(hype)}</div>
+           <span class="font-mono text-xs px-2 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/70">Ответ: ${escapeHtml(task.answer)} (+1 балл)</span>
          </div>`
-      : `<div class="mt-3 p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-sm flex flex-wrap items-center justify-between gap-2">
-           <span><b>✕ Ошибка.</b> Правильный ответ: <span class="font-mono font-bold">${escapeHtml(task.answer)}</span></span>
-           <span class="text-xs opacity-80">Ваш ответ: ${currentVal ? escapeHtml(currentVal) : 'не указан'}</span>
+      : `<div class="mt-3 p-3.5 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200 text-sm flex flex-wrap items-center justify-between gap-2">
+           <div><b>💀 ${escapeHtml(roast)}</b> <span class="opacity-90">Верно: <span class="font-mono font-bold">${escapeHtml(task.answer)}</span></span></div>
+           <span class="text-xs opacity-80">Твой ответ: ${currentVal ? escapeHtml(currentVal) : 'пусто'}</span>
          </div>`;
   }
 
@@ -1286,7 +1313,8 @@ document.addEventListener('click', (e) => {
       state.practiceResults[id] = ok ? 'correct' : 'wrong';
       saveState();
       renderApp();
-      showToast(ok ? 'Верно! +1 балл' : 'Неверно — посмотрите подсказку или разбор');
+      if (typeof bg3d !== 'undefined' && bg3d.pulse) bg3d.pulse(ok ? 'good' : 'bad');
+      showToast(ok ? '⚡ ' + pickByTask(HYPE_PHRASES, task.id) : '💀 ' + pickByTask(ROAST_PHRASES, task.id));
     }
   } else if (action === 'toggle-hint') {
     state.revealedHints[id] = !state.revealedHints[id];
@@ -1514,6 +1542,11 @@ const bg3d = (() => {
   let isDark = false;
   let angleX = 0.35, angleY = 0.0, angleZ = 0.15;
   let morphProgress = 0; // smooth transition pulse on theme switch
+  let mouseNX = 0, mouseNY = 0, curMX = 0, curMY = 0;
+  let spinBoost = 0;
+  let flashMode = null; // 'good' | 'bad' | null
+  let flashTimer = 0;
+  const ripples = [];
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Geometry 1 (Light theme): Icosahedron + tilted orbital ring
@@ -1726,17 +1759,36 @@ const bg3d = (() => {
     }
   }
 
+  function spawnRipple(x, y, color) {
+    ripples.push({ x, y, r: 16, maxR: 150, alpha: 0.55, color });
+    if (ripples.length > 8) ripples.shift();
+  }
+
   function frame() {
     ctx.clearRect(0, 0, width, height);
+    curMX += (mouseNX - curMX) * 0.06;
+    curMY += (mouseNY - curMY) * 0.06;
+
     const baseScale = Math.min(width, height) * 0.22;
-    const pulse = 1 + Math.sin(morphProgress * Math.PI) * 0.14;
+    const pulse = 1 + Math.sin(morphProgress * Math.PI) * 0.14 + spinBoost * 0.18;
     const scale = Math.max(105, Math.min(185, baseScale)) * pulse;
-    // Main hero 3D object sits cleanly in the open bottom-left zone below the navigator (zero overlap with code!)
-    const cx = width >= 1024 ? width * 0.13 : width * 0.18;
-    const cy = height * 0.80;
-    // Subtle smaller echo in the upper-right margin
-    const cx2 = width * 0.92;
-    const cy2 = height * 0.26;
+    const cx = (width >= 1024 ? width * 0.13 : width * 0.18) + curMX * 28;
+    const cy = height * 0.80 + curMY * 22;
+    const cx2 = width * 0.92 - curMX * 22;
+    const cy2 = height * 0.26 - curMY * 18;
+
+    // Draw expanding interactive click ripples
+    for (let i = ripples.length - 1; i >= 0; i--) {
+      const rp = ripples[i];
+      rp.r += 4.5;
+      rp.alpha *= 0.93;
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = rp.color.replace('ALPHA', rp.alpha.toFixed(3));
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      if (rp.alpha < 0.02 || rp.r > rp.maxR) ripples.splice(i, 1);
+    }
 
     if (isDark) {
       drawDarkObject(cx, cy, scale);
@@ -1746,14 +1798,42 @@ const bg3d = (() => {
       drawLightObject(cx2, cy2, scale * 0.58);
     }
 
+    // Subtle colored aura pulse on correct/wrong/panic
+    if (flashTimer > 0) {
+      const a = (flashTimer / 36) * 0.24;
+      const col = flashMode === 'bad' ? `rgba(244, 63, 94, ${a.toFixed(3)})` : `rgba(16, 185, 129, ${a.toFixed(3)})`;
+      const fg = ctx.createRadialGradient(cx, cy, scale * 0.15, cx, cy, scale * 1.9);
+      fg.addColorStop(0, col);
+      fg.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = fg;
+      ctx.beginPath();
+      ctx.arc(cx, cy, scale * 1.9, 0, Math.PI * 2);
+      ctx.fill();
+      if (flashTimer > 0) flashTimer--;
+    }
+
     if (!reducedMotion) {
-      angleY += isDark ? 0.0065 : 0.005;
-      angleX += isDark ? 0.004 : 0.0032;
-      angleZ += 0.0018;
+      const boost = spinBoost * 0.08;
+      angleY += (isDark ? 0.0065 : 0.005) + boost + curMX * 0.008;
+      angleX += (isDark ? 0.004 : 0.0032) + boost * 0.65 + curMY * 0.006;
+      angleZ += 0.0018 + boost * 0.4;
       if (morphProgress > 0) morphProgress = Math.max(0, morphProgress - 0.04);
+      if (spinBoost > 0.001) spinBoost *= 0.93; else spinBoost = 0;
       requestAnimationFrame(frame);
     }
   }
+
+  window.addEventListener('mousemove', (e) => {
+    mouseNX = (e.clientX / Math.max(1, width)) * 2 - 1;
+    mouseNY = (e.clientY / Math.max(1, height)) * 2 - 1;
+  }, { passive: true });
+
+  document.addEventListener('click', (e) => {
+    // Give 3D object a tactile impulse on clicks
+    spinBoost = Math.min(1.2, spinBoost + 0.35);
+    const col = isDark ? 'rgba(34, 211, 238, ALPHA)' : 'rgba(99, 102, 241, ALPHA)';
+    spawnRipple(e.clientX, e.clientY, col);
+  }, { passive: true });
 
   resize();
   window.addEventListener('resize', resize);
@@ -1765,9 +1845,23 @@ const bg3d = (() => {
       isDark = !!dark;
       if (changed) morphProgress = 1;
       if (reducedMotion) frame();
+    },
+    pulse(kind) {
+      flashMode = kind;
+      flashTimer = 36;
+      spinBoost = Math.min(1.5, spinBoost + 0.95);
+      const col = kind === 'bad' ? 'rgba(244, 63, 94, ALPHA)' : 'rgba(16, 185, 129, ALPHA)';
+      spawnRipple(width >= 1024 ? width * 0.13 : width * 0.18, height * 0.80, col);
     }
   };
 })();
+
+
+// ==================== TERMINAL TURBO ====================
+document.getElementById('logoTermBtn')?.addEventListener('click', () => {
+  if (typeof bg3d !== 'undefined' && bg3d.pulse) bg3d.pulse('good');
+  showToast('>_ Турбо-импульс запущен · тащим ЕГКР на 80+!');
+});
 
 // Init
 loadState();
@@ -1775,5 +1869,6 @@ document.getElementById('examTimerDisplay').textContent = formatTime(state.examT
 renderApp();
 startTimerLoop();
 </script>
+
 </body>
 </html>
