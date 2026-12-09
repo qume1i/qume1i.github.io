@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Выбор пути · Сава ждёт</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Rubik+Glitch&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+        glitch: ['Rubik Glitch', 'serif'],
+        mono: ['JetBrains Mono', 'monospace']
+      }
+    }
+  }
+};
+</script>
+<style>
+  :root {
+    --blood: #dc2626;
+    --blood-dark: #7f1d1d;
+    --void: #050407;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--void);
+    color: #e5e5e5;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Atmospheric scanlines + vignette */
+  .scanlines {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 2px,
+      transparent 4px
+    );
+  }
+
+  .vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 15;
+    background: radial-gradient(circle at center, transparent 35%, rgba(0, 0, 0, 0.85) 100%);
+  }
+
+  .blood-pulse {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    background: radial-gradient(circle at 50% 45%, rgba(153, 27, 27, 0.22) 0%, rgba(5, 4, 7, 0) 65%);
+    animation: heartbeat 4.2s ease-in-out infinite;
+  }
+
+  @keyframes heartbeat {
+    0%, 100% { opacity: 0.45; transform: scale(1); }
+    14% { opacity: 0.9; transform: scale(1.04); }
+    28% { opacity: 0.5; transform: scale(1); }
+    42% { opacity: 0.85; transform: scale(1.03); }
+    70% { opacity: 0.45; transform: scale(1); }
+  }
+
+  /* Subtle horror glitch effect on title */
+  .horror-title {
+    position: relative;
+    text-shadow:
+      0 0 18px rgba(220, 38, 38, 0.55),
+      0 0 42px rgba(127, 29, 29, 0.45);
+    animation: subtleFlicker 6s infinite;
+  }
+
+  @keyframes subtleFlicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+      opacity: 1;
+      text-shadow: 0 0 18px rgba(220, 38, 38, 0.55), 0 0 42px rgba(127, 29, 29, 0.45);
+    }
+    20%, 24%, 55% {
+      opacity: 0.78;
+      text-shadow: -2px 0 rgba(239, 68, 68, 0.8), 2px 0 rgba(255, 255, 255, 0.25);
+    }
+  }
+
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-6px) rotate(-0.5deg); }
+    40% { transform: translateX(6px) rotate(0.5deg); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+  }
+
+  .shake-now {
+    animation: shake 0.36s ease-in-out;
+  }
+
+  /* Blood flash transition */
+  .flash-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: radial-gradient(circle, rgba(185, 28, 28, 0.65), rgba(5, 4, 7, 0.98));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+  }
+
+  .flash-overlay.active {
+    opacity: 1;
+  }
+
+  /* Choice cards */
+  .path-card {
+    position: relative;
+    background: linear-gradient(160deg, rgba(20, 14, 19, 0.92), rgba(9, 8, 13, 0.96));
+    border: 1px solid rgba(220, 38, 38, 0.28);
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  }
+
+  .path-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(239, 68, 68, 0.78);
+    box-shadow: 0 14px 40px -10px rgba(185, 28, 28, 0.35);
+  }
+
+  .pact-btn {
+    background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
+    box-shadow: 0 0 28px rgba(185, 28, 28, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+    transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+
+  .pact-btn:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.1);
+    box-shadow: 0 0 38px rgba(220, 38, 38, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  }
+
+  .pact-btn:active {
+    transform: translateY(1px);
+  }
+
+  .fade-in-up {
+    animation: fadeInUp 0.55s ease forwards;
+  }
+
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+</style>
+</head>
+<body class="font-sans antialiased selection:bg-red-800 selection:text-white">
+
+<!-- Ambient ember / ash particles -->
+<canvas id="emberCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+<div class="blood-pulse" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+<div id="flashOverlay" class="flash-overlay" aria-hidden="true"></div>
+
+<main class="relative z-30 min-h-screen flex items-center justify-center px-4 py-10">
+
+  <!-- SCREEN 1: HORROR SOUL PACT -->
+  <section id="pactScreen" class="w-full max-w-2xl text-center">
+    <div class="mx-auto mb-6 w-16 h-16 rounded-full border border-red-700/60 bg-red-950/40 flex items-center justify-center shadow-[0_0_30px_rgba(185,28,28,0.4)]">
+      <svg class="w-8 h-8 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 6v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V6l-8-4z"/>
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v5m0 3.5h.01"/>
+      </svg>
+    </div>
+
+    <p class="font-mono text-xs uppercase tracking-[0.32em] text-red-500/90 mb-4">
+      Пользовательское соглашение
+    </p>
+
+    <h1 class="horror-title font-serif font-bold text-3xl sm:text-5xl leading-tight text-red-50 mb-6 px-2">
+      Продолжая использовать этот сайт, вы навсегда и безвозмездно готовы отдать свою душу <span class="text-red-500">Саве</span>
+    </h1>
+
+    <p class="font-mono text-xs sm:text-sm text-neutral-400 max-w-lg mx-auto mb-9 leading-relaxed">
+      Подпись ставится автоматически. Возврат, обмен и обжалование не предусмотрены.
+    </p>
+
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+      <button id="acceptBtn" type="button" class="pact-btn w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-sm sm:text-base text-red-50 tracking-wide cursor-pointer">
+        Отдать душу и продолжить
+      </button>
+      <button id="refuseBtn" type="button" class="w-full sm:w-auto px-6 py-4 rounded-xl font-mono text-xs sm:text-sm text-neutral-400 border border-neutral-800 hover:border-red-900/60 hover:text-neutral-200 transition-colors cursor-pointer">
+        Отказаться
+      </button>
+    </div>
+
+    <p id="refuseMsg" class="mt-5 min-h-[24px] font-mono text-xs sm:text-sm text-red-500 opacity-0 transition-opacity duration-300" aria-live="polite"></p>
+  </section>
+
+  <!-- SCREEN 2: SUBJECT FORK (INFA / MATH) -->
+  <section id="forkScreen" class="hidden w-full max-w-3xl">
+    <div class="text-center mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-red-800/50 bg-red-950/30 text-red-400 font-mono text-xs mb-4">
+        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+        Душа принята
+      </div>
+      <h2 class="horror-title font-serif font-bold text-3xl sm:text-5xl text-red-50 mb-3">
+        Выбери предмет
+      </h2>
+      <p class="text-sm sm:text-base text-neutral-400">
+        Куда направимся сегодня?
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+      <!-- Informatics card -->
+      <a href="./infa.html" class="path-card group block rounded-2xl p-6 sm:p-8 text-left focus:outline-none focus:ring-2 focus:ring-red-500">
+        <div class="flex items-center justify-between mb-6">
+          <div class="w-12 h-12 rounded-xl bg-red-950/70 border border-red-800/50 flex items-center justify-center text-red-400 group-hover:text-red-300 transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <span class="font-mono text-xs text-neutral-500 group-hover:text-red-400 transition-colors">infa.html</span>
+        </div>
+        <h3 class="font-serif font-bold text-2xl sm:text-3xl text-neutral-100 group-hover:text-white mb-2">
+          Информатика
+        </h3>
+        <p class="text-sm text-neutral-400 mb-6">
+          Подготовка к ЕГЭ по информатике
+        </p>
+        <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-red-400 group-hover:text-red-300">
+          Открыть <span class="transition-transform group-hover:translate-x-1">→</span>
+        </div>
+      </a>
+
+      <!-- Math card -->
+      <a href="./math.html" class="path-card group block rounded-2xl p-6 sm:p-8 text-left focus:outline-none focus:ring-2 focus:ring-red-500">
+        <div class="flex items-center justify-between mb-6">
+          <div class="w-12 h-12 rounded-xl bg-red-950/70 border border-red-800/50 flex items-center justify-center text-red-400 group-hover:text-red-300 transition-colors">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 19h16M6 16c2.5-8 5.5-10 12-10"/>
+              <circle cx="11" cy="9" r="1.5" fill="currentColor"/>
+            </svg>
+          </div>
+          <span class="font-mono text-xs text-neutral-500 group-hover:text-red-400 transition-colors">math.html</span>
+        </div>
+        <h3 class="font-serif font-bold text-2xl sm:text-3xl text-neutral-100 group-hover:text-white mb-2">
+          Математика
+        </h3>
+        <p class="text-sm text-neutral-400 mb-6">
+          Подготовка к зачёту по математике
+        </p>
+        <div class="inline-flex items-center gap-2 font-mono text-xs font-semibold text-red-400 group-hover:text-red-300">
+          Открыть <span class="transition-transform group-hover:translate-x-1">→</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="mt-8 text-center">
+      <button id="backToPactBtn" type="button" class="font-mono text-xs text-neutral-500 hover:text-red-400 underline underline-offset-4 transition-colors cursor-pointer">
+        Перечитать соглашение
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(() => {
+  const pactScreen = document.getElementById('pactScreen');
+  const forkScreen = document.getElementById('forkScreen');
+  const acceptBtn = document.getElementById('acceptBtn');
+  const refuseBtn = document.getElementById('refuseBtn');
+  const refuseMsg = document.getElementById('refuseMsg');
+  const backToPactBtn = document.getElementById('backToPactBtn');
+  const flashOverlay = document.getElementById('flashOverlay');
+
+  const refuseLines = [
+    'Поздно. Выход закрыт.',
+    'Сава не принимает отказы.',
+    'Эта кнопка здесь для видимости. Жми красную.'
+  ];
+  let refuseCount = 0;
+
+  function playOminousThud() {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sawtooth';
+      osc.frequency.setValueAtTime(72, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(34, ctx.currentTime + 0.55);
+
+      gain.gain.setValueAtTime(0.001, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + 0.04);
+      gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.65);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.68);
+    } catch (e) {
+      // Audio blocked or unsupported — fail silently
+    }
+  }
+
+  function showFork() {
+    playOminousThud();
+    flashOverlay.classList.add('active');
+    setTimeout(() => {
+      pactScreen.classList.add('hidden');
+      forkScreen.classList.remove('hidden');
+      forkScreen.classList.add('fade-in-up');
+      flashOverlay.classList.remove('active');
+    }, 320);
+  }
+
+  function showPact() {
+    forkScreen.classList.add('hidden');
+    forkScreen.classList.remove('fade-in-up');
+    pactScreen.classList.remove('hidden');
+    pactScreen.classList.add('fade-in-up');
+  }
+
+  acceptBtn.addEventListener('click', showFork);
+
+  refuseBtn.addEventListener('click', () => {
+    const line = refuseLines[Math.min(refuseCount, refuseLines.length - 1)];
+    refuseCount++;
+    refuseMsg.textContent = line;
+    refuseMsg.classList.remove('opacity-0');
+    refuseBtn.classList.remove('shake-now');
+    void refuseBtn.offsetWidth;
+    refuseBtn.classList.add('shake-now');
+    if (refuseCount >= refuseLines.length) {
+      refuseBtn.disabled = true;
+      refuseBtn.classList.add('opacity-30', 'cursor-not-allowed');
+    }
+  });
+
+  backToPactBtn.addEventListener('click', showPact);
+
+  // Subtle floating crimson ash / embers canvas
+  const canvas = document.getElementById('emberCanvas');
+  const ctx = canvas.getContext('2d');
+  let w = 0, h = 0;
+  const embers = [];
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+
+  function initEmbers() {
+    embers.length = 0;
+    const count = Math.min(45, Math.max(18, Math.floor(window.innerWidth / 32)));
+    for (let i = 0; i < count; i++) {
+      embers.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2 + 0.6,
+        vy: -(Math.random() * 0.45 + 0.15),
+        vx: (Math.random() - 0.5) * 0.25,
+        a: Math.random() * 0.5 + 0.15
+      });
+    }
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (const p of embers) {
+      p.y += p.vy;
+      p.x += p.vx;
+      if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+      if (p.x < -10) p.x = w + 10;
+      if (p.x > w + 10) p.x = -10;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(220, 38, 38, ${p.a})`;
+      ctx.fill();
+    }
+    if (!reducedMotion) requestAnimationFrame(draw);
+  }
+
+  resize();
+  initEmbers();
+  draw();
+  window.addEventListener('resize', () => { resize(); initEmbers(); });
+})();
+</script>
+</body>
+</html>
