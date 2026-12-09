@@ -600,6 +600,312 @@ function downloadFile(filename, content, mime) {
   showToast('Файл ' + filename + ' скачан');
 }
 
+// ==================== MODERN FILE FORMAT BUILDERS (ODS / XLSX / ODT / DOCX / RTF / CSV / TXT) ====================
+const _crcTable = (() => {
+  const t = new Uint32Array(256);
+  for (let i = 0; i < 256; i++) {
+    let c = i;
+    for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+    t[i] = c >>> 0;
+  }
+  return t;
+})();
+
+function crc32Bytes(bytes) {
+  let c = 0xFFFFFFFF;
+  for (let i = 0; i < bytes.length; i++) c = _crcTable[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+  return (c ^ 0xFFFFFFFF) >>> 0;
+}
+
+function buildZipStore(entries) {
+  const enc = new TextEncoder();
+  const locals = [];
+  const centrals = [];
+  let offset = 0;
+  for (const e of entries) {
+    const nameBytes = enc.encode(e.name);
+    const dataBytes = (e.data instanceof Uint8Array) ? e.data : enc.encode(String(e.data));
+    const crc = crc32Bytes(dataBytes);
+    const sz = dataBytes.length;
+
+    const lh = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(lh.buffer);
+    lv.setUint32(0, 0x04034B50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true); // UTF-8 filename flag
+    lv.setUint16(8, 0, true);      // STORE (no compression)
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, sz, true);
+    lv.setUint32(22, sz, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lh.set(nameBytes, 30);
+    locals.push(lh, dataBytes);
+
+    const ch = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(ch.buffer);
+    cv.setUint32(0, 0x02014B50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, sz, true);
+    cv.setUint32(24, sz, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint32(42, offset, true);
+    ch.set(nameBytes, 46);
+    centrals.push(ch);
+
+    offset += lh.length + sz;
+  }
+  const cdSize = centrals.reduce((s, a) => s + a.length, 0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054B50, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, cdSize, true);
+  ev.setUint32(16, offset, true);
+
+  const out = new Uint8Array(offset + cdSize + 22);
+  let p = 0;
+  for (const part of locals) { out.set(part, p); p += part.length; }
+  for (const part of centrals) { out.set(part, p); p += part.length; }
+  out.set(eocd, p);
+  return out;
+}
+
+function xmlEsc(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+function parseRowsFromFileData(raw) {
+  const lines = String(raw || '').trim().split(/\r?\n/);
+  if (!lines.length) return [];
+  const delim = lines[0].includes(';') ? ';' : (lines[0].includes('\t') ? '\t' : (lines[0].includes(',') ? ',' : null));
+  return lines.map(line => delim ? line.split(delim).map(c => c.trim()) : [line.trim()]);
+}
+
+function colIndexToLetter(idx) {
+  let s = '', n = idx + 1;
+  while (n > 0) {
+    const r = (n - 1) % 26;
+    s = String.fromCharCode(65 + r) + s;
+    n = Math.floor((n - 1) / 26);
+  }
+  return s;
+}
+
+function isNumericCell(val) {
+  return /^-?\d+(\.\d+)?$/.test(String(val).trim());
+}
+
+function buildOdsBytes(rows) {
+  const rowXml = rows.map(row => {
+    const cells = row.map(cell => {
+      const v = String(cell);
+      if (isNumericCell(v)) {
+        return `<table:table-cell office:value-type="float" office:value="${xmlEsc(v)}"><text:p>${xmlEsc(v)}</text:p></table:table-cell>`;
+      }
+      return `<table:table-cell office:value-type="string"><text:p>${xmlEsc(v)}</text:p></table:table-cell>`;
+    }).join('');
+    return `<table:table-row>${cells}</table:table-row>`;
+  }).join('');
+  const contentXml = `<?xml version="1.0" encoding="UTF-8"?>` +
+    `<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" ` +
+    `xmlns:table="urn:oasis:names:tc:opendocument:xmlns:table:1.0" ` +
+    `xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" office:version="1.2">` +
+    `<office:body><office:spreadsheet><table:table table:name="Лист1">${rowXml}</table:table></office:spreadsheet></office:body></office:document-content>`;
+  const manifestXml = `<?xml version="1.0" encoding="UTF-8"?>` +
+    `<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2">` +
+    `<manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.spreadsheet"/>` +
+    `<manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/>` +
+    `</manifest:manifest>`;
+  return buildZipStore([
+    { name: 'mimetype', data: 'application/vnd.oasis.opendocument.spreadsheet' },
+    { name: 'content.xml', data: contentXml },
+    { name: 'META-INF/manifest.xml', data: manifestXml }
+  ]);
+}
+
+function buildXlsxBytes(rows) {
+  const sheetRows = rows.map((row, ri) => {
+    const rNum = ri + 1;
+    const cells = row.map((cell, ci) => {
+      const ref = colIndexToLetter(ci) + rNum;
+      const v = String(cell);
+      if (isNumericCell(v)) {
+        return `<c r="${ref}"><v>${xmlEsc(v)}</v></c>`;
+      }
+      return `<c r="${ref}" t="inlineStr"><is><t>${xmlEsc(v)}</t></is></c>`;
+    }).join('');
+    return `<row r="${rNum}">${cells}</row>`;
+  }).join('');
+  const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${sheetRows}</sheetData></worksheet>`;
+  const wbXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">` +
+    `<sheets><sheet name="Лист1" sheetId="1" r:id="rId1"/></sheets></workbook>`;
+  const wbRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+    `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/></Relationships>`;
+  const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+    `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+  const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
+    `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>` +
+    `<Default Extension="xml" ContentType="application/xml"/>` +
+    `<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>` +
+    `<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>`;
+  return buildZipStore([
+    { name: '[Content_Types].xml', data: contentTypes },
+    { name: '_rels/.rels', data: rootRels },
+    { name: 'xl/workbook.xml', data: wbXml },
+    { name: 'xl/_rels/workbook.xml.rels', data: wbRels },
+    { name: 'xl/worksheets/sheet1.xml', data: sheetXml }
+  ]);
+}
+
+function buildOdtBytes(text) {
+  const paras = String(text || '').split(/\r?\n/).map(p => `<text:p>${xmlEsc(p)}</text:p>`).join('');
+  const contentXml = `<?xml version="1.0" encoding="UTF-8"?>` +
+    `<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" ` +
+    `xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0" office:version="1.2">` +
+    `<office:body><office:text>${paras}</office:text></office:body></office:document-content>`;
+  const manifestXml = `<?xml version="1.0" encoding="UTF-8"?>` +
+    `<manifest:manifest xmlns:manifest="urn:oasis:names:tc:opendocument:xmlns:manifest:1.0" manifest:version="1.2">` +
+    `<manifest:file-entry manifest:full-path="/" manifest:media-type="application/vnd.oasis.opendocument.text"/>` +
+    `<manifest:file-entry manifest:full-path="content.xml" manifest:media-type="text/xml"/>` +
+    `</manifest:manifest>`;
+  return buildZipStore([
+    { name: 'mimetype', data: 'application/vnd.oasis.opendocument.text' },
+    { name: 'content.xml', data: contentXml },
+    { name: 'META-INF/manifest.xml', data: manifestXml }
+  ]);
+}
+
+function buildDocxBytes(text) {
+  const paras = String(text || '').split(/\r?\n/).map(p =>
+    `<w:p><w:r><w:t xml:space="preserve">${xmlEsc(p)}</w:t></w:r></w:p>`
+  ).join('');
+  const docXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${paras}</w:body></w:document>`;
+  const rootRels = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">` +
+    `<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`;
+  const contentTypes = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>` +
+    `<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">` +
+    `<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>` +
+    `<Default Extension="xml" ContentType="application/xml"/>` +
+    `<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`;
+  return buildZipStore([
+    { name: '[Content_Types].xml', data: contentTypes },
+    { name: '_rels/.rels', data: rootRels },
+    { name: 'word/document.xml', data: docXml }
+  ]);
+}
+
+function buildRtfText(text) {
+  let body = '';
+  for (const ch of String(text || '')) {
+    const code = ch.charCodeAt(0);
+    if (ch === '\\') body += '\\\\';
+    else if (ch === '{') body += '\\{';
+    else if (ch === '}') body += '\\}';
+    else if (ch === '\n') body += '\\par\n';
+    else if (ch === '\r') continue;
+    else if (code > 127) body += `\\u${code}?`;
+    else body += ch;
+  }
+  return `{\\rtf1\\ansi\\ansicpg1251\\deff0{\\fonttbl{\\f0\\fswiss Calibri;}}\\f0\\fs22 ${body}}`;
+}
+
+function getFormatOptionsForTask(task) {
+  const num = Number(task.num);
+  if (num === 3 || num === 9 || num === 18) {
+    return [
+      { ext: 'ods', name: '.ODS (LibreOffice Calc)', desc: 'Открытая таблица · стандарт ЕГЭ 2026', badge: 'ЕГЭ 2026', mime: 'application/vnd.oasis.opendocument.spreadsheet' },
+      { ext: 'xlsx', name: '.XLSX (Excel / Р7-Офис)', desc: 'Современная книга Microsoft Excel', badge: 'Excel', mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+      { ext: 'csv', name: '.CSV (UTF-8 BOM)', desc: 'Таблица с разделителем «;» для Excel и Python', badge: 'Универсал', mime: 'text/csv;charset=utf-8' },
+      { ext: 'txt', name: '.TXT (табуляция)', desc: 'Сразу удобно читать через open() в Python', badge: 'Python', mime: 'text/plain;charset=utf-8' }
+    ];
+  }
+  if (num === 10) {
+    return [
+      { ext: 'odt', name: '.ODT (LibreOffice Writer)', desc: 'Открытый текстовый документ · стандарт ЕГЭ 2026', badge: 'ЕГЭ 2026', mime: 'application/vnd.oasis.opendocument.text' },
+      { ext: 'docx', name: '.DOCX (Word / МойОфис)', desc: 'Современный документ Microsoft Word', badge: 'Word', mime: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' },
+      { ext: 'rtf', name: '.RTF (Rich Text)', desc: 'Открывается в любом текстовом редакторе', badge: 'Универсал', mime: 'application/rtf' },
+      { ext: 'txt', name: '.TXT (UTF-8)', desc: 'Простой текст для Блокнота и Python', badge: 'Python', mime: 'text/plain;charset=utf-8' }
+    ];
+  }
+  return [
+    { ext: 'txt', name: '.TXT (UTF-8)', desc: 'Стандарт ЕГЭ 2026 · напрямую для open() в Python', badge: 'ЕГЭ 2026', mime: 'text/plain;charset=utf-8' },
+    { ext: 'ods', name: '.ODS (LibreOffice Calc)', desc: 'Открытая электронная таблица', badge: 'Calc', mime: 'application/vnd.oasis.opendocument.spreadsheet' },
+    { ext: 'xlsx', name: '.XLSX (Excel / Р7-Офис)', desc: 'Книга Microsoft Excel', badge: 'Excel', mime: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' },
+    { ext: 'csv', name: '.CSV (UTF-8 BOM)', desc: 'Табличный файл с числами', badge: 'CSV', mime: 'text/csv;charset=utf-8' }
+  ];
+}
+
+function downloadTaskInFormat(task, ext) {
+  const baseName = String(task.file_name || ('task_' + task.num)).replace(/\.[^.]+$/, '');
+  const outName = `${baseName}.${ext}`;
+  const raw = String(task.file_data || '');
+  if (ext === 'ods') {
+    downloadFile(outName, buildOdsBytes(parseRowsFromFileData(raw)), 'application/vnd.oasis.opendocument.spreadsheet');
+  } else if (ext === 'xlsx') {
+    downloadFile(outName, buildXlsxBytes(parseRowsFromFileData(raw)), 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+  } else if (ext === 'odt') {
+    downloadFile(outName, buildOdtBytes(raw), 'application/vnd.oasis.opendocument.text');
+  } else if (ext === 'docx') {
+    downloadFile(outName, buildDocxBytes(raw), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+  } else if (ext === 'rtf') {
+    downloadFile(outName, buildRtfText(raw), 'application/rtf');
+  } else if (ext === 'csv') {
+    const rows = parseRowsFromFileData(raw);
+    const csvText = '\uFEFF' + rows.map(r => r.join(';')).join('\r\n');
+    downloadFile(outName, csvText, 'text/csv;charset=utf-8');
+  } else {
+    const rows = parseRowsFromFileData(raw);
+    const txtOut = (Number(task.num) === 3 || Number(task.num) === 9 || Number(task.num) === 18)
+      ? rows.map(r => r.join('\t')).join('\n')
+      : raw;
+    downloadFile(outName, txtOut, 'text/plain;charset=utf-8');
+  }
+}
+
+let currentFormatTask = null;
+function openFormatModal(task) {
+  currentFormatTask = task;
+  const ov = document.getElementById('formatModalOverlay');
+  const titleEl = document.getElementById('formatModalTitle');
+  const grid = document.getElementById('formatModalGrid');
+  if (!ov || !grid) return;
+  const baseName = String(task.file_name || ('task_' + task.num)).replace(/\.[^.]+$/, '');
+  titleEl.textContent = `№${task.num} · ${baseName}.*`;
+  const opts = getFormatOptionsForTask(task);
+  grid.innerHTML = opts.map((o, idx) => `
+    <button type="button" data-dl-ext="${o.ext}" class="format-pick-btn text-left p-3.5 rounded-xl border transition-all flex flex-col gap-1.5 group ${idx === 0 ? 'border-indigo-400/90 dark:border-indigo-500/80 bg-indigo-50/70 dark:bg-indigo-950/40 hover:bg-indigo-100/80 dark:hover:bg-indigo-900/50' : 'border-slate-200 dark:border-slate-700/80 bg-slate-50/70 dark:bg-slate-900/50 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-white dark:hover:bg-slate-800/80'}">
+      <div class="flex items-center justify-between gap-2 w-full">
+        <span class="font-mono font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-300">${escapeHtml(o.name)}</span>
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold shrink-0 ${idx === 0 ? 'bg-indigo-600 text-white' : 'bg-slate-200/90 dark:bg-slate-800 text-slate-600 dark:text-slate-300'}">${escapeHtml(o.badge)}</span>
+      </div>
+      <span class="text-xs text-slate-500 dark:text-slate-400 leading-snug">${escapeHtml(o.desc)}</span>
+    </button>
+  `).join('');
+  ov.classList.remove('hidden');
+  ov.classList.add('flex');
+}
+
+function closeFormatModal() {
+  const ov = document.getElementById('formatModalOverlay');
+  if (!ov) return;
+  ov.classList.add('hidden');
+  ov.classList.remove('flex');
+  currentFormatTask = null;
+}
+
+
 let modalConfirmCallback = null;
 function openModal(title, body, confirmText, onConfirm) {
   document.getElementById('modalTitle').textContent = title;
@@ -733,13 +1039,18 @@ function renderTaskCard(task, mode) {
     const previewHtml = fileOpen
       ? `<div class="mt-2.5 max-h-56 overflow-auto rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 font-mono text-xs whitespace-pre-wrap">${escapeHtml(task.file_data)}</div>`
       : '';
+    const baseFile = String(task.file_name || '').replace(/\.[^.]+$/, '');
+    const fmtBadges = getFormatOptionsForTask(task).map(o => '.' + o.ext).join(' · ');
     fileBlock = `
       <div class="mt-3.5 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-900/70 border border-slate-200/90 dark:border-slate-800">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="text-xs font-medium text-slate-600 dark:text-slate-300">Файл данных: <span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">${escapeHtml(task.file_name)}</span></div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-slate-600 dark:text-slate-300">
+            <span>Файл данных: <span class="font-mono font-bold text-indigo-600 dark:text-indigo-400">${escapeHtml(baseFile)}</span></span>
+            <span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 font-mono text-[10px] font-semibold">${escapeHtml(fmtBadges)}</span>
+          </div>
           <div class="flex items-center gap-2">
-            <button type="button" data-action="toggle-file" data-id="${task.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700">${fileOpen ? 'Скрыть данные' : 'Открыть таблицу'}</button>
-            <button type="button" data-action="download-file" data-id="${task.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white">Скачать</button>
+            <button type="button" data-action="toggle-file" data-id="${task.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700">${fileOpen ? 'Скрыть данные' : 'Открыть данные'}</button>
+            <button type="button" data-action="download-file" data-id="${task.id}" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm">Скачать ▾</button>
           </div>
         </div>
         ${previewHtml}
@@ -1327,7 +1638,7 @@ document.addEventListener('click', (e) => {
     renderApp();
   } else if (action === 'download-file') {
     const task = getTaskById(id);
-    if (task && task.file_data) downloadFile(task.file_name, task.file_data);
+    if (task && task.file_data) openFormatModal(task);
   } else if (action === 'copy-code') {
     const task = getTaskById(id);
     if (task && task.code) {
@@ -1863,6 +2174,21 @@ document.getElementById('logoTermBtn')?.addEventListener('click', () => {
   showToast('>_ Турбо-импульс запущен · тащим ЕГКР на 80+!');
 });
 
+
+document.getElementById('formatModalCloseBtn')?.addEventListener('click', closeFormatModal);
+document.getElementById('formatModalOverlay')?.addEventListener('click', (e) => {
+  if (e.target.id === 'formatModalOverlay') closeFormatModal();
+  const btn = e.target.closest('.format-pick-btn');
+  if (btn && currentFormatTask) {
+    const ext = btn.dataset.dlExt;
+    downloadTaskInFormat(currentFormatTask, ext);
+    closeFormatModal();
+  }
+});
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeFormatModal();
+});
+
 // Init
 loadState();
 document.getElementById('examTimerDisplay').textContent = formatTime(state.examTimers[state.examVariant]);
@@ -1870,5 +2196,22 @@ renderApp();
 startTimerLoop();
 </script>
 
+
+<!-- File Format Picker Modal -->
+<div id="formatModalOverlay" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm">
+  <div class="max-w-lg w-full rounded-2xl bg-white dark:bg-[#111827] border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden">
+    <div class="px-5 py-4 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3 bg-slate-50/80 dark:bg-slate-900/60">
+      <div class="min-w-0">
+        <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Экспорт файла задания</div>
+        <h3 id="formatModalTitle" class="font-display font-bold text-base sm:text-lg text-slate-900 dark:text-white truncate">Выберите формат файла</h3>
+      </div>
+      <button type="button" id="formatModalCloseBtn" class="w-8 h-8 rounded-lg bg-slate-200/70 hover:bg-slate-300/80 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 flex items-center justify-center text-sm font-bold shrink-0" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="p-5">
+      <p id="formatModalSubtitle" class="text-xs text-slate-500 dark:text-slate-400 mb-3.5 leading-relaxed">Выберите современный формат под ваш редактор (ЕГЭ 2026: LibreOffice / МойОфис / Excel / Python) — файл сгенерируется мгновенно.</p>
+      <div id="formatModalGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+    </div>
+  </div>
+</div>
 </body>
 </html>
