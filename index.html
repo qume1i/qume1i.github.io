@@ -733,9 +733,36 @@ tailwind.config = {
 
     function unlock() {
       const ctx = ensureContext();
+      if (!ctx) return false;
+      if (ctx.state === 'running') {
+        startAmbient();
+        applyGain(0.3);
+        return true;
+      }
+      ctx.resume().then(() => {
+        if (ctx.state === 'running') {
+          startAmbient();
+          applyGain(0.3);
+        }
+      }).catch(() => {});
+      return false;
+    }
+
+    function tryAutoStart(onStarted) {
+      const ctx = ensureContext();
       if (!ctx) return;
-      startAmbient();
-      applyGain(0.3);
+      const activate = () => {
+        if (ctx.state === 'running') {
+          startAmbient();
+          applyGain(0.45);
+          if (typeof onStarted === 'function') onStarted();
+        }
+      };
+      if (ctx.state === 'running') {
+        activate();
+        return;
+      }
+      ctx.resume().then(activate).catch(() => {});
     }
 
     function setVolume(v) {
@@ -951,6 +978,7 @@ tailwind.config = {
     updateVolumeUI();
     return {
       unlock,
+      tryAutoStart,
       setVolume,
       toggleMute,
       playHoverTick,
@@ -969,13 +997,25 @@ tailwind.config = {
     HorrorAudio.toggleMute();
   });
 
-  function unlockOnce() {
-    HorrorAudio.unlock();
+  function removeUnlockListeners() {
     document.removeEventListener('pointerdown', unlockOnce);
+    document.removeEventListener('touchstart', unlockOnce);
+    document.removeEventListener('click', unlockOnce);
     document.removeEventListener('keydown', unlockOnce);
   }
-  document.addEventListener('pointerdown', unlockOnce);
+
+  function unlockOnce() {
+    HorrorAudio.tryAutoStart(removeUnlockListeners);
+  }
+
+  document.addEventListener('pointerdown', unlockOnce, { passive: true });
+  document.addEventListener('touchstart', unlockOnce, { passive: true });
+  document.addEventListener('click', unlockOnce, { passive: true });
   document.addEventListener('keydown', unlockOnce);
+
+  // Attempt immediate autoplay on page load (works where browser permits it)
+  HorrorAudio.tryAutoStart(removeUnlockListeners);
+  window.addEventListener('load', () => HorrorAudio.tryAutoStart(removeUnlockListeners), { once: true });
 
   // Trigger subtle glitch burst on "Саве"
   function triggerSavaGlitch() {
@@ -1150,6 +1190,7 @@ tailwind.config = {
     flashOverlay.classList.remove('active');
     sealOverlay.classList.remove('active');
     scareOverlay.classList.remove('active');
+    HorrorAudio.tryAutoStart(removeUnlockListeners);
   });
 
   // Initial screen based on saved soul count
