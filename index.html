@@ -1193,13 +1193,8 @@ tailwind.config = {
     HorrorAudio.tryAutoStart(removeUnlockListeners);
   });
 
-  // Initial screen based on saved soul count
+  // Always start on the pact screen so the visitor must accept every time
   updateSoulUI();
-  if (soulCount > 0) {
-    pactScreen.classList.add('hidden');
-    forkScreen.classList.remove('hidden');
-    forkScreen.classList.add('fade-in-up');
-  }
 
   // Floating crimson ash / embers canvas
   const canvas = document.getElementById('emberCanvas');
