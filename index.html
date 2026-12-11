@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050407">
 <title>Выбор пути · Сава ждёт</title>
+<meta name="description" content="Пользовательское соглашение. Выбери предмет и продолжай путь.">
+<meta property="og:title" content="Выбор пути · Сава ждёт">
+<meta property="og:description" content="Продолжая использовать этот сайт, вы навсегда и безвозмездно готовы отдать свою душу Саве.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050407'/%3E%3Cpath d='M32 10L14 18v14c0 12.5 7.8 23.2 18 26 10.2-2.8 18-13.5 18-26V18L32 10z' fill='%23450a0a' stroke='%23dc2626' stroke-width='3'/%3E%3Ccircle cx='32' cy='31' r='6' fill='%23ef4444'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Rubik+Glitch&display=swap" rel="stylesheet">
@@ -25,11 +31,14 @@ tailwind.config = {
 <style>
   :root {
     --blood: #dc2626;
+    --blood-bright: #ef4444;
     --blood-dark: #7f1d1d;
     --void: #050407;
   }
 
-  * { box-sizing: border-box; }
+  * {
+    box-sizing: border-box;
+  }
 
   html, body {
     margin: 0;
@@ -38,9 +47,10 @@ tailwind.config = {
     color: #e5e5e5;
     min-height: 100vh;
     overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent;
   }
 
-  /* Atmospheric scanlines + vignette */
+  /* Atmospheric scanlines + vignette + fog */
   .scanlines {
     position: fixed;
     inset: 0;
@@ -48,8 +58,8 @@ tailwind.config = {
     z-index: 20;
     background: repeating-linear-gradient(
       to bottom,
-      rgba(255, 255, 255, 0.015) 0px,
-      rgba(255, 255, 255, 0.015) 1px,
+      rgba(255, 255, 255, 0.016) 0px,
+      rgba(255, 255, 255, 0.016) 1px,
       transparent 2px,
       transparent 4px
     );
@@ -60,7 +70,7 @@ tailwind.config = {
     inset: 0;
     pointer-events: none;
     z-index: 15;
-    background: radial-gradient(circle at center, transparent 35%, rgba(0, 0, 0, 0.85) 100%);
+    background: radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.88) 100%);
   }
 
   .blood-pulse {
@@ -68,25 +78,60 @@ tailwind.config = {
     inset: 0;
     pointer-events: none;
     z-index: 5;
-    background: radial-gradient(circle at 50% 45%, rgba(153, 27, 27, 0.22) 0%, rgba(5, 4, 7, 0) 65%);
+    background: radial-gradient(circle at 50% 45%, rgba(153, 27, 27, 0.24) 0%, rgba(5, 4, 7, 0) 68%);
     animation: heartbeat 4.2s ease-in-out infinite;
+  }
+
+  /* Desktop cursor flashlight aura */
+  .cursor-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 12;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(220, 38, 38, 0.14),
+      rgba(127, 29, 29, 0.05) 40%,
+      transparent 75%
+    );
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .cursor-glow.visible {
+      opacity: 1;
+    }
   }
 
   @keyframes heartbeat {
     0%, 100% { opacity: 0.45; transform: scale(1); }
-    14% { opacity: 0.9; transform: scale(1.04); }
+    14% { opacity: 0.92; transform: scale(1.04); }
     28% { opacity: 0.5; transform: scale(1); }
     42% { opacity: 0.85; transform: scale(1.03); }
     70% { opacity: 0.45; transform: scale(1); }
   }
 
-  /* Subtle horror glitch effect on title */
+  /* Horror title + glitch name */
   .horror-title {
     position: relative;
     text-shadow:
       0 0 18px rgba(220, 38, 38, 0.55),
       0 0 42px rgba(127, 29, 29, 0.45);
-    animation: subtleFlicker 6s infinite;
+    animation: subtleFlicker 6.5s infinite;
+  }
+
+  .sava-glitch {
+    position: relative;
+    display: inline-block;
+    text-shadow:
+      0 0 14px rgba(239, 68, 68, 0.75),
+      -1px 0 rgba(239, 68, 68, 0.65),
+      1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .sava-glitch.glitch-burst {
+    animation: rgbSplit 0.26s steps(2, end) 2;
   }
 
   @keyframes subtleFlicker {
@@ -96,20 +141,40 @@ tailwind.config = {
     }
     20%, 24%, 55% {
       opacity: 0.78;
-      text-shadow: -2px 0 rgba(239, 68, 68, 0.8), 2px 0 rgba(255, 255, 255, 0.25);
+      text-shadow: -2px 0 rgba(239, 68, 68, 0.85), 2px 0 rgba(255, 255, 255, 0.28);
     }
+  }
+
+  @keyframes rgbSplit {
+    0% { transform: translate(0, 0); text-shadow: -3px 0 #ef4444, 3px 0 #38bdf8; }
+    25% { transform: translate(-2px, 1px) skewX(-5deg); text-shadow: 3px 0 #ef4444, -3px 0 #ffffff; }
+    50% { transform: translate(2px, -1px) skewX(5deg); text-shadow: -4px 0 #dc2626, 2px 0 #f87171; }
+    75% { transform: translate(-1px, 0); text-shadow: 2px 0 #ef4444, -2px 0 #38bdf8; }
+    100% { transform: translate(0, 0); }
   }
 
   @keyframes shake {
     0%, 100% { transform: translateX(0); }
-    20% { transform: translateX(-6px) rotate(-0.5deg); }
-    40% { transform: translateX(6px) rotate(0.5deg); }
-    60% { transform: translateX(-4px); }
-    80% { transform: translateX(4px); }
+    20% { transform: translateX(-7px) rotate(-0.8deg); }
+    40% { transform: translateX(7px) rotate(0.8deg); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+
+  @keyframes screenGlitch {
+    0% { filter: none; transform: translate(0, 0); }
+    20% { filter: contrast(1.45) saturate(1.7); transform: translate(-4px, 2px); }
+    40% { filter: hue-rotate(-14deg) contrast(1.6); transform: translate(4px, -2px); }
+    60% { filter: contrast(1.3); transform: translate(-2px, -1px); }
+    100% { filter: none; transform: translate(0, 0); }
   }
 
   .shake-now {
     animation: shake 0.36s ease-in-out;
+  }
+
+  .screen-glitch-now {
+    animation: screenGlitch 0.34s steps(3, end);
   }
 
   /* Blood flash transition */
@@ -117,87 +182,182 @@ tailwind.config = {
     position: fixed;
     inset: 0;
     z-index: 50;
-    background: radial-gradient(circle, rgba(185, 28, 28, 0.65), rgba(5, 4, 7, 0.98));
+    background: radial-gradient(circle, rgba(185, 28, 28, 0.72), rgba(5, 4, 7, 0.98));
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.45s ease;
+    transition: opacity 0.38s ease;
   }
 
   .flash-overlay.active {
     opacity: 1;
   }
 
+  /* Mini-jumpscare cursed eye/sigil flash */
+  .scare-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: radial-gradient(circle at center, rgba(185, 28, 28, 0.92) 0%, rgba(12, 3, 5, 0.98) 65%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.08s ease;
+  }
+
+  .scare-overlay.active {
+    opacity: 1;
+  }
+
+  .scare-overlay.active .scare-sigil {
+    animation: scarePop 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes scarePop {
+    0% { transform: scale(0.55) rotate(-6deg); opacity: 0.4; }
+    30% { transform: scale(1.18) rotate(3deg); opacity: 1; }
+    60% { transform: scale(0.98) rotate(-2deg); opacity: 0.95; }
+    100% { transform: scale(1.06) rotate(0deg); opacity: 1; }
+  }
+
+  /* Blood seal stamp on pact accept */
+  .seal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.25s ease;
+  }
+
+  .seal-overlay.active {
+    opacity: 1;
+  }
+
+  .seal-stamp {
+    border: 3px solid rgba(239, 68, 68, 0.92);
+    color: #fecaca;
+    background: rgba(69, 10, 10, 0.88);
+    box-shadow: 0 0 50px rgba(220, 38, 38, 0.65), inset 0 0 22px rgba(220, 38, 38, 0.35);
+    transform: scale(1.7) rotate(-8deg);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .seal-overlay.active .seal-stamp {
+    transform: scale(1) rotate(-5deg);
+  }
+
   /* Choice cards */
   .path-card {
     position: relative;
-    background: linear-gradient(160deg, rgba(20, 14, 19, 0.92), rgba(9, 8, 13, 0.96));
+    overflow: hidden;
+    background: linear-gradient(160deg, rgba(22, 14, 20, 0.92), rgba(9, 8, 13, 0.96));
     border: 1px solid rgba(220, 38, 38, 0.28);
     transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    touch-action: manipulation;
+  }
+
+  .path-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(280px circle at var(--cx, 50%) var(--cy, 50%), rgba(220, 38, 38, 0.16), transparent 65%);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+    pointer-events: none;
   }
 
   .path-card:hover {
     transform: translateY(-4px);
-    border-color: rgba(239, 68, 68, 0.78);
-    box-shadow: 0 14px 40px -10px rgba(185, 28, 28, 0.35);
+    border-color: rgba(239, 68, 68, 0.8);
+    box-shadow: 0 16px 42px -10px rgba(185, 28, 28, 0.42);
+  }
+
+  .path-card:hover::after {
+    opacity: 1;
+  }
+
+  .path-card:active {
+    transform: translateY(-1px) scale(0.99);
   }
 
   .pact-btn {
     background: linear-gradient(180deg, #b91c1c 0%, #7f1d1d 100%);
     box-shadow: 0 0 28px rgba(185, 28, 28, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16);
     transition: transform 0.18s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    touch-action: manipulation;
   }
 
   .pact-btn:hover {
     transform: translateY(-1px);
     filter: brightness(1.1);
-    box-shadow: 0 0 38px rgba(220, 38, 38, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    box-shadow: 0 0 38px rgba(220, 38, 38, 0.68), inset 0 1px 0 rgba(255, 255, 255, 0.22);
   }
 
   .pact-btn:active {
     transform: translateY(1px);
   }
 
-  /* Subtle bottom-right volume slider */
+  .refuse-btn {
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    touch-action: manipulation;
+  }
+
+  /* Volume control */
   .vol-slider {
     -webkit-appearance: none;
     appearance: none;
-    height: 3px;
+    height: 4px;
     border-radius: 999px;
-    background: rgba(115, 115, 115, 0.35);
+    background: rgba(115, 115, 115, 0.4);
     outline: none;
     cursor: pointer;
   }
+
   .vol-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 10px;
-    height: 10px;
+    width: 13px;
+    height: 13px;
     border-radius: 50%;
-    background: #a3a3a3;
+    background: #d4d4d4;
     border: 1px solid #525252;
     cursor: pointer;
     transition: background 0.15s ease, transform 0.15s ease;
   }
+
   .vol-slider::-webkit-slider-thumb:hover {
-    background: #dc2626;
+    background: #ef4444;
     transform: scale(1.15);
   }
+
   .vol-slider::-moz-range-thumb {
-    width: 10px;
-    height: 10px;
+    width: 13px;
+    height: 13px;
     border-radius: 50%;
-    background: #a3a3a3;
+    background: #d4d4d4;
     border: 1px solid #525252;
     cursor: pointer;
   }
 
   .fade-in-up {
-    animation: fadeInUp 0.55s ease forwards;
+    animation: fadeInUp 0.52s ease forwards;
   }
 
   @keyframes fadeInUp {
     from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blood-pulse, .horror-title, .sava-glitch.glitch-burst, .shake-now, .screen-glitch-now {
+      animation: none !important;
+    }
   }
 </style>
 </head>
@@ -206,15 +366,36 @@ tailwind.config = {
 <!-- Ambient ember / ash particles -->
 <canvas id="emberCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
 <div class="blood-pulse" aria-hidden="true"></div>
+<div id="cursorGlow" class="cursor-glow" aria-hidden="true"></div>
 <div class="vignette" aria-hidden="true"></div>
 <div class="scanlines" aria-hidden="true"></div>
 <div id="flashOverlay" class="flash-overlay" aria-hidden="true"></div>
 
-<main class="relative z-30 min-h-screen flex items-center justify-center px-4 py-10">
+<!-- Blood seal overlay on accept -->
+<div id="sealOverlay" class="seal-overlay" aria-hidden="true">
+  <div class="seal-stamp px-7 py-3 rounded-lg font-glitch text-2xl sm:text-4xl tracking-widest uppercase">
+    Душа принята
+  </div>
+</div>
+
+<!-- Mini-jumpscare cursed overlay on 3rd refusal -->
+<div id="scareOverlay" class="scare-overlay" aria-hidden="true">
+  <svg class="scare-sigil w-36 h-36 sm:w-48 sm:h-48 text-red-200 drop-shadow-[0_0_32px_rgba(255,255,255,0.45)]" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="2.5">
+    <path d="M12 60C28 32 92 32 108 60C92 88 28 88 12 60Z" fill="rgba(20,0,0,0.75)"/>
+    <circle cx="60" cy="60" r="18" fill="#dc2626" stroke="#fecaca" stroke-width="2"/>
+    <ellipse cx="60" cy="60" rx="4.5" ry="15" fill="#050407"/>
+    <path d="M60 12V28M60 92V108M24 24L35 35M96 24L85 35M24 96L35 85M96 96L85 85" stroke-linecap="round" opacity="0.75"/>
+  </svg>
+  <p class="mt-4 font-glitch text-2xl sm:text-4xl text-red-100 tracking-wider uppercase">
+    Сава всё видит
+  </p>
+</div>
+
+<main id="appRoot" class="relative z-30 min-h-screen flex items-center justify-center px-4 py-12 pb-20">
 
   <!-- SCREEN 1: HORROR SOUL PACT -->
   <section id="pactScreen" class="w-full max-w-2xl text-center">
-    <div class="mx-auto mb-6 w-16 h-16 rounded-full border border-red-700/60 bg-red-950/40 flex items-center justify-center shadow-[0_0_30px_rgba(185,28,28,0.4)]">
+    <div class="mx-auto mb-6 w-16 h-16 rounded-full border border-red-700/60 bg-red-950/40 flex items-center justify-center shadow-[0_0_32px_rgba(185,28,28,0.45)]">
       <svg class="w-8 h-8 text-red-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
         <path stroke-linecap="round" stroke-linejoin="round" d="M12 2L4 6v6c0 5.25 3.4 9.74 8 11 4.6-1.26 8-5.75 8-11V6l-8-4z"/>
         <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v5m0 3.5h.01"/>
@@ -225,19 +406,22 @@ tailwind.config = {
       Пользовательское соглашение
     </p>
 
-    <h1 class="horror-title font-serif font-bold text-3xl sm:text-5xl leading-tight text-red-50 mb-6 px-2">
-      Продолжая использовать этот сайт, вы навсегда и безвозмездно готовы отдать свою душу <span class="text-red-500">Саве</span>
+    <h1 class="horror-title font-serif font-bold text-3xl sm:text-5xl leading-tight text-red-50 mb-5 px-1">
+      Продолжая использовать этот сайт, вы навсегда и безвозмездно готовы отдать свою душу
+      <span id="savaName" class="sava-glitch font-glitch font-normal text-red-500 tracking-wide">Саве</span>
     </h1>
 
-    <p class="font-mono text-xs sm:text-sm text-neutral-400 max-w-lg mx-auto mb-9 leading-relaxed">
+    <p class="font-mono text-xs sm:text-sm text-neutral-400 max-w-lg mx-auto mb-4 leading-relaxed">
       Подпись ставится автоматически. Возврат, обмен и обжалование не предусмотрены.
     </p>
 
-    <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+    <p id="pactReturnNote" class="hidden font-mono text-xs text-red-400/90 mb-7"></p>
+
+    <div class="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5 relative">
       <button id="acceptBtn" type="button" class="pact-btn w-full sm:w-auto px-8 py-4 rounded-xl font-semibold text-sm sm:text-base text-red-50 tracking-wide cursor-pointer">
         Отдать душу и продолжить
       </button>
-      <button id="refuseBtn" type="button" class="w-full sm:w-auto px-6 py-4 rounded-xl font-mono text-xs sm:text-sm text-neutral-400 border border-neutral-800 hover:border-red-900/60 hover:text-neutral-200 transition-colors cursor-pointer">
+      <button id="refuseBtn" type="button" class="refuse-btn w-full sm:w-auto px-6 py-4 rounded-xl font-mono text-xs sm:text-sm text-neutral-400 border border-neutral-800 hover:border-red-900/70 hover:text-neutral-200 cursor-pointer">
         Отказаться
       </button>
     </div>
@@ -248,9 +432,9 @@ tailwind.config = {
   <!-- SCREEN 2: SUBJECT FORK (INFA / MATH) -->
   <section id="forkScreen" class="hidden w-full max-w-3xl">
     <div class="text-center mb-10">
-      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-red-800/50 bg-red-950/30 text-red-400 font-mono text-xs mb-4">
-        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-        Душа принята
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-red-800/60 bg-red-950/35 text-red-300 font-mono text-xs mb-5 shadow-[0_0_24px_rgba(185,28,28,0.25)]">
+        <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse shrink-0"></span>
+        <span id="soulCounterBadge">Вы отдали свою душу уже: 1 раз</span>
       </div>
       <h2 class="horror-title font-serif font-bold text-3xl sm:text-5xl text-red-50 mb-3">
         Выбери предмет
@@ -270,7 +454,7 @@ tailwind.config = {
               <polyline points="8 6 2 12 8 18"></polyline>
             </svg>
           </div>
-          <span class="font-mono text-xs text-neutral-500 group-hover:text-red-400 transition-colors">infa.html</span>
+          <span class="font-serif italic text-sm text-neutral-600 group-hover:text-red-400/80 transition-colors select-none">I</span>
         </div>
         <h3 class="font-serif font-bold text-2xl sm:text-3xl text-neutral-100 group-hover:text-white mb-2">
           Информатика
@@ -292,7 +476,7 @@ tailwind.config = {
               <circle cx="11" cy="9" r="1.5" fill="currentColor"/>
             </svg>
           </div>
-          <span class="font-mono text-xs text-neutral-500 group-hover:text-red-400 transition-colors">math.html</span>
+          <span class="font-serif italic text-sm text-neutral-600 group-hover:text-red-400/80 transition-colors select-none">II</span>
         </div>
         <h3 class="font-serif font-bold text-2xl sm:text-3xl text-neutral-100 group-hover:text-white mb-2">
           Математика
@@ -306,8 +490,8 @@ tailwind.config = {
       </a>
     </div>
 
-    <div class="mt-8 text-center">
-      <button id="backToPactBtn" type="button" class="font-mono text-xs text-neutral-500 hover:text-red-400 underline underline-offset-4 transition-colors cursor-pointer">
+    <div class="mt-9 text-center">
+      <button id="backToPactBtn" type="button" class="font-mono text-xs text-neutral-500 hover:text-red-400 underline underline-offset-4 transition-colors cursor-pointer py-2 px-3">
         Перечитать соглашение
       </button>
     </div>
@@ -315,19 +499,25 @@ tailwind.config = {
 
 </main>
 
-<!-- Subtle bottom-right volume control -->
-<div class="fixed bottom-3 right-3 z-40 flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-neutral-800/50 bg-black/45 backdrop-blur-sm opacity-35 hover:opacity-90 focus-within:opacity-90 transition-opacity duration-200">
-  <svg id="volIcon" class="w-3.5 h-3.5 text-neutral-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-    <path id="volWave1" stroke-linecap="round" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-    <path id="volWave2" stroke-linecap="round" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-  </svg>
-  <input id="volumeSlider" type="range" min="0" max="100" value="75" aria-label="Громкость звука" class="vol-slider w-20" />
-  <span id="volumeVal" class="font-mono text-[10px] text-neutral-500 w-7 text-right select-none">75%</span>
+<!-- Responsive volume + mute control -->
+<div class="fixed bottom-3 right-3 z-40 flex items-center gap-2 px-3 py-2 rounded-xl border border-neutral-800/70 bg-black/65 backdrop-blur-md opacity-70 hover:opacity-100 focus-within:opacity-100 transition-opacity duration-200">
+  <button id="muteBtn" type="button" aria-label="Включить или выключить звук" class="flex items-center justify-center w-6 h-6 rounded text-neutral-400 hover:text-red-400 transition-colors cursor-pointer">
+    <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+      <path id="volWave1" stroke-linecap="round" d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+      <path id="volWave2" stroke-linecap="round" d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      <path id="volMuteX" class="hidden" stroke-linecap="round" d="M16 9l6 6M22 9l-6 6"></path>
+    </svg>
+  </button>
+  <input id="volumeSlider" type="range" min="0" max="100" value="70" aria-label="Громкость звука" class="vol-slider w-20 sm:w-24" />
+  <span id="volumeVal" class="font-mono text-[11px] text-neutral-400 w-8 text-right select-none">70%</span>
 </div>
 
 <script>
 (() => {
+  const STORAGE_KEY = 'sava_soul_pact_count';
+
+  const appRoot = document.getElementById('appRoot');
   const pactScreen = document.getElementById('pactScreen');
   const forkScreen = document.getElementById('forkScreen');
   const acceptBtn = document.getElementById('acceptBtn');
@@ -335,32 +525,92 @@ tailwind.config = {
   const refuseMsg = document.getElementById('refuseMsg');
   const backToPactBtn = document.getElementById('backToPactBtn');
   const flashOverlay = document.getElementById('flashOverlay');
+  const sealOverlay = document.getElementById('sealOverlay');
+  const scareOverlay = document.getElementById('scareOverlay');
+  const soulCounterBadge = document.getElementById('soulCounterBadge');
+  const pactReturnNote = document.getElementById('pactReturnNote');
+  const savaName = document.getElementById('savaName');
+  const cursorGlow = document.getElementById('cursorGlow');
 
-  const refuseLines = [
-    'Поздно. Выход закрыт.',
-    'Сава не принимает отказы.',
-    'Эта кнопка здесь для видимости. Жми красную.'
-  ];
-  let refuseCount = 0;
-
+  const muteBtn = document.getElementById('muteBtn');
   const volumeSlider = document.getElementById('volumeSlider');
   const volumeVal = document.getElementById('volumeVal');
   const volWave1 = document.getElementById('volWave1');
   const volWave2 = document.getElementById('volWave2');
+  const volMuteX = document.getElementById('volMuteX');
 
-  // Procedural Horror Soundscape (Web Audio API — zero external broken links)
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouchDevice = window.matchMedia && window.matchMedia('(hover: none)').matches;
+
+  // Safe localStorage helpers
+  function getSoulCount() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      const parsed = parseInt(raw, 10);
+      return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function saveSoulCount(n) {
+    try {
+      localStorage.setItem(STORAGE_KEY, String(n));
+    } catch (e) {}
+  }
+
+  function pluralizeRaz(n) {
+    const abs = Math.abs(n) % 100;
+    const mod10 = abs % 10;
+    if (abs >= 11 && abs <= 14) return 'раз';
+    if (mod10 >= 2 && mod10 <= 4) return 'раза';
+    return 'раз';
+  }
+
+  let soulCount = getSoulCount();
+  let refuseCount = 0;
+  let refuseConverted = false;
+  let dodgeUsed = false;
+
+  function updateSoulUI() {
+    const label = `Вы отдали свою душу уже: ${soulCount} ${pluralizeRaz(soulCount)}`;
+    soulCounterBadge.textContent = label;
+    if (soulCount > 0) {
+      pactReturnNote.textContent = `Кстати, вы уже отдали её ${soulCount} ${pluralizeRaz(soulCount)} — но Сава примет ещё раз.`;
+      pactReturnNote.classList.remove('hidden');
+    } else {
+      pactReturnNote.classList.add('hidden');
+    }
+  }
+
+  function resetRefuseState() {
+    refuseCount = 0;
+    refuseConverted = false;
+    dodgeUsed = false;
+    refuseBtn.textContent = 'Отказаться';
+    refuseBtn.style.transform = '';
+    refuseBtn.className = 'refuse-btn w-full sm:w-auto px-6 py-4 rounded-xl font-mono text-xs sm:text-sm text-neutral-400 border border-neutral-800 hover:border-red-900/70 hover:text-neutral-200 cursor-pointer';
+    refuseMsg.textContent = '';
+    refuseMsg.classList.add('opacity-0');
+  }
+
+  // Procedural Horror Soundscape (Web Audio API)
   const HorrorAudio = (() => {
     let actx = null;
     let master = null;
     let ambientStarted = false;
-    let volume = 0.75; // 0..1
+    let volume = 0.70;
+    let lastNonZeroVolume = 0.70;
     let spookyTimer = null;
 
     function updateVolumeUI() {
       const pct = Math.round(volume * 100);
       volumeVal.textContent = pct + '%';
-      volWave1.style.opacity = pct > 0 ? '1' : '0.15';
-      volWave2.style.opacity = pct > 45 ? '1' : '0.15';
+      volumeSlider.value = String(pct);
+      const muted = pct === 0;
+      volWave1.classList.toggle('hidden', muted);
+      volWave2.classList.toggle('hidden', pct <= 45);
+      volMuteX.classList.toggle('hidden', !muted);
     }
 
     function ensureContext() {
@@ -401,7 +651,6 @@ tailwind.config = {
       ambientStarted = true;
 
       try {
-        // 1) Deep dark detuned drone
         const droneFilter = ctx.createBiquadFilter();
         droneFilter.type = 'lowpass';
         droneFilter.frequency.setValueAtTime(140, ctx.currentTime);
@@ -440,7 +689,6 @@ tailwind.config = {
         osc3.start();
         lfo.start();
 
-        // 2) Cold corridor wind / distant whisper layer
         const noiseSrc = ctx.createBufferSource();
         noiseSrc.buffer = createNoiseBuffer(ctx, 4);
         noiseSrc.loop = true;
@@ -467,7 +715,6 @@ tailwind.config = {
         noiseSrc.start();
         windLfo.start();
 
-        // 3) Occasional distant creepy chime or sub-rumble
         if (spookyTimer) clearInterval(spookyTimer);
         spookyTimer = setInterval(() => {
           if (volume <= 0 || !actx || actx.state !== 'running') return;
@@ -479,7 +726,7 @@ tailwind.config = {
 
     function applyGain(timeConst) {
       if (!actx || !master) return;
-      const target = volume <= 0 ? 0.0001 : Math.max(0.0001, volume * 0.95);
+      const target = volume <= 0 ? 0.0001 : Math.max(0.0001, volume * 0.9);
       master.gain.cancelScheduledValues(actx.currentTime);
       master.gain.setTargetAtTime(target, actx.currentTime, timeConst);
     }
@@ -493,11 +740,20 @@ tailwind.config = {
 
     function setVolume(v) {
       volume = Math.max(0, Math.min(1, v));
+      if (volume > 0) lastNonZeroVolume = volume;
       updateVolumeUI();
       const ctx = ensureContext();
       if (!ctx) return;
       if (volume > 0) startAmbient();
       applyGain(0.06);
+    }
+
+    function toggleMute() {
+      if (volume > 0) {
+        setVolume(0);
+      } else {
+        setVolume(lastNonZeroVolume > 0.05 ? lastNonZeroVolume : 0.7);
+      }
     }
 
     function playDistantChime() {
@@ -567,14 +823,55 @@ tailwind.config = {
           const g = actx.createGain();
           osc.type = 'sawtooth';
           osc.frequency.setValueAtTime(freq, now);
-          osc.frequency.linearRampToValueAtTime(freq * 0.88, now + 0.24);
+          osc.frequency.linearRampToValueAtTime(freq * 0.86, now + 0.24);
           g.gain.setValueAtTime(0.001, now);
-          g.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.12, now + 0.02);
           g.gain.exponentialRampToValueAtTime(0.0001, now + 0.28);
           osc.connect(g);
           g.connect(master);
           osc.start(now);
           osc.stop(now + 0.3);
+        });
+      } catch (e) {}
+    }
+
+    function playMiniScareStinger() {
+      unlock();
+      if (!actx || volume <= 0) return;
+      try {
+        const now = actx.currentTime;
+        // Sharp dissonant chord + sub drop (controlled peak so it's punchy, not ear-piercing)
+        const sub = actx.createOscillator();
+        const subG = actx.createGain();
+        sub.type = 'sine';
+        sub.frequency.setValueAtTime(115, now);
+        sub.frequency.exponentialRampToValueAtTime(28, now + 0.55);
+        subG.gain.setValueAtTime(0.001, now);
+        subG.gain.exponentialRampToValueAtTime(0.42, now + 0.02);
+        subG.gain.exponentialRampToValueAtTime(0.0001, now + 0.65);
+        sub.connect(subG);
+        subG.connect(master);
+        sub.start(now);
+        sub.stop(now + 0.7);
+
+        [293.66, 311.13, 415.3, 622.25].forEach(freq => {
+          const osc = actx.createOscillator();
+          const filt = actx.createBiquadFilter();
+          const g = actx.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.92, now + 0.45);
+          filt.type = 'bandpass';
+          filt.frequency.setValueAtTime(1100, now);
+          filt.Q.setValueAtTime(2.0, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.exponentialRampToValueAtTime(0.11, now + 0.015);
+          g.gain.exponentialRampToValueAtTime(0.0001, now + 0.52);
+          osc.connect(filt);
+          filt.connect(g);
+          g.connect(master);
+          osc.start(now);
+          osc.stop(now + 0.55);
         });
       } catch (e) {}
     }
@@ -590,7 +887,7 @@ tailwind.config = {
         sub.frequency.setValueAtTime(92, now);
         sub.frequency.exponentialRampToValueAtTime(26, now + 0.9);
         subG.gain.setValueAtTime(0.001, now);
-        subG.gain.exponentialRampToValueAtTime(0.45, now + 0.03);
+        subG.gain.exponentialRampToValueAtTime(0.44, now + 0.03);
         subG.gain.exponentialRampToValueAtTime(0.0001, now + 1.4);
         sub.connect(subG);
         subG.connect(master);
@@ -623,21 +920,19 @@ tailwind.config = {
       if (!actx || volume <= 0) return;
       try {
         const now = actx.currentTime;
-        // Dark portal swoosh + heavy door thud
         const thud = actx.createOscillator();
         const thudG = actx.createGain();
         thud.type = 'sine';
         thud.frequency.setValueAtTime(130, now);
         thud.frequency.exponentialRampToValueAtTime(32, now + 0.38);
         thudG.gain.setValueAtTime(0.001, now);
-        thudG.gain.exponentialRampToValueAtTime(0.42, now + 0.02);
+        thudG.gain.exponentialRampToValueAtTime(0.4, now + 0.02);
         thudG.gain.exponentialRampToValueAtTime(0.0001, now + 0.42);
         thud.connect(thudG);
         thudG.connect(master);
         thud.start(now);
         thud.stop(now + 0.45);
 
-        // Metallic descending resonance
         const chime = actx.createOscillator();
         const chimeG = actx.createGain();
         chime.type = 'triangle';
@@ -654,14 +949,26 @@ tailwind.config = {
     }
 
     updateVolumeUI();
-    return { unlock, setVolume, playHoverTick, playRefuseGlitch, playSoulPactBoom, playTransitionSound };
+    return {
+      unlock,
+      setVolume,
+      toggleMute,
+      playHoverTick,
+      playRefuseGlitch,
+      playMiniScareStinger,
+      playSoulPactBoom,
+      playTransitionSound
+    };
   })();
 
   volumeSlider.addEventListener('input', (e) => {
     HorrorAudio.setVolume(Number(e.target.value) / 100);
   });
 
-  // Unlock ambient soundscape on first user interaction anywhere
+  muteBtn.addEventListener('click', () => {
+    HorrorAudio.toggleMute();
+  });
+
   function unlockOnce() {
     HorrorAudio.unlock();
     document.removeEventListener('pointerdown', unlockOnce);
@@ -670,15 +977,47 @@ tailwind.config = {
   document.addEventListener('pointerdown', unlockOnce);
   document.addEventListener('keydown', unlockOnce);
 
-  function showFork() {
+  // Trigger subtle glitch burst on "Саве"
+  function triggerSavaGlitch() {
+    if (reducedMotion) return;
+    savaName.classList.remove('glitch-burst');
+    void savaName.offsetWidth;
+    savaName.classList.add('glitch-burst');
+  }
+
+  setInterval(() => {
+    if (!pactScreen.classList.contains('hidden') && Math.random() > 0.45) {
+      triggerSavaGlitch();
+    }
+  }, 4200);
+
+  function triggerScreenGlitch() {
+    if (reducedMotion) return;
+    appRoot.classList.remove('screen-glitch-now');
+    void appRoot.offsetWidth;
+    appRoot.classList.add('screen-glitch-now');
+  }
+
+  // Accept pact -> increment soul counter -> blood seal -> show fork
+  function acceptPact() {
+    soulCount += 1;
+    saveSoulCount(soulCount);
+    updateSoulUI();
+
     HorrorAudio.playSoulPactBoom();
     flashOverlay.classList.add('active');
+    sealOverlay.classList.add('active');
+
     setTimeout(() => {
+      sealOverlay.classList.remove('active');
       pactScreen.classList.add('hidden');
       forkScreen.classList.remove('hidden');
+      forkScreen.classList.remove('fade-in-up');
+      void forkScreen.offsetWidth;
       forkScreen.classList.add('fade-in-up');
       flashOverlay.classList.remove('active');
-    }, 320);
+      resetRefuseState();
+    }, 520);
   }
 
   function showPact() {
@@ -687,33 +1026,94 @@ tailwind.config = {
     setTimeout(() => {
       forkScreen.classList.add('hidden');
       forkScreen.classList.remove('fade-in-up');
+      resetRefuseState();
+      updateSoulUI();
       pactScreen.classList.remove('hidden');
+      pactScreen.classList.remove('fade-in-up');
+      void pactScreen.offsetWidth;
       pactScreen.classList.add('fade-in-up');
       flashOverlay.classList.remove('active');
     }, 260);
   }
 
-  acceptBtn.addEventListener('click', showFork);
+  acceptBtn.addEventListener('click', acceptPact);
 
-  refuseBtn.addEventListener('click', () => {
-    HorrorAudio.playRefuseGlitch();
-    const line = refuseLines[Math.min(refuseCount, refuseLines.length - 1)];
-    refuseCount++;
-    refuseMsg.textContent = line;
-    refuseMsg.classList.remove('opacity-0');
-    refuseBtn.classList.remove('shake-now');
-    void refuseBtn.offsetWidth;
-    refuseBtn.classList.add('shake-now');
-    if (refuseCount >= refuseLines.length) {
-      refuseBtn.disabled = true;
-      refuseBtn.classList.add('opacity-30', 'cursor-not-allowed');
+  // Desktop playful dodge right before 2nd refusal click
+  refuseBtn.addEventListener('mouseenter', () => {
+    HorrorAudio.playHoverTick();
+    if (!isTouchDevice && refuseCount === 1 && !dodgeUsed && !refuseConverted) {
+      dodgeUsed = true;
+      const dx = (Math.random() > 0.5 ? 1 : -1) * (42 + Math.floor(Math.random() * 28));
+      const dy = (Math.random() > 0.5 ? 1 : -1) * (16 + Math.floor(Math.random() * 14));
+      refuseBtn.style.transform = `translate(${dx}px, ${dy}px)`;
     }
+  });
+
+  // Multi-stage refuse prank
+  refuseBtn.addEventListener('click', () => {
+    if (refuseConverted) {
+      acceptPact();
+      return;
+    }
+
+    refuseCount += 1;
+
+    if (refuseCount === 1) {
+      HorrorAudio.playRefuseGlitch();
+      triggerSavaGlitch();
+      refuseMsg.textContent = 'Поздно. Выход закрыт.';
+      refuseMsg.classList.remove('opacity-0');
+      refuseBtn.textContent = 'Точно отказаться?';
+      refuseBtn.classList.remove('shake-now');
+      void refuseBtn.offsetWidth;
+      refuseBtn.classList.add('shake-now');
+      return;
+    }
+
+    if (refuseCount === 2) {
+      HorrorAudio.playRefuseGlitch();
+      triggerScreenGlitch();
+      triggerSavaGlitch();
+      refuseMsg.textContent = 'Сава не принимает отказы.';
+      refuseMsg.classList.remove('opacity-0');
+      refuseBtn.style.transform = isTouchDevice ? 'translateX(10px)' : 'translate(0, 0)';
+      refuseBtn.textContent = 'Последняя попытка...';
+      refuseBtn.classList.remove('shake-now');
+      void refuseBtn.offsetWidth;
+      refuseBtn.classList.add('shake-now');
+      return;
+    }
+
+    // 3rd click: brief horror flash + stinger + button converts to pact button
+    HorrorAudio.playMiniScareStinger();
+    triggerScreenGlitch();
+    if (!reducedMotion) {
+      scareOverlay.classList.add('active');
+      setTimeout(() => {
+        scareOverlay.classList.remove('active');
+      }, 390);
+    }
+
+    refuseConverted = true;
+    refuseBtn.style.transform = '';
+    refuseBtn.textContent = 'Всё равно отдать душу';
+    refuseBtn.className = 'pact-btn w-full sm:w-auto px-6 py-4 rounded-xl font-semibold text-xs sm:text-sm text-red-50 tracking-wide cursor-pointer';
+    refuseMsg.textContent = 'Выбор иллюзорен. Теперь обе кнопки работают на Саву.';
+    refuseMsg.classList.remove('opacity-0');
   });
 
   backToPactBtn.addEventListener('click', showPact);
 
-  // Play transition sound + red flash before navigating to infa.html / math.html
+  // Subject cards navigation + local glow tracking
   document.querySelectorAll('.path-card').forEach(card => {
+    card.addEventListener('mouseenter', () => HorrorAudio.playHoverTick());
+
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--cx', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--cy', `${e.clientY - rect.top}px`);
+    });
+
     card.addEventListener('click', (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
       const href = card.getAttribute('href');
@@ -723,21 +1123,49 @@ tailwind.config = {
       flashOverlay.classList.add('active');
       setTimeout(() => {
         window.location.href = href;
-      }, 380);
+      }, 360);
     });
   });
 
-  // Subtle hover sounds on interactive controls and cards
-  document.querySelectorAll('button, .path-card').forEach(el => {
+  // Hover sound on buttons
+  [acceptBtn, backToPactBtn, muteBtn].forEach(el => {
     el.addEventListener('mouseenter', () => HorrorAudio.playHoverTick());
   });
 
-  // Subtle floating crimson ash / embers canvas
+  // Desktop cursor flashlight tracking
+  if (!isTouchDevice) {
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      cursorGlow.style.setProperty('--mx', `${e.clientX}px`);
+      cursorGlow.style.setProperty('--my', `${e.clientY}px`);
+      cursorGlow.classList.add('visible');
+    });
+    document.addEventListener('pointerleave', () => {
+      cursorGlow.classList.remove('visible');
+    });
+  }
+
+  // Fix bfcache stuck overlay when returning via browser Back button
+  window.addEventListener('pageshow', () => {
+    flashOverlay.classList.remove('active');
+    sealOverlay.classList.remove('active');
+    scareOverlay.classList.remove('active');
+  });
+
+  // Initial screen based on saved soul count
+  updateSoulUI();
+  if (soulCount > 0) {
+    pactScreen.classList.add('hidden');
+    forkScreen.classList.remove('hidden');
+    forkScreen.classList.add('fade-in-up');
+  }
+
+  // Floating crimson ash / embers canvas
   const canvas = document.getElementById('emberCanvas');
   const ctx = canvas.getContext('2d');
-  let w = 0, h = 0;
+  let w = 0;
+  let h = 0;
   const embers = [];
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function resize() {
     w = canvas.width = window.innerWidth;
@@ -746,15 +1174,15 @@ tailwind.config = {
 
   function initEmbers() {
     embers.length = 0;
-    const count = Math.min(45, Math.max(18, Math.floor(window.innerWidth / 32)));
+    const count = Math.min(48, Math.max(18, Math.floor(window.innerWidth / 30)));
     for (let i = 0; i < count; i++) {
       embers.push({
         x: Math.random() * w,
         y: Math.random() * h,
-        r: Math.random() * 2 + 0.6,
-        vy: -(Math.random() * 0.45 + 0.15),
-        vx: (Math.random() - 0.5) * 0.25,
-        a: Math.random() * 0.5 + 0.15
+        r: Math.random() * 2.1 + 0.6,
+        vy: -(Math.random() * 0.48 + 0.15),
+        vx: (Math.random() - 0.5) * 0.28,
+        a: Math.random() * 0.52 + 0.14
       });
     }
   }
